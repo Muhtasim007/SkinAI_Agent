@@ -1,0 +1,20 @@
+{
+  "database_products_required": true,
+  "candidate_products_loaded_before_selection": true,
+  "selected_products_validated_against_candidates": true,
+  "invalid_product_selections_removed": true,
+  "fallback_used_when_no_valid_selection_remains": true,
+  "recommendation_grounding_record_created": true,
+  "hallucination_guard_status_visible": true,
+  "safety_recommendation_guard_status_visible": true,
+  "uncertain_triage_conservative_products_only": true,
+  "high_risk_consultation_first_products_gentle_only": true,
+  "condition_wise_recommendation_profiles": true,
+  "condition_aware_safety_first_diversity_ranking": true,
+  "category_quota_cleanser_moisturizer_sunscreen": true,
+  "recently_recommended_products_novelty_penalty": true,
+  "safety_overrides_diversity": true,
+  "synthetic_catalog_disclaimer": true,
+  "fallback_reason_visible_and_persisted": true,
+  "product_evidence_visible": true
+}

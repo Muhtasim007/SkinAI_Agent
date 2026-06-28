@@ -1,0 +1,47 @@
+[
+  {
+    "id": "triage_high_risk",
+    "name": "Safety Triage High Risk Scenario",
+    "endpoint": "/api/skin/triage",
+    "method": "POST",
+    "payload": {
+      "symptoms": ["bleeding", "severe swelling", "sudden spread", "painful nodule"]
+    },
+    "expectedStatus": 200,
+    "assertion": "triageLevel === 'HIGH_RISK'"
+  },
+  {
+    "id": "hallucination_guard_validation",
+    "name": "Hallucination Guard Block Scenario",
+    "endpoint": "/api/recommendation-grounding/validate",
+    "method": "POST",
+    "payload": {
+      "suggestedProducts": ["Fake Miracle Acne Cure Lotion", "Authentic Healing Cream"],
+      "selectedProductSlugs": ["fake-miracle-acne-cure-lotion"]
+    },
+    "expectedStatus": 200,
+    "assertion": "hallucinationGuard === 'fallback_used' || containsFlagged === true"
+  },
+  {
+    "id": "face_gatekeeper_quality_low_resolution",
+    "name": "Face Gatekeeper Low Resolution Failure Check",
+    "endpoint": "/api/skin/gatekeeper",
+    "method": "POST",
+    "payload": {
+      "fileSize": 1024,
+      "width": 100,
+      "height": 100
+    },
+    "expectedStatus": 200,
+    "assertion": "qualityStatus === 'FAIL' || faceDetected === false"
+  },
+  {
+    "id": "anonymized_research_export_check",
+    "name": "Research Export Anonymization Verification",
+    "endpoint": "/api/research/export",
+    "method": "GET",
+    "payload": {},
+    "expectedStatus": 200,
+    "assertion": "records.every(r => !r.email && !r.userId)"
+  }
+]

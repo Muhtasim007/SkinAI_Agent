@@ -1,0 +1,47 @@
+# dependencies
+node_modules/
+
+# build/cache
+.next/
+out/
+dist/
+build/
+.turbo/
+.vercel/
+coverage/
+
+# logs
+*.log
+
+# env/secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
+!.env.production.example
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# local database/uploads/cache
+uploads/
+tmp/
+temp/
+.cache/
+
+# generated files
+*.tsbuildinfo
+
+# large model/checkpoint files
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+*.safetensors
+
+# local AI/editor config
+.cursor/
+.npmrc

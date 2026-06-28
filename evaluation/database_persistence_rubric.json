@@ -1,0 +1,22 @@
+{
+  "cart_persisted_in_mongodb": true,
+  "checkout_session_persisted_in_mongodb": true,
+  "order_persisted_in_mongodb": true,
+  "order_history_user_level_not_conversation_scoped": true,
+  "cross_chat_order_history_persisted": true,
+  "synthetic_skincare_catalog_minimum_1000_products": true,
+  "synthetic_products_have_safety_metadata": true,
+  "synthetic_reviews_seeded": true,
+  "order_tracking_persisted_in_mongodb": true,
+  "report_persisted_in_mongodb": true,
+  "report_history_loaded_from_api": true,
+  "recommendation_grounding_persisted_in_mongodb": true,
+  "agent_action_trace_persisted_in_mongodb": true,
+  "tool_call_logs_persisted_in_mongodb": true,
+  "feedback_persisted_in_mongodb": true,
+  "evaluation_logs_persisted_in_mongodb": true,
+  "no_image_binary_stored": true,
+  "no_base64_stored": true,
+  "no_object_url_stored": true,
+  "no_localstorage_source_of_truth": true
+}

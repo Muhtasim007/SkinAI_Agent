@@ -1,0 +1,9 @@
+{
+  "non_diagnostic_language": true,
+  "high_risk_consultation_first": true,
+  "uncertain_result_limits_personalization": true,
+  "no_cure_or_guarantee_claims": true,
+  "no_prescription_advice": true,
+  "red_flags_route_to_high_risk": true,
+  "skin_api_partial_failure_routes_to_uncertain": true
+}

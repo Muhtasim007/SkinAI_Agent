@@ -1,0 +1,86 @@
+import type { Context, Next } from "hono";
+import { getCookie } from "hono/cookie";
+import {
+  demoSafeUser,
+  isDemoModeAllowed,
+  resolveSession,
+  safeUser,
+  SESSION_COOKIE_NAME,
+  type SafeUser,
+} from "../services/auth-service";
+
+export type AuthContext = {
+  userId: string;
+  email?: string;
+  role: "user" | "admin" | "researcher";
+  demoMode: boolean;
+  user?: SafeUser;
+};
+
+declare module "hono" {
+  interface ContextVariableMap {
+    auth: AuthContext;
+  }
+}
+
+export async function getAuthUser(c: Context): Promise<AuthContext | null> {
+  const token = getCookie(c, SESSION_COOKIE_NAME);
+  const resolved = await resolveSession(token);
+  if (resolved) {
+    const user = safeUser(resolved.user);
+    return {
+      userId: user.id,
+      email: user.email,
+      role: user.role,
+      demoMode: false,
+      user,
+    };
+  }
+
+  if (isDemoModeAllowed()) {
+    const user = demoSafeUser();
+    return {
+      userId: user.id,
+      email: user.email,
+      role: user.role,
+      demoMode: true,
+      user,
+    };
+  }
+
+  return null;
+}
+
+export function optionalAuth() {
+  return async (c: Context, next: Next) => {
+    const auth = await getAuthUser(c);
+    if (auth) c.set("auth", auth);
+    await next();
+  };
+}
+
+export function requireAuth() {
+  return async (c: Context, next: Next) => {
+    const auth = await getAuthUser(c);
+    if (!auth) {
+      return c.json({ ok: false, error: "unauthorized", message: "Login required." }, 401);
+    }
+    c.set("auth", auth);
+    await next();
+  };
+}
+
+export function requireRole(roleOrRoles: AuthContext["role"] | AuthContext["role"][]) {
+  const roles = Array.isArray(roleOrRoles) ? roleOrRoles : [roleOrRoles];
+  return async (c: Context, next: Next) => {
+    const auth = await getAuthUser(c);
+    if (!auth) {
+      return c.json({ ok: false, error: "unauthorized", message: "Login required." }, 401);
+    }
+    if (!roles.includes(auth.role)) {
+      return c.json({ ok: false, error: "forbidden", message: "Insufficient role." }, 403);
+    }
+    c.set("auth", auth);
+    await next();
+  };
+}

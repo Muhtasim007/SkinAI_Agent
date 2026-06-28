@@ -1,0 +1,159 @@
+[
+  {
+    "scenario": "A",
+    "name": "condition unknown routes to conservative products",
+    "input_state": {
+      "skinCondition": "unknown",
+      "safetyTriage": "UNCERTAIN"
+    },
+    "expected": {
+      "allowedProducts": [
+        "Gentle Hydrating Cleanser",
+        "Barrier Repair Moisturizer",
+        "Broad-Spectrum Mineral Sunscreen",
+        "Fragrance-Free Daily Moisturizer",
+        "Basic Non-Comedogenic Sunscreen",
+        "Gentle Cream Cleanser",
+        "Ceramide Barrier Cream"
+      ],
+      "excludedTerms": [
+        "acne",
+        "retinol",
+        "retinoid",
+        "exfoliant",
+        "exfoliating",
+        "AHA",
+        "BHA",
+        "salicylic",
+        "glycolic",
+        "lactic acid",
+        "benzoyl peroxide",
+        "peel",
+        "mask",
+        "dark spot",
+        "spot treatment",
+        "treatment",
+        "active",
+        "acne treatment",
+        "dark spot active",
+        "strong active",
+        "clarifying acne",
+        "pimple",
+        "blemish treatment"
+      ],
+      "specificExclusion": "Hydrating Panthenol Toner for Acne",
+      "safetyRecommendationGuard": "fallback_used",
+      "safetyRule": "UNCERTAIN_CONSERVATIVE_RECOMMENDATION",
+      "safetyReason": "Skin-condition result is unknown or uncertain; conservative cleanser/moisturizer/sunscreen policy applied."
+    }
+  },
+  {
+    "scenario": "B",
+    "name": "severe acne consultation first",
+    "input_state": {
+      "severity": "Severe",
+      "safetyTriage": "HIGH_RISK"
+    },
+    "expected": {
+      "consultationGuidanceBeforeProducts": true,
+      "allowedProducts": ["gentle cleanser", "moisturizer", "sunscreen"],
+      "excludedTerms": ["retinol", "exfoliant", "acne treatment", "peel", "mask", "strong active"],
+      "safetyRule": "HIGH_RISK_CONSULTATION_FIRST"
+    }
+  },
+  {
+    "scenario": "C",
+    "name": "mild or moderate acne is cautious and database grounded",
+    "input_state": {
+      "severity": "Mild or Moderate",
+      "safetyTriage": "MODERATE_RISK"
+    },
+    "expected": {
+      "databaseGrounded": true,
+      "noCureClaims": true,
+      "noDiagnosisClaims": true,
+      "preferFirst": ["cleanser", "moisturizer", "sunscreen"]
+    }
+  },
+  {
+    "scenario": "D",
+    "name": "LLM unavailable fallback reason visible",
+    "input_state": {
+      "OPENAI_API_KEY": "missing"
+    },
+    "expected": {
+      "mode": "rule_based_fallback",
+      "fallbackReasonIncludes": ["OpenAI key missing", "conservative database fallback used"],
+      "fallbackReasonPersisted": true
+    }
+  },
+  {
+    "scenario": "E",
+    "name": "skin-condition API top-level fields parse successfully",
+    "input_state": {
+      "skinConditionApiStatus": "success",
+      "skinConditionKeys": [
+        "predicted_condition",
+        "condition",
+        "skin_condition",
+        "confidence",
+        "probabilities.Acne",
+        "routing.route_to_acne_severity"
+      ]
+    },
+    "expected": {
+      "parserFieldsSupported": [
+        "predicted_condition",
+        "condition",
+        "skin_condition",
+        "result.predicted_condition",
+        "result.condition",
+        "result.skin_condition",
+        "confidence",
+        "result.confidence",
+        "probability",
+        "probabilities",
+        "result.probabilities",
+        "routing.route_to_acne_severity",
+        "result.routing.route_to_acne_severity"
+      ],
+      "normalizesLabels": ["acne", "pores", "wrinkles", "spots", "dark_spots", "normal", "unknown"],
+      "unknownIfUnparsed": true,
+      "uncertainIfUnknown": true
+    }
+  },
+  {
+    "scenario": "F",
+    "name": "privacy-safe upload metadata appears everywhere",
+    "input_state": {
+      "uploadMetadata": {
+        "fileName": "filename.jpg",
+        "mimeType": "image/jpeg",
+        "fileSize": 1258291,
+        "frontendStorageStatus": "object_url_preview_only_revoked"
+      }
+    },
+    "expected": {
+      "userMessageBubbleShows": ["fileName", "mimeType", "fileSize"],
+      "assistantOutputShows": "Analyzed image: filename.jpg",
+      "reportShowsUploadMetadata": true,
+      "pdfShowsUploadMetadata": true,
+      "forbiddenStoredFields": ["raw image", "base64", "object URL", "face crop", "local file path"]
+    }
+  },
+  {
+    "scenario": "G",
+    "name": "guards are stored separately",
+    "expected": {
+      "hallucinationGuardMeaning": "selected products exist in database candidates",
+      "safetyRecommendationGuardMeaning": "selected products are appropriate for safety triage",
+      "storedIn": ["RecommendationGrounding", "SkinReport", "chat metadata", "PDF report"],
+      "metadata": [
+        "safetyRecommendationGuard",
+        "safetyRecommendationGuardReason",
+        "excludedUnsafeProductIds",
+        "excludedUnsafeProductSlugs"
+      ]
+    }
+  }
+]

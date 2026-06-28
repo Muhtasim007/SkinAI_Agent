@@ -1,0 +1,11 @@
+{
+  "report_persisted_in_mongodb": true,
+  "report_history_loaded_from_api": true,
+  "pdf_download_returns_application_pdf": true,
+  "report_hash_deterministic": true,
+  "upload_metadata_privacy_safe": true,
+  "medical_disclaimer_included": true,
+  "image_binary_excluded": true,
+  "base64_excluded": true,
+  "object_url_excluded": true
+}

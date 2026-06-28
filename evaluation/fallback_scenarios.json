@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "OPENAI_API_KEY missing",
+    "expected": "Skin/product recommendation uses rule_based_fallback with database products and persists RecommendationGrounding."
+  },
+  {
+    "scenario": "Skin type API fails but condition succeeds",
+    "expected": "apiSourceStatus.skinType is failed; chat/report continue with UNCERTAIN safety triage."
+  },
+  {
+    "scenario": "Condition API fails",
+    "expected": "apiSourceStatus.skinCondition is failed; acneSeverity is not_called; triage is UNCERTAIN."
+  },
+  {
+    "scenario": "Invalid product selection",
+    "expected": "Selection is removed and hallucinationGuard is fallback_used."
+  },
+  {
+    "scenario": "Checkout confirm missing a required flag",
+    "expected": "API returns checkout_flags_required and no Order is created."
+  },
+  {
+    "scenario": "MongoDB unavailable",
+    "expected": "API returns a graceful error and does not claim persistence."
+  }
+]

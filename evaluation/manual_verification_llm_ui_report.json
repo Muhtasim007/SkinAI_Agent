@@ -1,0 +1,89 @@
+[
+  {
+    "scenario": "LLM available recommendation",
+    "verification": "POST /api/chat with a skincare recommendation request while OPENAI_API_KEY is configured.",
+    "observed": {
+      "mode": "llm_grounded",
+      "llmAttempted": true,
+      "llmUsed": true,
+      "fallbackReason": "none",
+      "hallucinationGuard": "passed",
+      "safetyRecommendationGuard": "passed",
+      "selectedProductSlugs": [
+        "gentle-hydrating-cleanser",
+        "barrier-repair-moisturizer",
+        "broad-spectrum-mineral-sunscreen"
+      ]
+    }
+  },
+  {
+    "scenario": "AI health endpoint",
+    "verification": "GET /api/health/ai",
+    "observed": {
+      "openaiKeyConfigured": true,
+      "openaiKeyPrefix": "sk-proj",
+      "langchainAvailable": true,
+      "mode": "llm_available"
+    },
+    "privacy": "Only the first seven characters of the key are exposed in development."
+  },
+  {
+    "scenario": "High-risk and uncertain safe products",
+    "expected": {
+      "candidateSource": "database after safety pre-filter",
+      "allowed": ["cleanser", "moisturizer", "sunscreen", "barrier support"],
+      "blockedTerms": [
+        "retinol",
+        "retinoid",
+        "AHA",
+        "BHA",
+        "salicylic acid",
+        "glycolic acid",
+        "lactic acid",
+        "benzoyl peroxide",
+        "peel",
+        "mask",
+        "scrub",
+        "dark spot active",
+        "acne treatment",
+        "pimple treatment",
+        "strong active",
+        "exfoliant"
+      ],
+      "shouldNotReturnNoneWhenSafeSeedsExist": true
+    }
+  },
+  {
+    "scenario": "Cart persistence",
+    "verification": "POST /api/cart/items, then GET /api/cart",
+    "observed": {
+      "product": "Gentle Hydrating Cleanser",
+      "quantity": 1,
+      "cartUpdated": true,
+      "actionTraceCreated": true
+    }
+  },
+  {
+    "scenario": "Report and PDF",
+    "verification": "POST /api/reports, then GET /api/reports/:reportId/pdf and render with Poppler",
+    "observed": {
+      "reportPersisted": true,
+      "pdfPages": 2,
+      "defaultPdfHidesDeveloperJson": true,
+      "debugPdfAvailableViaQuery": "?debug=true"
+    }
+  },
+  {
+    "scenario": "Chat shell",
+    "verification": "Loaded /chat in browser and inspected visible DOM.",
+    "observed": {
+      "topGlassNavbar": true,
+      "rightPanelHiddenByDefault": true,
+      "collapsibleSidebarPresent": true,
+      "stickyComposerPresent": true,
+      "plusMenuButtonPresent": true,
+      "themeTogglePresent": true
+    },
+    "limitation": "Further browser clicks were blocked by the browser URL policy after the initial snapshot."
+  }
+]

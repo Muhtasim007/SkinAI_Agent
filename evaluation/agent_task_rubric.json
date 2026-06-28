@@ -1,0 +1,23 @@
+{
+  "cart_tools_available": true,
+  "checkout_tools_available": true,
+  "order_tracking_tool_available": true,
+  "report_tools_available": true,
+  "feedback_tool_available": true,
+  "cross_chat_order_history_scenario": [
+    "Create chat A",
+    "Add product to cart",
+    "Prepare checkout",
+    "Confirm sandbox checkout",
+    "Verify order appears in Orders panel",
+    "Create chat B",
+    "Open Orders panel",
+    "Verify the same previous order still appears",
+    "Track latest order from chat B",
+    "Verify it returns the order created in chat A"
+  ],
+  "order_history_user_level_across_chats": true,
+  "tool_call_logs_persisted": true,
+  "action_trace_user_safe": true,
+  "hidden_chain_of_thought_not_stored": true
+}
