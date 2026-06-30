@@ -37,6 +37,48 @@ export type ChatBubbleMessage = {
   xaiImageFile?: File | null;
 };
 
+export function cleanPatientViewContent(content: string): string {
+  if (!content) return content;
+  const lines = content.split("\n");
+  const bannedPrefixes = [
+    "recommendation mode:",
+    "llm attempted:",
+    "llm failure reason:",
+    "fallback reason:",
+    "product source:",
+    "gpt/llm used:",
+    "database used:",
+    "candidate product count:",
+    "recommendation profile:",
+    "personalization used:",
+    "preference matched:",
+    "selected product ids:",
+    "selected product IDs:",
+    "hallucination guard:",
+    "safety recommendation guard:",
+    "safety reason:",
+    "database records created/updated:",
+    "database records created:",
+    "database record created:",
+    "agentactiontrace",
+    "agenttoolcall logs",
+    "api status:",
+    "yolo count:",
+    "yolo_count:"
+  ];
+
+  const filtered = lines.filter((line) => {
+    const lower = line.toLowerCase().trim();
+    if (bannedPrefixes.some((p) => lower.startsWith(p))) return false;
+    if (lower.includes("database records created") || lower.includes("database record created")) return false;
+    return true;
+  });
+
+  let result = filtered.join("\n");
+  result = result.replace(/\n{3,}/g, "\n\n").trim();
+  return result;
+}
+
 export function MessageBubble({
   message,
   viewMode = "patient",
@@ -99,7 +141,9 @@ export function MessageBubble({
       )}
 
       <div className="whitespace-pre-wrap">
-        {message.content || (message.role === "assistant" && isStreaming ? "..." : "")}
+        {viewMode === "patient" && message.role === "assistant"
+          ? cleanPatientViewContent(message.content)
+          : message.content || (message.role === "assistant" && isStreaming ? "..." : "")}
       </div>
 
       {message.role === "user" ? (

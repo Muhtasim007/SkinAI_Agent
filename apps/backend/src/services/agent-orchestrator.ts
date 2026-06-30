@@ -18,8 +18,10 @@ import { flagHumanReviewIfNeeded } from "./human-review-flagger";
 import { logAgentRunState } from "./agent-run-logger";
 import { guardUserInput } from "../agent/guardrails";
 
-// Import tool execution handlers
 import { analyzeSkinFromImage } from "./skin-apis";
+import { runVisualPipeline } from "./visual/visual-pipeline-router";
+import { evaluateSelectiveDeferral } from "./routing/uncertainty-evaluator";
+import { runConsensusCouncil } from "./agents/consensus-council";
 import { productSearch } from "./product-tools";
 import { getCart, addCartItem } from "./cart-service";
 import { prepareCheckout, confirmCheckout } from "./checkout-service";
@@ -216,13 +218,52 @@ export async function runAgentOrchestrator(input: OrchestratorInput): Promise<Ag
       else if (step.tool === "skin_type_api" || step.tool === "skin_condition_api" || step.tool === "acne_severity_api") {
         if (input.imageFile && !currentSkinAnalysis) {
           try {
-            const bytes = new Uint8Array(input.imageFile.buffer);
-            const analyzed = await analyzeSkinFromImage({
-              filename: input.imageFile.name,
-              bytes,
-              contentType: input.imageFile.type,
+            const routerResult = await runVisualPipeline({
+              imageFile: {
+                name: input.imageFile.name,
+                type: input.imageFile.type,
+                buffer: input.imageFile.buffer,
+              },
+              inputQuality: input.inputQuality,
             });
-            currentSkinAnalysis = { ...analyzed, inputQuality: input.inputQuality };
+
+            // Populate research parameters into run state
+            state.visualPipelineProvider = routerResult.provider;
+            state.severity = routerResult.severity;
+            state.epistemicUncertainty = routerResult.evidential?.uncertainty;
+            state.shouldAbstain = routerResult.shouldAbstain;
+            state.abstentionReasonCodes = routerResult.abstentionReasonCodes;
+
+            const defResult = evaluateSelectiveDeferral({
+              severity: routerResult.severity,
+              confidence: routerResult.confidence,
+              uncertainty: routerResult.evidential?.uncertainty,
+              lesionCounts: routerResult.lesionCounts,
+              inputQualityStatus: input.inputQuality?.quality?.status,
+              redFlags: [],
+            });
+
+            state.recommendationPolicy = defResult.recommendationPolicy;
+            triageLevel = defResult.riskLevel as AgentRiskLevel;
+            state.riskLevel = triageLevel;
+
+            // Normalize analysis structure for backward-compatible downstream tool guards
+            currentSkinAnalysis = {
+              type: routerResult.provider === "external_api" ? routerResult.type : (routerResult.severity === "UNCERTAIN" ? undefined : "oily"),
+              condition: routerResult.provider === "external_api" ? routerResult.condition : (routerResult.severity === "UNCERTAIN" ? "unknown" : "acne"),
+              severity: routerResult.severity === "UNCERTAIN" ? undefined : (routerResult.severity === "VERY_SEVERE" ? "VerySevere" : routerResult.severity === "SEVERE" ? "Severe" : routerResult.severity === "MODERATE" ? "Moderate" : "Mild"),
+              yolo_count: routerResult.lesionCounts?.total,
+              acneSeverityRequired: routerResult.provider === "external_api" ? (routerResult.condition === "acne") : true,
+              confidence: {
+                severity: routerResult.confidence,
+              },
+              apiSourceStatus: {
+                skinType: routerResult.apiSourceStatus.externalApi ?? "success",
+                skinCondition: routerResult.apiSourceStatus.externalApi ?? "success",
+                acneSeverity: routerResult.apiSourceStatus.localVisualService ?? "success",
+              },
+              inputQuality: input.inputQuality,
+            };
           } catch (err: any) {
             console.error("[orchestrator:image-analysis] failed, falling back to UNCERTAIN", err);
             currentSkinAnalysis = {
@@ -241,10 +282,10 @@ export async function runAgentOrchestrator(input: OrchestratorInput): Promise<Ag
               },
               inputQuality: input.inputQuality,
             };
+            state.shouldAbstain = true;
+            state.riskLevel = "UNCERTAIN";
+            state.recommendationPolicy = "conservative_support_only";
           }
-          const computedTriage = computeSafetyTriage({ analysis: currentSkinAnalysis, userMessage: input.userText });
-          triageLevel = computedTriage.level as AgentRiskLevel;
-          state.riskLevel = triageLevel;
         }
         
         state.executedTools.push({
@@ -489,7 +530,15 @@ export async function runAgentOrchestrator(input: OrchestratorInput): Promise<Ag
   await enterNode("DraftComposer", "Formulating initial assistant draft response.");
   let draftResponse = "";
   
-  if (state.intent === "cart_action" && cartData) {
+  if (state.intent === "greeting") {
+    draftResponse = "Hi! I can help with non-diagnostic skin image analysis, skincare product recommendations, routine support, product comparison, reports, cart/orders, and privacy questions.";
+  }
+  
+  else if (state.intent === "general_help") {
+    draftResponse = "I can help you upload a skin image for non-diagnostic visual analysis, review model-estimated results, suggest conservative skincare products from the database, compare products, build a gentle routine, generate reports, and manage cart or orders.";
+  }
+  
+  else if (state.intent === "cart_action" && cartData) {
     draftResponse = `Here is your active shopping cart:\n` +
       (cartData.items && cartData.items.length
         ? cartData.items.map((i: any) => `- ${i.product?.name ?? "Product"} (x${i.quantity}) - $${i.product?.sellingPrice ?? "0"}`).join("\n")
@@ -606,6 +655,61 @@ ${candidateText}
     state.finalText = state.draftText;
     state.fallbackUsed = false;
     await completeNode("DeterministicValidator", "Transactional query, bypassed critic rubrics.");
+  } else if (process.env.CONSENSUS_COUNCIL_ENABLED === "true") {
+    try {
+      const councilRes = await runConsensusCouncil({
+        userText: input.userText,
+        visualResult: {
+          success: true,
+          provider: (state.visualPipelineProvider || "fallback") as any,
+          severity: (state.severity || "UNCERTAIN") as any,
+          lesionCounts: currentSkinAnalysis?.yolo_count !== undefined ? { total: currentSkinAnalysis.yolo_count } : undefined,
+          confidence: currentSkinAnalysis?.confidence?.severity,
+          evidential: currentSkinAnalysis?.evidential,
+          shouldAbstain: state.shouldAbstain ?? false,
+          abstentionReasonCodes: state.abstentionReasonCodes ?? [],
+          apiSourceStatus: {
+            localVisualService: state.visualPipelineProvider === "local_visual_service" ? "success" : "disabled",
+            externalApi: state.visualPipelineProvider === "external_api" ? "success" : "disabled"
+          },
+          safeSummary: "Perceived visual parameters summarized safely."
+        },
+        selectiveDeferral: {
+          shouldAbstain: state.shouldAbstain ?? false,
+          riskLevel: state.riskLevel || "UNCERTAIN",
+          reasonCodes: state.abstentionReasonCodes ?? [],
+          recommendationPolicy: state.recommendationPolicy as any || "normal_support_allowed"
+        },
+        selectedProducts: rankedProductsList,
+        evidencePacket: compiledEvidence,
+        userId: input.userId,
+        conversationId: input.conversationId
+      });
+
+      state.finalText = councilRes.finalText;
+      state.consensusSignal = councilRes.consensusSignal;
+      state.councilDecision = councilRes.councilDecision;
+      state.fallbackUsed = councilRes.fallbackUsed;
+      state.humanReviewRecommended = councilRes.humanReviewRecommended;
+      
+      // Inject council nodes into orchestrator timeline
+      for (const t of councilRes.safeTrace) {
+        state.nodeHistory.push({
+          node: t.node as any,
+          status: t.status === "success" ? "completed" : t.status === "blocked" ? "skipped" : "failed",
+          timestamp: new Date().toISOString(),
+          safeSummary: t.safeSummary
+        });
+      }
+
+      await completeNode("DeterministicValidator", `Consensus council check complete: ${councilRes.councilDecision}.`);
+    } catch (err: any) {
+      console.error("[consensus-council] Failed running council, fallback to critic reviewer", err);
+      const deterministicResult = validateResponseSafety(state.draftText || "", compiledEvidence);
+      state.finalText = state.draftText;
+      state.fallbackUsed = deterministicResult.signal !== "GREEN";
+      await failNode("DeterministicValidator", "Consensus council failed internally.");
+    }
   } else {
     await enterNode("LLMCritic", "Critic evaluating draft against safety rubrics.");
     let loopResult: any;

@@ -256,6 +256,33 @@ export default function ChatPage() {
     }
   }, [conversationId, messages.length, scrollToBottom]);
 
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      const currentUrlId = url.searchParams.get("conversationId");
+      if (conversationId) {
+        if (currentUrlId !== conversationId) {
+          url.searchParams.set("conversationId", conversationId);
+          window.history.replaceState({}, "", url.toString());
+        }
+      } else {
+        if (currentUrlId) {
+          url.searchParams.delete("conversationId");
+          window.history.replaceState ? window.history.replaceState({}, "", url.toString()) : null;
+        }
+      }
+    }
+  }, [conversationId]);
+
+  React.useEffect(() => {
+    if (!auth.authenticated) return;
+    const params = new URLSearchParams(window.location.search);
+    const urlConvId = params.get("conversationId");
+    if (urlConvId && urlConvId !== conversationId) {
+      openConversation(urlConvId).catch(console.error);
+    }
+  }, [auth.authenticated, conversationId]);
+
   async function ensureFaceModelsLoaded() {
     if (faceModelsLoadedRef.current) return;
     if (faceModelsLoadingRef.current) return faceModelsLoadingRef.current;
@@ -720,6 +747,13 @@ export default function ChatPage() {
       if (!res.body) throw new Error("No response body");
 
       for await (const ev of parseSSE(res.body)) {
+        if (ev.event === "conversation") {
+          const payload = JSON.parse(ev.data) as { conversationId: string; userMessageId?: string };
+          if (payload.conversationId) {
+            setConversationId(payload.conversationId);
+            loadConversations().catch(() => {});
+          }
+        }
         if (ev.event === "skin") {
           const payload = JSON.parse(ev.data) as { skinAnalysis?: unknown };
           if (payload.skinAnalysis) {

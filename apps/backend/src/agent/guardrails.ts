@@ -44,6 +44,7 @@ export function guardUserInput(raw: string, ctx?: GuardrailContext): GuardrailDe
 
   // Soft allowlist: shopping intents and skincare-to-product intents.
   const allowSignals = [
+    /\b(hello|hi|hey|greetings|salam|assalamu\s*alaikum|thanks|thank\s*you|help|guide|how\s+does\s+this\s+work|what\s+can\s+you\s+do)\b/i,
     /\b(buy|purchase|price|budget|under\s*\$|discount|stock)\b/i,
     /\b(show|find|search|latest|new|recommend|suggest)\b/i,
     /\b(compare|vs|versus|difference|better)\b/i,

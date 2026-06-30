@@ -23,6 +23,19 @@ export async function classifyAgentIntent(input: {
     return { intent: "skin_analysis", confidence: 1.0, reasons };
   }
 
+  // Greeting
+  if (/^(hello|hi|hey|greetings|salam|assalamu\s*alaikum|thanks|thank\s*you)$/i.test(text) || 
+      (text.length < 15 && /\b(hello|hi|hey|salam|thanks)\b/i.test(text))) {
+    reasons.push("Matches greeting keywords.");
+    return { intent: "greeting", confidence: 0.95, reasons };
+  }
+
+  // General Help
+  if (/\b(what\s+can\s+you\s+do|help|guide|how\s+does\s+this\s+work|what\s+is\s+this)\b/i.test(text)) {
+    reasons.push("Matches general help or system capabilities queries.");
+    return { intent: "general_help", confidence: 0.95, reasons };
+  }
+
   if (input.requestedAction === "newChat") {
     reasons.push("Explicit new chat trigger action.");
     return { intent: "unknown", confidence: 1.0, reasons };
@@ -119,6 +132,8 @@ export async function classifyAgentIntent(input: {
         new SystemMessage(
           `You are an intent classification assistant for a non-diagnostic skincare e-commerce agent.
 Classify the user message into one of these intents:
+- "greeting": user is greeting the assistant or saying hello/thanks
+- "general_help": user is asking what the system can do or for a help guide
 - "skin_analysis": user wants skin assessment, upload photos, or visual checks
 - "product_recommendation": user wants skincare suggestions, core routines
 - "product_compare": user wants to compare items

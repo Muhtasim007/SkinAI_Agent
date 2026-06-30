@@ -60,6 +60,13 @@ export async function logAgentRunState(state: AgenticRunState): Promise<void> {
         finalSafetySignal,
         fallbackUsed: state.fallbackUsed,
         humanReviewRecommended: state.humanReviewRecommended,
+        visualPipelineProvider: state.visualPipelineProvider,
+        severity: state.severity,
+        epistemicUncertainty: state.epistemicUncertainty,
+        shouldAbstain: state.shouldAbstain,
+        abstentionReasonCodes: state.abstentionReasonCodes,
+        recommendationPolicy: state.recommendationPolicy,
+        consensusSignal: state.consensusSignal || finalSafetySignal,
       },
       { upsert: true, new: true },
     );

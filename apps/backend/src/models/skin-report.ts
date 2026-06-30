@@ -9,7 +9,11 @@ export const SafetyTriageLevels = [
 
 export const ApiSourceStatusValues = [
   "success",
+  "completed_uncertain",
   "failed",
+  "timeout",
+  "disabled",
+  "unavailable",
   "not_called",
   "unknown",
 ] as const;
@@ -170,6 +174,20 @@ const schema = new Schema(
       imageStored: { type: Boolean, required: true, default: false },
       storedFields: { type: [String], default: [] },
       forbiddenFieldsExcluded: { type: [String], default: [] },
+    },
+    visualPipelineProvider: String,
+    epistemicUncertainty: Number,
+    selectiveDeferral: {
+      shouldAbstain: Boolean,
+      reasonCodes: { type: [String], default: [] },
+      recommendationPolicy: String,
+    },
+    lesionCounts: {
+      comedones: Number,
+      papules: Number,
+      pustules: Number,
+      nodules: Number,
+      total: Number,
     },
     disclaimer: { type: String, required: true },
     reportHash: { type: String, required: true, index: true },

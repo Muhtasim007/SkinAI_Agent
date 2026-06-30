@@ -29,6 +29,13 @@ const schema = new Schema(
     finalSafetySignal: { type: String },
     fallbackUsed: { type: Boolean, required: true, default: false },
     humanReviewRecommended: { type: Boolean, required: true, default: false },
+    visualPipelineProvider: { type: String },
+    severity: { type: String },
+    epistemicUncertainty: { type: Number },
+    shouldAbstain: { type: Boolean },
+    abstentionReasonCodes: { type: [String], default: [] },
+    recommendationPolicy: { type: String },
+    consensusSignal: { type: String },
   },
   { timestamps: true },
 );

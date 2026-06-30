@@ -45,7 +45,7 @@ export function compileEvidencePacket(input: {
         severity: input.skinAnalysis.severity || input.skinAnalysis.severityScale,
         confidences: input.skinAnalysis.confidences || {},
         yoloCount: typeof input.skinAnalysis.yolo_count === "number" ? input.skinAnalysis.yolo_count : undefined,
-        inputQualityStatus: input.skinAnalysis.inputQuality?.status || "PASS",
+        inputQualityStatus: input.skinAnalysis.inputQuality?.quality?.status || input.skinAnalysis.inputQuality?.status || "PASS",
         xaiAvailable: input.xaiMeta?.available ?? false,
         xaiGenerated: input.xaiMeta?.generated ?? false,
         xaiLimitations: input.xaiMeta?.limitations ?? ["Saliency mapping is session-only and not persisted."],

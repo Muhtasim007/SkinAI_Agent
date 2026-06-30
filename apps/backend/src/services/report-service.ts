@@ -215,6 +215,16 @@ export async function createSkinReport(input: CreateReportInput) {
     disclaimer: MEDICAL_DISCLAIMER,
     reportHash,
     pdfGenerated: false,
+    visualPipelineProvider: (input.skinAnalysis as any)?.provider,
+    epistemicUncertainty: (input.skinAnalysis as any)?.evidential?.uncertainty,
+    selectiveDeferral: (input.skinAnalysis as any)?.selectiveDeferral ? {
+      shouldAbstain: (input.skinAnalysis as any).selectiveDeferral.shouldAbstain,
+      reasonCodes: (input.skinAnalysis as any).selectiveDeferral.reasonCodes ?? [],
+      recommendationPolicy: (input.skinAnalysis as any).selectiveDeferral.recommendationPolicy
+    } : undefined,
+    lesionCounts: (input.skinAnalysis as any)?.yolo_count !== undefined ? {
+      total: (input.skinAnalysis as any).yolo_count
+    } : undefined,
   });
 
   const trace = await createActionTrace({

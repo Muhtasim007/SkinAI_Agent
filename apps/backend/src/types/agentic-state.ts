@@ -1,4 +1,6 @@
 export type AgentIntent =
+  | "greeting"
+  | "general_help"
   | "skin_analysis"
   | "product_recommendation"
   | "product_compare"
@@ -57,7 +59,12 @@ export type AgentNodeName =
   | "ReflectiveRewriter"
   | "FallbackComposer"
   | "Finalizer"
-  | "HumanReviewFlagger";
+  | "HumanReviewFlagger"
+  | "PerceptionSummary"
+  | "SelectiveDeferral"
+  | "SafetyCriticLoop"
+  | "GuidelineVerifier"
+  | "FinalizerAgent";
 
 export type AgentPlanStep = {
   id: string;
@@ -99,4 +106,13 @@ export type AgenticRunState = {
     timestamp: string;
     safeSummary?: string;
   }>;
+  visualPipelineProvider?: string;
+  severity?: string;
+  epistemicUncertainty?: number;
+  shouldAbstain?: boolean;
+  abstentionReasonCodes?: string[];
+  recommendationPolicy?: string;
+  consensusSignal?: string;
+  councilDecision?: string;
+  selectiveDeferral?: any;
 };

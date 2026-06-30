@@ -2,6 +2,7 @@
 
 import { Activity, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { shouldShowSeverityConfidence } from "@/lib/severity-validation";
 import { SafetyTriageBadge } from "./SafetyTriageBadge";
 import { UploadedImageMetadata } from "./UserImageAttachmentCard";
 import { ViewModeToggle } from "./ViewModeToggle";
@@ -81,9 +82,29 @@ export function LiveDiagnosticPanel({
                 <div className="font-medium">{uploadMetadata?.fileName ?? "No image file name available"}</div>
                 <div className="text-slate-500 dark:text-slate-400">Analyzed image metadata only</div>
               </div>
-              <Metric label="Skin type" value={String(skinSummary.type ?? "unknown")} confidence={confidence?.type} />
-              <Metric label="Estimated condition" value={String(skinSummary.condition ?? "unknown")} confidence={confidence?.condition} />
-              <Metric label="Acne severity" value={String(skinSummary.severity ?? "not applicable")} confidence={confidence?.severity} />
+              <Metric
+                label="Skin type"
+                value={String(skinSummary.type ?? "unknown")}
+                confidence={skinSummary.type && skinSummary.type !== "unknown" ? confidence?.type : undefined}
+              />
+              <Metric
+                label="Estimated condition"
+                value={String(skinSummary.condition ?? "unknown")}
+                confidence={skinSummary.condition && skinSummary.condition !== "unknown" ? confidence?.condition : undefined}
+              />
+              <Metric
+                label="Acne severity"
+                value={String(skinSummary.severity ?? "not applicable")}
+                confidence={
+                  shouldShowSeverityConfidence({
+                    finalSeverity: skinSummary.severity,
+                    confidence: confidence?.severity,
+                    severityStatus: skinSummary.severity,
+                  })
+                    ? confidence?.severity
+                    : undefined
+                }
+              />
               <Metric label="YOLO lesion count" value={String(skinSummary.yoloCount ?? "not available")} />
               <div className="flex flex-wrap gap-1">
                 {Object.entries((skinSummary.apiSourceStatus as Record<string, unknown> | undefined) ?? {}).map(([key, value]) => (

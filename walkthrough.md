@@ -55,3 +55,38 @@
 - **Stable Chat Fallback**: Configured a reliable fallback channel that routes chat messages through the previous stable flow (utilizing `tryHandleJournalShortcut` and LangChain executors) when the advanced agentic framework is disabled.
 - **Robust JSON Parsing & Offline Checks**: Upgraded `apiFetch` in the client with a `parseJsonSafely` utility to handle empty, malformed, or non-JSON HTTP error bodies without crashing the client. Integrated user-friendly connection warnings (`Connection issue detected...`) when the backend is offline, and added automatic login redirects when sessions expire.
 - **Restored Animated Skin-Scan Orb**: Resolved visual stacking context issues in `LandingHero.tsx` by adding the `isolate` class to the hero container, restoring the high-tech CSS-only animated face-scanning orb. All landing page decorative visuals are clearly labeled as illustrative only.
+
+## Q1 Research Core: Calibrated Multi-Agent Consensus and Selective Deferral
+
+* **Local Visual Pipeline Scaffolding**: Built a modular visual adapter client and pipeline router that forwards scans to a local FastAPI service when enabled, falling back to external ngrok APIs or safe defaults upon failure.
+* **FastAPI Visual Service (`apps/visual-service`)**: Scaffolder FastAPI microservice implementing local severity predictions, YOLO lesion detection, and evidential Dirichlet uncertainty calculation functions (cpu/gpu support, strictly in-memory processing).
+* **Calibrated Selective Deferral**: Created an uncertainty evaluator checking input quality metrics (Face Gatekeeper), epistemic thresholds ($u \ge 0.45$), softmax confidence ($p_k < 0.60$), and severe acne exclusions to defer recommendations when predictions are ambiguous.
+* **Consensus Council Orchestrator**: Constructed a multi-agent council (Safety Agent, perception summary, clinical critic, guideline verifier, finalizer) that audits response drafts against wording guidelines and catalog configurations.
+* **Anonymized Analytics & Telemetry**: Extended the `AgentRun` schema to audit consensus signals, epistemic uncertainty, and selective deferral metrics, exposing timeline traces in the Expert View panel without logging biometric assets.
+* **Ablation & Calibration Scripts**: Added python and typescript evaluation files (`evaluate_calibration.py`, `evaluate_selective_deferral.py`, `evaluate_consensus_safety.ts`) to run offline dataset calibrations.
+
+## API-First Visual Pipeline Routing & Patient View Cleaning
+
+* **API-First Routing Policy**: Restored default pipeline provider to `external`, meaning the system utilizes the existing external ngrok skin APIs by default. Local model modes are strictly optional research components. If local service is disabled or models are unavailable (`models_available:false`), it gracefully uses external API routing or returns a clean uncertain result without blocking UX.
+* **Fixed Greeting and General Help Intent**: Added deterministic regex patterns and LLM classifiers for `greeting` and `general_help` intents. Greeting queries like `hello` or `hi` now receive instant, static greetings, and `what can you do` queries return checklist feature support info, bypassing out-of-scope refusals and unnecessary shopping recommendations.
+* **Clean Patient View Rendering**: Added a client-side text filter helper in `MessageBubble.tsx` that strips debug lines (mode, LLM attempted, fallback reason, product source, selected IDs, database records created/updated) when the active mode is set to Patient View. Expert View preserves all logs.
+* **Precision API Source Status Labels**: Extended status arrays to map `"completed_uncertain" | "timeout" | "disabled" | "unavailable"`. API calls returning unknown categories or missing severities now correctly show `completed_uncertain` instead of misleading `success` status labels.
+* **Conditional Confidence Display**: Updated `ConfidenceBar.tsx`, `SkinAnalysisSummaryCard.tsx`, and `LiveDiagnosticPanel.tsx` to completely hide progress bars and display `"confidence not available"` if acne severity is not applicable, unknown, or uncertain.
+* **Strict Image Upload Stability**: Ensured `FormData` fields map safely, timeout handlers are caught cleanly, and loading indicators resolve in `finally` blocks for optimal upload stability.
+
+## New Chat First Image Sync & Mismatched Severity Confidence Display Fixes
+
+* **Start of Stream `"conversation"` Event**: Updated the backend chat route to stream a `"conversation"` event instantly at the beginning of the SSE stream for both refusal and agentic runs. This provides the frontend with the newly created conversation ID immediately upon image upload.
+* **Immediate Client State and Sidebar Sync**: Implemented support for parsing `"conversation"` events on the client. It updates the state `conversationId` and reloads the conversations list in the sidebar immediately when the stream starts.
+* **Non-Destructive History URL Sync**: Added a reactive `useEffect` hook that synchronizes the active `conversationId` state with browser history search parameters using `window.history.replaceState`, preventing page resets/refresh discrepancies without losing state.
+* **Dynamic Initial Load Selector**: Added a mount/auth `useEffect` hook that automatically loads the active conversation's messages on load/refresh if the URL contains a `conversationId` parameter.
+* **Acne Severity and Confidence Validation Helpers**: Created a library `severity-validation.ts` defining shared helpers (`isValidSeverity`, `isValidConfidence`, `shouldShowSeverityConfidence`).
+* **Conditional UI Confidence Overrides**: Integrated validation helpers across `ConfidenceBar.tsx`, `SkinAnalysisSummaryCard.tsx`, and `LiveDiagnosticPanel.tsx` to replace numeric confidence percentages with `"confidence not available"` and hide progress indicators if acne severity is not applicable, unknown, or uncertain.
+
+## Emergency WARNING Quality Image Upload Fixes
+
+* **Fixed Input Quality Status Typo mapping**: Corrected the nested lookup typo for client-submitted image quality objects in `evidence-grounder.ts` by checking `input.skinAnalysis.inputQuality?.quality?.status` as well as `input.skinAnalysis.inputQuality?.status`.
+* **Resolved Safety Validation Feedback Loops**: Modified `CONSERVATIVE_FALLBACK_TEXT` inside `critic-revision-loop.ts` to include warning keywords (`suboptimal lighting`, `resolution quality`), satisfying safety validation rules and preventing infinite LLM self-correction rewrites.
+* **Persistent SSE Streaming Error Fallback**: Configured the backend catch-all streaming handler in `chat.ts` to log and create a database record of the assistant fallback response in the `Message` collection. This prevents client connection drops and ensures state remains fully consistent on page reload.
+* **Immediate Conversation Event Delivery**: Validated the order of stream actions ensuring the client is notified of the `conversationId` metadata immediately when starting the stream, bypassing slow visual API calls or LLM analysis.
+* **Added Regression Smoke Test Case**: Integrated a `new_chat_first_image_warning_quality` case in `smoke-image-upload.ts` to simulate client-side warning quality payloads and assert SSE stream delivery.

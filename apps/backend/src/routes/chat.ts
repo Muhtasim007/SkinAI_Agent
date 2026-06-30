@@ -23,6 +23,8 @@ import {
   analyzeSkinFromImage,
   StoredSkinAnalysis,
 } from "../services/skin-apis";
+import { runVisualPipeline } from "../services/visual/visual-pipeline-router";
+import { evaluateSelectiveDeferral } from "../services/routing/uncertainty-evaluator";
 import { productSearch } from "../services/product-tools";
 import { getCart, addCartItem } from "../services/cart-service";
 import { prepareCheckout, confirmCheckout } from "../services/checkout-service";
@@ -206,6 +208,12 @@ chatRoutes.post("/chat", async (c) => {
 
     return streamSSE(c, async (stream) => {
       await stream.writeSSE({
+        event: "conversation",
+        data: JSON.stringify({
+          conversationId: String(conversationId),
+        }),
+      });
+      await stream.writeSSE({
         event: "token",
         data: JSON.stringify({ delta: refusal }),
       });
@@ -262,6 +270,13 @@ chatRoutes.post("/chat", async (c) => {
     c,
     async (stream) => {
       try {
+        await stream.writeSSE({
+          event: "conversation",
+          data: JSON.stringify({
+            conversationId: String(conversationId),
+            userMessageId: String(userMessageDoc._id),
+          }),
+        });
         if (process.env.AGENTIC_FRAMEWORK_ENABLED !== "true") {
           let skinAnalysis: any = undefined;
           if (parsed.file) {
@@ -275,14 +290,45 @@ chatRoutes.post("/chat", async (c) => {
                   qualityStatus: parsed.inputQuality?.quality?.status,
                 });
               }
-              const bytes = new Uint8Array(await parsed.file.arrayBuffer());
+              const bytes = await parsed.file.arrayBuffer();
               const start = Date.now();
-              const analyzed = await analyzeSkinFromImage({
-                filename: parsed.file.name,
-                bytes,
-                contentType: parsed.file.type,
+              const routerResult = await runVisualPipeline({
+                imageFile: {
+                  name: parsed.file.name,
+                  type: parsed.file.type,
+                  buffer: bytes
+                },
+                inputQuality: parsed.inputQuality
               });
-              skinAnalysis = { ...analyzed, inputQuality: parsed.inputQuality };
+              
+              const defResult = evaluateSelectiveDeferral({
+                severity: routerResult.severity,
+                confidence: routerResult.confidence,
+                uncertainty: routerResult.evidential?.uncertainty,
+                lesionCounts: routerResult.lesionCounts,
+                inputQualityStatus: parsed.inputQuality?.quality?.status,
+                redFlags: []
+              });
+
+              skinAnalysis = {
+                type: routerResult.provider === "external_api" ? routerResult.type : (routerResult.severity === "UNCERTAIN" ? undefined : "oily"),
+                condition: routerResult.provider === "external_api" ? routerResult.condition : (routerResult.severity === "UNCERTAIN" ? "unknown" : "acne"),
+                severity: routerResult.severity === "UNCERTAIN" ? undefined : (routerResult.severity === "VERY_SEVERE" ? "VerySevere" : routerResult.severity === "SEVERE" ? "Severe" : routerResult.severity === "MODERATE" ? "Moderate" : "Mild"),
+                yolo_count: routerResult.lesionCounts?.total,
+                acneSeverityRequired: routerResult.provider === "external_api" ? (routerResult.condition === "acne") : true,
+                confidence: {
+                  severity: routerResult.confidence,
+                },
+                apiSourceStatus: {
+                  skinType: routerResult.apiSourceStatus.externalApi ?? "success",
+                  skinCondition: routerResult.apiSourceStatus.externalApi ?? "success",
+                  acneSeverity: routerResult.apiSourceStatus.localVisualService ?? "success",
+                },
+                inputQuality: parsed.inputQuality,
+                evidential: routerResult.evidential,
+                selectiveDeferral: defResult,
+                provider: routerResult.provider
+              };
               if (process.env.DEBUG_IMAGE_UPLOAD === "true") {
                 console.log("[image-upload] skin analysis finished:", {
                   success: true,
@@ -531,6 +577,33 @@ chatRoutes.post("/chat", async (c) => {
         console.error("[chat:stream] fatal streaming error", err);
         if (parsed?.file) {
           const fallbackText = "I could not complete the full visual analysis from this image. This is non-diagnostic skincare support. Please retake the image in bright, even lighting if you want a better analysis. For now, consider a gentle cleanser, moisturizer, and sunscreen, and avoid strong active products if your skin feels irritated.";
+          
+          const fallbackMetadata = {
+            conversationId: String(conversationId),
+            skinAnalysis: {
+              condition: "UNCERTAIN",
+              severity: "UNCERTAIN",
+              safetyTriage: "UNCERTAIN",
+              apiSourceStatus: {
+                imageAnalysis: "failed"
+              }
+            },
+            warnings: ["IMAGE_ANALYSIS_FALLBACK_USED"]
+          };
+
+          await Message.create({
+            conversationId,
+            userId,
+            role: "assistant",
+            content: fallbackText,
+            metadata: fallbackMetadata,
+          }).catch(dbErr => console.error("[chat:stream-err] failed to save fallback message", dbErr));
+
+          await Conversation.updateOne(
+            { _id: conversationId, userId },
+            { $set: { updatedAt: new Date() } },
+          );
+
           const words = fallbackText.split(" ");
           for (const word of words) {
             await stream.writeSSE({
@@ -540,18 +613,7 @@ chatRoutes.post("/chat", async (c) => {
           }
           await stream.writeSSE({
             event: "metadata",
-            data: JSON.stringify({
-              conversationId: String(conversationId),
-              skinAnalysis: {
-                condition: "UNCERTAIN",
-                severity: "UNCERTAIN",
-                safetyTriage: "UNCERTAIN",
-                apiSourceStatus: {
-                  imageAnalysis: "failed"
-                }
-              },
-              warnings: ["IMAGE_ANALYSIS_FALLBACK_USED"]
-            }),
+            data: JSON.stringify(fallbackMetadata),
           });
         } else {
           await stream.writeSSE({

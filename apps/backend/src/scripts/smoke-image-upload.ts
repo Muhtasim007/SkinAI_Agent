@@ -131,6 +131,83 @@ async function runImageUploadTest() {
 
     console.log("✔ SSE response parsed. hasMetadata:", hasMetadata || bodyText.includes("metadata"), "analysisOk:", analysisOk, "hasDone:", hasDone);
     console.log("PASS image upload response returned JSON");
+
+    // Test case 2: WARNING quality image upload
+    console.log("Constructing FormData for WARNING quality image upload...");
+    const warnFormData = new FormData();
+    warnFormData.append("message", "Please analyze this image.");
+    warnFormData.append("image", file);
+    warnFormData.append(
+      "inputQuality",
+      JSON.stringify({
+        accepted: true,
+        quality: {
+          status: "WARNING",
+          score: 65,
+          warnings: [
+            "Image resolution is slightly low.",
+            "Suboptimal lighting detected."
+          ],
+          failReasons: []
+        }
+      })
+    );
+
+    const warnChatReq = new Request("http://localhost/api/chat", {
+      method: "POST",
+      headers: {
+        Cookie: sessionCookie,
+      },
+      body: warnFormData,
+    });
+
+    console.log("Sending WARNING quality chat request...");
+    const warnChatRes = await app.fetch(warnChatReq);
+    console.log("WARNING Chat Response status:", warnChatRes.status);
+    if (warnChatRes.status !== 200) {
+      console.error("FAIL: WARNING Chat endpoint did not return status 200:", warnChatRes.status);
+      if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
+      process.exit(1);
+    }
+    const warnBodyText = await warnChatRes.text();
+    if (!warnBodyText) {
+      console.error("FAIL: WARNING Chat endpoint returned empty response");
+      if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
+      process.exit(1);
+    }
+
+    // Parse SSE lines for warning case
+    let warnHasConv = false;
+    let warnHasMetadata = false;
+    let warnHasDone = false;
+    const warnLines = warnBodyText.split("\n");
+    for (const line of warnLines) {
+      if (line.includes("event: conversation")) {
+        warnHasConv = true;
+      }
+      if (line.startsWith("data: ")) {
+        const jsonStr = line.slice(6).trim();
+        try {
+          const parsed = JSON.parse(jsonStr);
+          if (parsed && typeof parsed === "object") {
+            if ("skinAnalysis" in parsed || "analysis" in parsed) {
+              warnHasMetadata = true;
+            }
+          }
+        } catch (_) {}
+      }
+      if (line.includes("event: done") || line.includes("done")) {
+        warnHasDone = true;
+      }
+    }
+
+    if (!warnHasConv) {
+      console.error("FAIL: WARNING response did not emit conversation SSE event. Body was:", warnBodyText);
+      if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
+      process.exit(1);
+    }
+    console.log("✔ WARNING SSE response parsed. hasConversation:", warnHasConv, "hasMetadata:", warnHasMetadata, "hasDone:", warnHasDone);
+    console.log("PASS warning image upload response returned JSON and conversation event");
   } catch (err) {
     console.error("FAIL: Chat fetch threw error:", err);
     if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });

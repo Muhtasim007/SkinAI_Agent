@@ -2,6 +2,7 @@
 
 import { UploadedImageMetadata, formatFileSize } from "./UserImageAttachmentCard";
 import { SafetyTriageBadge } from "./SafetyTriageBadge";
+import { shouldShowSeverityConfidence } from "@/lib/severity-validation";
 
 export function SkinAnalysisSummaryCard({
   skinSummary,
@@ -29,9 +30,43 @@ export function SkinAnalysisSummaryCard({
       <div className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <SummaryTile label="Analyzed image" value={uploadMetadata?.fileName ?? "not provided"} />
         <SummaryTile label="Image size" value={formatFileSize(uploadMetadata?.fileSize)} />
-        <SummaryTile label="Skin type" value={String(skinSummary.type ?? "unknown")} meta={viewMode === "expert" ? formatConfidence(confidence?.type) : undefined} />
-        <SummaryTile label="Estimated condition" value={String(skinSummary.condition ?? "unknown")} meta={viewMode === "expert" ? formatConfidence(confidence?.condition) : undefined} />
-        <SummaryTile label="Severity" value={String(skinSummary.severity ?? "not applicable")} meta={viewMode === "expert" ? formatConfidence(confidence?.severity) : undefined} />
+        <SummaryTile
+          label="Skin type"
+          value={String(skinSummary.type ?? "unknown")}
+          meta={
+            viewMode === "expert"
+              ? (skinSummary.type && skinSummary.type !== "unknown" && confidence?.type !== undefined
+                  ? formatConfidence(confidence.type)
+                  : "confidence not available")
+              : undefined
+          }
+        />
+        <SummaryTile
+          label="Estimated condition"
+          value={String(skinSummary.condition ?? "unknown")}
+          meta={
+            viewMode === "expert"
+              ? (skinSummary.condition && skinSummary.condition !== "unknown" && confidence?.condition !== undefined
+                  ? formatConfidence(confidence.condition)
+                  : "confidence not available")
+              : undefined
+          }
+        />
+        <SummaryTile
+          label="Severity"
+          value={String(skinSummary.severity ?? "not applicable")}
+          meta={
+            viewMode === "expert"
+              ? (shouldShowSeverityConfidence({
+                  finalSeverity: skinSummary.severity,
+                  confidence: confidence?.severity,
+                  severityStatus: skinSummary.severity,
+                })
+                  ? formatConfidence(confidence!.severity)
+                  : "confidence not available")
+              : undefined
+          }
+        />
         {viewMode === "expert" && (
           <>
             <SummaryTile label="YOLO count" value={String(skinSummary.yoloCount ?? "not applicable")} />
