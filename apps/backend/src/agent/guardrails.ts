@@ -48,8 +48,10 @@ export function guardUserInput(raw: string, ctx?: GuardrailContext): GuardrailDe
     /\b(buy|purchase|price|budget|under\s*\$|discount|stock)\b/i,
     /\b(show|find|search|latest|new|recommend|suggest)\b/i,
     /\b(compare|vs|versus|difference|better)\b/i,
-    /\b(review|rating|stars|feedback)\b/i,
+    /\b(summarize|summary|review\s*summary|summarise)\b/i,
+    /\b(reviews?|ratings?|stars?|feedback|customer\s+feedback)\b/i,
     /\b(skincare|skin|acne|spots|wrinkles|oily|dry|normal|combination|serum|cleanser|moisturizer|sunscreen)\b/i,
+    /\b(ingredient|ingredients|evidence|citation)\b/i,
     /\b(category|subcategory)\b/i,
     /\b(cart|bag|checkout|check out|order|tracking|track|report|pdf|history)\b/i,
   ];

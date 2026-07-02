@@ -59,20 +59,8 @@ function fmtDate(iso?: string): string {
 
 export function isReportableSkinSummary(skinSummary: Record<string, unknown> | null) {
   if (!skinSummary) return false;
-  const hasUsefulValue =
-    hasMeaningfulValue(skinSummary.type) ||
-    hasMeaningfulValue(skinSummary.condition) ||
-    hasMeaningfulValue(skinSummary.severity);
-  if (!hasUsefulValue) return false;
-
-  const apiStatus =
-    skinSummary.apiSourceStatus && typeof skinSummary.apiSourceStatus === "object"
-      ? (skinSummary.apiSourceStatus as Record<string, unknown>)
-      : null;
-  if (!apiStatus) return true;
-  const statuses = Object.values(apiStatus).map((value) => String(value ?? "").toLowerCase());
-  if (!statuses.length) return true;
-  return statuses.some((status) => status === "success");
+  // Report generation is allowed for any valid uploaded image analysis, even if visual results are uncertain or incomplete.
+  return true;
 }
 
 export function SkinReportCard({

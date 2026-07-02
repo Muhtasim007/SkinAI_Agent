@@ -1,0 +1,9 @@
+{
+  "name": "Local Skincare Guidelines Corpus",
+  "version": "1.0.0",
+  "description": "Evidence-informed text guidelines for non-diagnostic assistant RAG verification.",
+  "chunking": {
+    "strategy": "paragraph",
+    "minLength": 20
+  }
+}

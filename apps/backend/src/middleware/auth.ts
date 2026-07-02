@@ -77,6 +77,9 @@ export function requireRole(roleOrRoles: AuthContext["role"] | AuthContext["role
     if (!auth) {
       return c.json({ ok: false, error: "unauthorized", message: "Login required." }, 401);
     }
+    if (auth.demoMode && roles.some((role) => role === "admin" || role === "researcher")) {
+      return c.json({ ok: false, error: "unauthorized", message: "Login required." }, 401);
+    }
     if (!roles.includes(auth.role)) {
       return c.json({ ok: false, error: "forbidden", message: "Insufficient role." }, 403);
     }

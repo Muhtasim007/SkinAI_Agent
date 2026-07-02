@@ -39,6 +39,25 @@ export async function createSkinReport(input: CreateReportInput) {
     analysis: input.skinAnalysis,
   });
 
+  // Determine report mode based on safety triage level and analysis completeness
+  let reportMode: "standard_visual_support_report" | "uncertain_visual_support_report" | "high_risk_escalation_report" | "image_quality_retake_report" = "standard_visual_support_report";
+
+  const qualityObj = input.inputQuality ?? (input.skinAnalysis as any)?.inputQuality;
+  const isFailedQuality = qualityObj?.qualityStatus === "FAIL" || qualityObj?.quality?.status === "FAIL";
+  const isUncertainAnalysis = !input.skinAnalysis ||
+    triage.level === "UNCERTAIN" ||
+    !input.skinAnalysis.severity ||
+    !input.skinAnalysis.type ||
+    !input.skinAnalysis.condition;
+
+  if (triage.level === "HIGH_RISK") {
+    reportMode = "high_risk_escalation_report";
+  } else if (isFailedQuality) {
+    reportMode = "image_quality_retake_report";
+  } else if (isUncertainAnalysis) {
+    reportMode = "uncertain_visual_support_report";
+  }
+
   const explicitGrounding =
     input.recommendationGroundingId && Types.ObjectId.isValid(input.recommendationGroundingId)
       ? await RecommendationGrounding.findOne({
@@ -179,6 +198,7 @@ export async function createSkinReport(input: CreateReportInput) {
     selectedProductEvidence,
     evidenceSummary,
     disclaimer: MEDICAL_DISCLAIMER,
+    reportMode,
   });
 
   const reportHash = buildReportHash(safeReport);
@@ -195,6 +215,7 @@ export async function createSkinReport(input: CreateReportInput) {
     safetyTriage: triage,
     recommendationGroundingId: toObjectId(recommendationGroundingId),
     recommendationGroundingSummary,
+    reportMode,
     selectedProductIds: selectedProductIds
       .filter(Types.ObjectId.isValid)
       .map((id) => new Types.ObjectId(id)),

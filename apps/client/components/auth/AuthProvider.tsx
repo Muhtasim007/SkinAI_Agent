@@ -10,6 +10,10 @@ import {
   register as registerRequest,
   type AuthUser,
 } from "@/lib/backend";
+import { isAdminUser } from "@/lib/auth/isAdminUser";
+import Link from "next/link";
+import { ShieldAlert, Lock, RefreshCw, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 type AuthContextValue = {
   user: AuthUser | null;
@@ -141,25 +145,85 @@ export function ProtectedRoute({
   roles?: Array<"user" | "admin" | "researcher">;
 }) {
   const auth = React.useContext(AuthContext);
+  const pathname = usePathname();
+
   if (!auth || auth.loading) {
     return (
-      <div className="grid min-h-screen place-items-center bg-background text-sm text-muted-foreground">
-        Checking protected session...
-      </div>
-    );
-  }
-  if (!auth.authenticated) return null;
-  if (roles?.length && auth.user && !roles.includes(auth.user.role)) {
-    return (
-      <div className="grid min-h-screen place-items-center bg-background p-4 text-center">
-        <div className="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950/70">
-          <h1 className="text-lg font-semibold">Access restricted</h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            This workspace is available only to authorized admin or researcher accounts.
-          </p>
+      <main className="grid min-h-screen place-items-center bg-slate-50 dark:bg-slate-950 text-slate-500">
+        <div className="flex flex-col items-center gap-3">
+          <RefreshCw className="h-8 w-8 animate-spin text-teal-600 dark:text-teal-400" />
+          <span className="text-xs font-semibold">Checking protected session...</span>
         </div>
-      </div>
+      </main>
     );
   }
+
+  if (!auth.authenticated || (roles?.length && auth.demoMode)) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,rgba(13,148,136,0.18),transparent_32%),linear-gradient(180deg,#f8fafc,#eef7f6)] p-4 text-slate-950 dark:bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.16),transparent_32%),linear-gradient(180deg,#020617,#0f172a)] dark:text-slate-100">
+        <section className="w-full max-w-md rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-xl shadow-slate-950/10 backdrop-blur dark:border-slate-800 dark:bg-slate-950/78 text-center space-y-5">
+          <div className="flex justify-center">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
+              <Lock className="h-6 w-6 animate-pulse" />
+            </span>
+          </div>
+          <div className="space-y-2">
+            <h1 className="text-xl font-extrabold tracking-tight">Authentication Required</h1>
+            <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+              Please log in with an authorized account to access this page.
+            </p>
+          </div>
+          <div className="pt-2">
+            <Link href={`/login?next=${encodeURIComponent(pathname)}`}>
+              <Button className="w-full rounded-full bg-teal-600 hover:bg-teal-700 text-white dark:bg-teal-400 dark:text-slate-950">
+                Go to Login
+                <ArrowRight className="ml-1.5 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  // Check roles
+  if (roles?.length && auth.user) {
+    const isUserAdmin = isAdminUser(auth.user);
+    const hasRequiredRole = roles.some((role) => {
+      if (role === "admin") return isUserAdmin;
+      return role === auth.user?.role;
+    });
+
+    if (!hasRequiredRole) {
+      const isAdminRoute = roles.includes("admin");
+      return (
+        <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,rgba(13,148,136,0.18),transparent_32%),linear-gradient(180deg,#f8fafc,#eef7f6)] p-4 text-slate-950 dark:bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.16),transparent_32%),linear-gradient(180deg,#020617,#0f172a)] dark:text-slate-100">
+          <section className="w-full max-w-md rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-xl shadow-slate-950/10 backdrop-blur dark:border-slate-800 dark:bg-slate-950/78 text-center space-y-5">
+            <div className="flex justify-center">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400">
+                <ShieldAlert className="h-6 w-6 animate-pulse" />
+              </span>
+            </div>
+            <div className="space-y-2">
+              <h1 className="text-xl font-extrabold tracking-tight">Access Restricted</h1>
+              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+                {isAdminRoute
+                  ? "You do not have permission to access the admin dashboard."
+                  : "You do not have permission to access this page."}
+              </p>
+            </div>
+            <div className="pt-2">
+              <Link href="/chat">
+                <Button className="w-full rounded-full bg-teal-600 hover:bg-teal-700 text-white dark:bg-teal-400 dark:text-slate-950">
+                  Back to Chat
+                </Button>
+              </Link>
+            </div>
+          </section>
+        </main>
+      );
+    }
+  }
+
   return <>{children}</>;
 }

@@ -15,6 +15,7 @@ import { recommendationGroundingRoutes } from "./recommendation-grounding";
 import { reportRoutes } from "./reports";
 import { skinRoutes } from "./skin";
 import { agentTraceRoutes } from "./agent-traces";
+import { agentReplayRoutes } from "./agent-replay";
 import { evaluationRoutes } from "./evaluation";
 import { agentActionRoutes } from "./agent-actions";
 import { evidenceRoutes } from "./evidence";
@@ -28,6 +29,7 @@ import { reminderRoutes } from "./reminders";
 import { privacyRoutes } from "./privacy";
 import { openapiRoutes } from "../openapi";
 import { xaiRoutes } from "./xai";
+import { ingredientNotesRoutes } from "./ingredient-notes";
 
 export const api = new Hono();
 
@@ -63,6 +65,7 @@ api.route("/", preferenceRoutes);
 api.route("/", recommendationGroundingRoutes);
 api.route("/", reportRoutes);
 api.route("/", agentTraceRoutes);
+api.route("/", agentReplayRoutes);
 api.route("/", feedbackRoutes);
 api.route("/", agentActionRoutes);
 api.route("/", evidenceRoutes);
@@ -75,3 +78,4 @@ api.route("/", notificationRoutes);
 api.route("/", reminderRoutes);
 api.route("/", privacyRoutes);
 api.route("/", xaiRoutes);
+api.route("/", ingredientNotesRoutes);

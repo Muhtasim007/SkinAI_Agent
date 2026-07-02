@@ -16,6 +16,13 @@ import { PendingActionCard } from "./PendingActionCard";
 import { ViewModeToggle } from "./ViewModeToggle";
 import { ModelExplainabilityPanel } from "@/components/xai/ModelExplainabilityPanel";
 import { DeveloperDetailsPanel } from "./DeveloperDetailsPanel";
+import { AssistantThinkingIndicator, AssistantStage } from "./AssistantThinkingIndicator";
+import {
+  dedupeAttachments,
+  getCartAttachmentActionId,
+  getCartAttachmentProductId,
+  getReportAttachmentId,
+} from "@/lib/chat/dedupeAttachments";
 
 export type ChatBubbleMessage = {
   id: string;
@@ -34,6 +41,7 @@ export type ChatBubbleMessage = {
   trace?: Record<string, unknown> | null;
   personalizationActive?: boolean;
   pendingAction?: any | null;
+  attachments?: any[] | null;
   xaiImageFile?: File | null;
 };
 
@@ -41,36 +49,34 @@ export function cleanPatientViewContent(content: string): string {
   if (!content) return content;
   const lines = content.split("\n");
   const bannedPrefixes = [
-    "recommendation mode:",
-    "llm attempted:",
-    "llm failure reason:",
-    "fallback reason:",
-    "product source:",
-    "gpt/llm used:",
-    "database used:",
-    "candidate product count:",
-    "recommendation profile:",
-    "personalization used:",
-    "preference matched:",
-    "selected product ids:",
-    "selected product IDs:",
-    "hallucination guard:",
-    "safety recommendation guard:",
-    "safety reason:",
-    "database records created/updated:",
-    "database records created:",
-    "database record created:",
+    "recommendation mode",
+    "llm attempted",
+    "llm failure reason",
+    "fallback reason",
+    "product source",
+    "gpt/llm used",
+    "database used",
+    "candidate product count",
+    "recommendation profile",
+    "personalization used",
+    "preference matched",
+    "selected product id",
+    "selected product ids",
+    "hallucination guard",
+    "safety recommendation guard",
+    "safety reason",
+    "database records created",
+    "database record created",
     "agentactiontrace",
-    "agenttoolcall logs",
-    "api status:",
-    "yolo count:",
-    "yolo_count:"
+    "agenttoolcall",
+    "api status",
+    "yolo count",
+    "yolo_count"
   ];
 
   const filtered = lines.filter((line) => {
     const lower = line.toLowerCase().trim();
-    if (bannedPrefixes.some((p) => lower.startsWith(p))) return false;
-    if (lower.includes("database records created") || lower.includes("database record created")) return false;
+    if (bannedPrefixes.some((p) => lower.includes(p))) return false;
     return true;
   });
 
@@ -79,11 +85,24 @@ export function cleanPatientViewContent(content: string): string {
   return result;
 }
 
+export function isRenderablePendingAction(action: any) {
+  return Boolean(
+    action &&
+      typeof action === "object" &&
+      typeof (action.id ?? action._id) === "string" &&
+      typeof action.actionType === "string" &&
+      typeof action.status === "string" &&
+      action.preview &&
+      typeof action.preview === "object",
+  );
+}
+
 export function MessageBubble({
   message,
   viewMode = "patient",
   onToggleViewMode,
   isStreaming,
+  assistantStage,
   addingProductId,
   addedProductIds,
   comparedProductIds,
@@ -106,6 +125,7 @@ export function MessageBubble({
   viewMode?: "patient" | "expert";
   onToggleViewMode?: (mode: "patient" | "expert") => void;
   isStreaming: boolean;
+  assistantStage?: AssistantStage | null;
   addingProductId?: string | null;
   addedProductIds?: Set<string>;
   comparedProductIds?: string[];
@@ -123,7 +143,38 @@ export function MessageBubble({
   onToggleDeveloperTrace?: () => void;
   onApprovedPendingAction?: (actionId: string, result: any) => void;
   onDeclinedPendingAction?: (actionId: string) => void;
-}) {
+	}) {
+  const pendingAction = isRenderablePendingAction(message.pendingAction)
+    ? message.pendingAction
+    : null;
+  const primaryReportId =
+    typeof message.report?.reportId === "string"
+      ? message.report.reportId
+      : typeof message.report?.id === "string"
+      ? message.report.id
+      : "";
+  const primaryPendingActionId = String(pendingAction?.id ?? pendingAction?._id ?? "");
+  const primaryPendingProductId = String(
+    pendingAction?.payload?.productId ??
+      pendingAction?.payload?.productSlug ??
+      pendingAction?.preview?.productName ??
+      "",
+  );
+  const renderableAttachments = dedupeAttachments(message.attachments ?? []).filter((attachment) => {
+    if (attachment.type === "report") {
+      return getReportAttachmentId(attachment) !== primaryReportId;
+    }
+    if (attachment.type === "cart_confirmation") {
+      const actionId = getCartAttachmentActionId(attachment);
+      const productId = getCartAttachmentProductId(attachment);
+      return !(actionId && actionId === primaryPendingActionId) && !(productId && productId === primaryPendingProductId);
+    }
+    return true;
+  });
+  const cartConfirmationCount =
+    renderableAttachments.filter((attachment) => attachment.type === "cart_confirmation").length +
+    (pendingAction ? 1 : 0);
+
   return (
     <div
       className={cn(
@@ -143,8 +194,66 @@ export function MessageBubble({
       <div className="whitespace-pre-wrap">
         {viewMode === "patient" && message.role === "assistant"
           ? cleanPatientViewContent(message.content)
-          : message.content || (message.role === "assistant" && isStreaming ? "..." : "")}
+          : message.content}
       </div>
+
+      {message.role === "assistant" && message.content && (
+        message.content.includes("Which product should I summarize reviews for?") ||
+        message.content.includes("Which products would you like to compare?")
+      ) ? (
+        <div className="mt-1 rounded-xl border border-slate-200/70 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-900/40 space-y-2">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Quick options</div>
+          <div className="flex flex-wrap gap-2">
+            {message.content.includes("Which product should I summarize reviews for?") ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onFollowUpPrompt?.("Summarize reviews for the last recommended products.")}
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-300 hover:bg-teal-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                >
+                  Use last recommended products
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onFollowUpPrompt?.("Summarize reviews for my cart items.")}
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-300 hover:bg-teal-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                >
+                  Use cart items
+                </button>
+                <a
+                  href="/search"
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-300 hover:bg-teal-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 flex items-center"
+                >
+                  Search products
+                </a>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onFollowUpPrompt?.("Compare the last recommended products.")}
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-300 hover:bg-teal-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                >
+                  Compare last recommendations
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onFollowUpPrompt?.("Compare my cart items.")}
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-300 hover:bg-teal-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                >
+                  Compare cart items
+                </button>
+                <a
+                  href="/search"
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-300 hover:bg-teal-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 flex items-center"
+                >
+                  Search products
+                </a>
+              </>
+            )}
+          </div>
+        </div>
+      ) : null}
 
       {message.role === "user" ? (
         <UserImageAttachmentCard metadata={message.imageMetadata} />
@@ -221,21 +330,81 @@ export function MessageBubble({
           {message.report ? (
             <MedicalStyleReportPreview
               report={message.report}
+              viewMode={viewMode}
               onQuickLook={onQuickLookReport}
               onOpenFullReport={onOpenFullReport}
               onViewHistory={onOpenReports}
             />
           ) : null}
 
-          {message.pendingAction ? (
+          {pendingAction ? (
             <PendingActionCard
-              actionId={message.pendingAction.id}
-              actionType={message.pendingAction.actionType}
-              status={message.pendingAction.status}
-              preview={message.pendingAction.preview}
-              onApproved={(res) => onApprovedPendingAction?.(message.pendingAction.id, res)}
-              onDeclined={() => onDeclinedPendingAction?.(message.pendingAction.id)}
+              actionId={pendingAction.id ?? pendingAction._id}
+              actionType={pendingAction.actionType}
+              status={pendingAction.status}
+              preview={pendingAction.preview}
+              onApproved={(res) => onApprovedPendingAction?.(pendingAction.id ?? pendingAction._id, res)}
+              onDeclined={() => onDeclinedPendingAction?.(pendingAction.id ?? pendingAction._id)}
             />
+          ) : null}
+
+          {renderableAttachments.length > 0 ? (
+            <div className="space-y-3 w-full">
+              {cartConfirmationCount > 1 ? (
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  Confirm recommended products
+                </div>
+              ) : null}
+              {renderableAttachments.map((attachment) => {
+                if (attachment.type === "cart_confirmation") {
+                  const actionId = getCartAttachmentActionId(attachment);
+                  const productId = getCartAttachmentProductId(attachment);
+                  return (
+                    <PendingActionCard
+                      key={`cart-confirmation-${actionId || productId}`}
+                      actionId={actionId}
+                      actionType="cart_add_item"
+                      status={attachment.status}
+                      preview={{
+                        title: "Confirm add to cart",
+                        productName: attachment.productName,
+                        price: attachment.price,
+                        quantity: attachment.quantity,
+                        safetyProfile: attachment.safetyProfile,
+                      }}
+                      onApproved={(res) => onApprovedPendingAction?.(actionId, res)}
+                      onDeclined={() => onDeclinedPendingAction?.(actionId)}
+                    />
+                  );
+                }
+                if (attachment.type === "report") {
+                  const reportId = getReportAttachmentId(attachment);
+                  return (
+                    <MedicalStyleReportPreview
+                      key={`report-${reportId}`}
+                      report={attachment}
+                      viewMode={viewMode}
+                      onQuickLook={onQuickLookReport}
+                      onOpenFullReport={onOpenFullReport}
+                      onViewHistory={onOpenReports}
+                    />
+                  );
+                }
+                if (attachment.type === "ui_action" && attachment.action === "open_report_history") {
+                  return (
+                    <button
+                      key={`ui-action-${attachment.action}-${attachment.href ?? "reports"}`}
+                      type="button"
+                      onClick={() => onOpenReports?.()}
+                      className="w-fit rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800 transition hover:bg-teal-100 dark:border-teal-900/60 dark:bg-teal-950/40 dark:text-teal-200"
+                    >
+                      {attachment.label ?? "Open Report History"}
+                    </button>
+                  );
+                }
+                return null;
+              })}
+            </div>
           ) : null}
 
           <DeveloperDetailsPanel

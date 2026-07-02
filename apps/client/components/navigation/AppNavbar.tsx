@@ -10,6 +10,7 @@ import {
   Calendar,
   Search,
   Sparkle,
+  ShoppingCart,
 } from "lucide-react";
 import { NavPill } from "./NavPill";
 import { NavMoreMenu } from "./NavMoreMenu";
@@ -18,6 +19,7 @@ import { WorkspaceBreadcrumb } from "./WorkspaceBreadcrumb";
 import { MobileBottomDock } from "./MobileBottomDock";
 import { MobileMoreSheet } from "./MobileMoreSheet";
 import { NotificationBell } from "../notifications/NotificationBell";
+import { isAdminUser } from "@/lib/auth/isAdminUser";
 
 export type ChatPanelKey = "cart" | "reports" | "orders" | "grounding" | "preferences" | "notifications";
 
@@ -156,7 +158,7 @@ export function AppNavbar({
               );
             })}
             <NavMoreMenu
-              userRole={user?.role}
+              userRole={!demoMode && user && isAdminUser(user) ? "admin" : (user?.role || "user")}
               activePanel={activePanel}
               cartItemCount={cartItemCount}
               onTogglePanel={onTogglePanel}
@@ -185,7 +187,7 @@ export function AppNavbar({
               );
             })}
             <NavMoreMenu
-              userRole={user?.role}
+              userRole={!demoMode && user && isAdminUser(user) ? "admin" : (user?.role || "user")}
               activePanel={activePanel}
               cartItemCount={cartItemCount}
               onTogglePanel={onTogglePanel}
@@ -224,6 +226,22 @@ export function AppNavbar({
               </button>
             )}
 
+            {/* Cart Button */}
+            <button
+              type="button"
+              onClick={() => onTogglePanel("cart")}
+              aria-label="Open cart"
+              title="Shopping Cart"
+              className="relative grid h-8 w-8 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              {cartItemCount > 0 && (
+                <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-teal-600 px-1 text-[8px] font-bold text-white dark:bg-teal-400 dark:text-slate-950">
+                  {cartItemCount > 9 ? "9+" : cartItemCount}
+                </span>
+              )}
+            </button>
+
             {/* Notification Bell */}
             <NotificationBell
               unreadCount={unreadNotificationsCount}
@@ -255,7 +273,7 @@ export function AppNavbar({
       />
       <MobileMoreSheet
         open={mobileMoreOpen}
-        userRole={user?.role}
+        userRole={!demoMode && user && isAdminUser(user) ? "admin" : (user?.role || "user")}
         activePanel={activePanel}
         cartItemCount={cartItemCount}
         unreadNotificationsCount={unreadNotificationsCount}

@@ -7,12 +7,19 @@ import { MessageBubble } from "./MessageBubble";
 import { AnalysisStatusStepper } from "./AnalysisStatusStepper";
 import { WelcomeHero } from "./WelcomeHero";
 import type { UploadedImageMetadata } from "./UserImageAttachmentCard";
+import { isHiddenPatientDebugMessage } from "@/lib/chat/debug-message-filter";
+import { removeFalseGenericImageFailures } from "@/lib/chat/removeFalseGenericFailures";
+import { dedupeMessagesById } from "@/lib/chat/mergeMessages";
+
+import { AssistantStage } from "./AssistantThinkingIndicator";
+import { StreamingAssistantBubble } from "./StreamingAssistantBubble";
 
 export function ChatWorkspace({
   viewMode,
   onToggleViewMode,
   messages,
   isStreaming,
+  assistantStage,
   skinSummary,
   uploadMetadata,
   safetyTriage,
@@ -42,11 +49,14 @@ export function ChatWorkspace({
   onReviewSummary,
   onApprovedPendingAction,
   onDeclinedPendingAction,
+  pendingAssistant,
+  onRevealComplete,
 }: {
   viewMode: "patient" | "expert";
   onToggleViewMode: (mode: "patient" | "expert") => void;
   messages: ChatBubbleMessage[];
   isStreaming: boolean;
+  assistantStage?: AssistantStage | null;
   skinSummary: Record<string, unknown> | null;
   uploadMetadata?: UploadedImageMetadata | null;
   safetyTriage: Record<string, unknown> | null;
@@ -76,8 +86,30 @@ export function ChatWorkspace({
   onReviewSummary: (evidence: ProductEvidence) => void;
   onApprovedPendingAction?: (actionId: string, result: any) => void;
   onDeclinedPendingAction?: (actionId: string) => void;
+  pendingAssistant?: {
+    tempId: string;
+    requestId: string;
+    stage: AssistantStage;
+    streamBuffer: string;
+    finalMessage?: ChatBubbleMessage | null;
+    revealMode: "thinking" | "streaming" | "revealing" | "done";
+  } | null;
+  onRevealComplete: (finalMsg: ChatBubbleMessage) => void;
 }) {
-  const hasSkinAnalysis = messages.some((m) => Boolean(m.skinAnalysis)) || Boolean(skinSummary);
+  const visibleMessages = React.useMemo(() => {
+    const filtered = messages.filter((message) => !isHiddenPatientDebugMessage(message));
+    return dedupeMessagesById(removeFalseGenericImageFailures(filtered));
+  }, [messages]);
+
+  const hasSkinAnalysis = visibleMessages.some((m) => Boolean(m.skinAnalysis)) || Boolean(skinSummary);
+
+  if (process.env.NODE_ENV !== "production") {
+    const ids = visibleMessages.map(m => m.id || (m as any)._id || (m as any).tempId).filter(Boolean);
+    const duplicates = ids.filter((item, index) => ids.indexOf(item) !== index);
+    if (duplicates.length > 0) {
+      console.warn("[ChatWorkspace] Duplicate message keys detected:", duplicates);
+    }
+  }
 
   return (
     <div
@@ -85,7 +117,7 @@ export function ChatWorkspace({
       className="min-h-0 flex-1 overflow-y-auto"
     >
       <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col gap-4 px-4 py-5 pb-32 sm:px-6">
-        {messages.length === 0 ? (
+        {visibleMessages.length === 0 ? (
           <WelcomeHero
             hasSkinAnalysis={hasSkinAnalysis}
             onStartScan={onStartScan}
@@ -94,13 +126,14 @@ export function ChatWorkspace({
           />
         ) : null}
         <div className="space-y-4">
-          {messages.map((message) => (
-            <MessageBubble
-              key={message.id}
-              message={message}
+          {visibleMessages.map((message, index) => (
+              <MessageBubble
+                key={message.id ?? (message as any)._id ?? (message as any).tempId ?? `${message.role}-${(message as any).createdAt}-${index}`}
+                message={message}
               viewMode={viewMode}
               onToggleViewMode={onToggleViewMode}
               isStreaming={isStreaming}
+              assistantStage={assistantStage}
               addingProductId={addingProductId}
               addedProductIds={addedProductIds}
               comparedProductIds={comparedProductIds}
@@ -120,10 +153,39 @@ export function ChatWorkspace({
               onDeclinedPendingAction={onDeclinedPendingAction}
             />
           ))}
+
+          {pendingAssistant && pendingAssistant.revealMode !== "done" && (
+            <StreamingAssistantBubble
+              viewMode={viewMode}
+              onToggleViewMode={onToggleViewMode}
+              stage={pendingAssistant.stage}
+              streamBuffer={pendingAssistant.streamBuffer}
+              finalMessage={pendingAssistant.finalMessage}
+              revealMode={pendingAssistant.revealMode}
+              onRevealComplete={onRevealComplete}
+              addingProductId={addingProductId}
+              addedProductIds={addedProductIds}
+              comparedProductIds={comparedProductIds}
+              onOpenOrdersPanel={() => onFollowUpAction("open_orders")}
+              onAddToCart={onAddToCart}
+              onCompare={onCompare}
+              onReviewSummary={onReviewSummary}
+              onAddRoutineToCart={onAddRoutineToCart}
+              onFollowUpPrompt={onFollowUpPrompt}
+              onFollowUpAction={onFollowUpAction}
+              onOpenPreferences={onOpenPreferences}
+              onQuickLookReport={onQuickLookReport}
+              onOpenFullReport={onOpenFullReport}
+              onOpenReports={onOpenReports}
+              onToggleDeveloperTrace={onToggleDeveloperTrace}
+              onApprovedPendingAction={onApprovedPendingAction}
+              onDeclinedPendingAction={onDeclinedPendingAction}
+            />
+          )}
           
-          {isStreaming ? (
+          {Boolean(isStreaming || (pendingAssistant && pendingAssistant.revealMode !== "done")) && viewMode === "expert" ? (
             <AnalysisStatusStepper
-              active={isStreaming}
+              active={Boolean(isStreaming || (pendingAssistant && pendingAssistant.revealMode !== "done"))}
               complete={hasSkinAnalysis}
               safetyTriage={safetyTriage}
             />

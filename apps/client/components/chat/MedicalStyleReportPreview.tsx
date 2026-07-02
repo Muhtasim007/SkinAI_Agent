@@ -27,11 +27,13 @@ function fmtDate(iso?: string): string {
 
 export function MedicalStyleReportPreview({
   report,
+  viewMode = "patient",
   onQuickLook,
   onOpenFullReport,
   onViewHistory,
 }: {
   report: Record<string, unknown> | null;
+  viewMode?: "patient" | "expert";
   onQuickLook?: (reportId: string) => void;
   onOpenFullReport?: (reportId: string) => void;
   onViewHistory?: () => void;
@@ -47,6 +49,17 @@ export function MedicalStyleReportPreview({
 
   const safetyLevel = safetyTriage?.level;
   const hasReportId = typeof report.reportId === "string" && report.reportId.length > 0;
+  const reportMode = typeof report.reportMode === "string" ? report.reportMode : "standard_visual_support_report";
+  const isUncertainReport = reportMode === "uncertain_visual_support_report";
+
+  let typeLabel = "Non-diagnostic visual support report";
+  if (isUncertainReport) {
+    typeLabel = "Conservative non-diagnostic support report";
+  } else if (reportMode === "high_risk_escalation_report") {
+    typeLabel = "High-risk safety escalation report";
+  } else if (reportMode === "image_quality_retake_report") {
+    typeLabel = "Image quality retake report";
+  }
 
   return (
     <section className="rounded-2xl border border-teal-200/70 bg-white/86 p-4 shadow-sm shadow-teal-950/5 backdrop-blur dark:border-teal-900/50 dark:bg-slate-950/72">
@@ -65,12 +78,30 @@ export function MedicalStyleReportPreview({
 
       <div className="grid gap-2 text-xs sm:grid-cols-2">
         {hasReportId ? <ReportFact label="Report ID" value={fmt(report.reportId)} /> : null}
+        <ReportFact label="Type" value={typeLabel} />
+        {isUncertainReport ? (
+          <ReportFact label="Status" value="Generated from uncertain visual result" />
+        ) : null}
         {report.generatedAt ? <ReportFact label="Generated" value={fmtDate(String(report.generatedAt))} /> : null}
         {safetyLevel ? <ReportFact label="Safety level" value={fmt(safetyLevel)} /> : null}
         {upload?.fileName ? <ReportFact label="Analyzed image" value={fmt(upload.fileName)} /> : null}
         {profile?.explanation ? <ReportFact label="Recommendation profile" value={fmt(profile.explanation)} /> : null}
         {products.length > 0 ? <ReportFact label="Products included" value={String(products.length)} /> : null}
         <ReportFact label="Image stored" value="No" />
+
+        {/* Expert View Metadata */}
+        {viewMode === "expert" && reportMode ? (
+          <ReportFact label="Report Mode" value={String(reportMode)} />
+        ) : null}
+        {viewMode === "expert" && report.reportHash ? (
+          <ReportFact label="Report Hash" value={String(report.reportHash)} />
+        ) : null}
+        {viewMode === "expert" && (report as any).visualPipelineProvider ? (
+          <ReportFact label="Visual Provider" value={String((report as any).visualPipelineProvider)} />
+        ) : null}
+        {viewMode === "expert" && (report as any).selectiveDeferral?.reasonCodes?.length > 0 ? (
+          <ReportFact label="Deferral Reasons" value={(report as any).selectiveDeferral.reasonCodes.join(", ")} />
+        ) : null}
       </div>
 
       <p className="mt-3 flex gap-2 rounded-xl border border-amber-200 bg-amber-50 p-2 text-xs leading-5 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">

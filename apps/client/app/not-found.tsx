@@ -20,7 +20,7 @@ export default function NotFoundPage() {
         <div className="space-y-2">
           <h1 className="text-xl font-extrabold tracking-tight">Page Not Found (404)</h1>
           <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
-            The page you are looking for does not exist, has been moved, or is restricted.
+            Page not found.
           </p>
         </div>
 

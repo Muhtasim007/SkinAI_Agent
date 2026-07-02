@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import { ensureDbConnected } from "../db/ensure";
 import app from "../index";
 import { User } from "../models/user";
+import { Message } from "../models/message";
 
 // Tiny 1x1 JPEG base64
 const tinyJpegB64 = "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
@@ -92,7 +93,13 @@ async function runImageUploadTest() {
       process.exit(1);
     }
 
+    // Regression: new_chat_first_image_false_generic_failure
     // Parse SSE lines
+    let hasConversation = false;
+    let conversationId = "";
+    let hasFinal = false;
+    let finalAssistantText = "";
+    let finalAssistantMessageId = "";
     let hasMetadata = false;
     let hasDone = false;
     let fallbackUsed = false;
@@ -112,6 +119,18 @@ async function runImageUploadTest() {
                 analysisOk = true;
               }
             }
+            if (typeof parsed.conversationId === "string") {
+              hasConversation = true;
+              conversationId = parsed.conversationId;
+            }
+            if (parsed.type === "final" && parsed.message?.role === "assistant") {
+              hasFinal = true;
+              finalAssistantText = parsed.message.content || "";
+              finalAssistantMessageId = parsed.message.id || "";
+              if (typeof parsed.conversationId === "string") {
+                conversationId = parsed.conversationId;
+              }
+            }
             if (parsed.warnings?.includes("IMAGE_ANALYSIS_FALLBACK_USED")) {
               fallbackUsed = true;
             }
@@ -123,13 +142,51 @@ async function runImageUploadTest() {
       }
     }
 
+    if (!hasConversation || !conversationId) {
+      console.error("FAIL: New chat image upload did not emit conversation SSE event. Body was:", bodyText);
+      if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
+      process.exit(1);
+    }
+
+    if (!hasFinal || !finalAssistantMessageId || !finalAssistantText.trim()) {
+      console.error("FAIL: New chat image upload did not emit final assistant message. Body was:", bodyText);
+      if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
+      process.exit(1);
+    }
+
+    if (finalAssistantText.includes("connection or analysis service failed")) {
+      console.error("FAIL: New chat first image final response contained generic connection failure!");
+      if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
+      process.exit(1);
+    }
+
+    if (finalAssistantText.includes("Recovered saved assistant response after stream interruption.")) {
+      console.error("FAIL: New chat first image final response contained recovery debug text!");
+      if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
+      process.exit(1);
+    }
+
+    const savedAssistant = await Message.findOne({
+      _id: new mongoose.Types.ObjectId(finalAssistantMessageId),
+      conversationId: new mongoose.Types.ObjectId(conversationId),
+      userId,
+      role: "assistant",
+    }).lean();
+
+    if (!savedAssistant?.content) {
+      console.error("FAIL: Final assistant message was not saved for recovery refetch.");
+      if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
+      process.exit(1);
+    }
+
     if (!hasMetadata && !bodyText.includes("metadata")) {
       console.error("FAIL: Response did not include metadata or skin analysis. Body was:", bodyText);
       if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
       process.exit(1);
     }
 
-    console.log("✔ SSE response parsed. hasMetadata:", hasMetadata || bodyText.includes("metadata"), "analysisOk:", analysisOk, "hasDone:", hasDone);
+    console.log("✔ SSE response parsed. hasConversation:", hasConversation, "hasFinal:", hasFinal, "hasMetadata:", hasMetadata || bodyText.includes("metadata"), "analysisOk:", analysisOk, "hasDone:", hasDone);
+    console.log("✔ Recovery refetch candidate saved assistant:", String(savedAssistant._id));
     console.log("PASS image upload response returned JSON");
 
     // Test case 2: WARNING quality image upload
@@ -180,6 +237,8 @@ async function runImageUploadTest() {
     let warnHasConv = false;
     let warnHasMetadata = false;
     let warnHasDone = false;
+    let warnDoneCode = "";
+    let warnAssistantText = "";
     const warnLines = warnBodyText.split("\n");
     for (const line of warnLines) {
       if (line.includes("event: conversation")) {
@@ -192,6 +251,12 @@ async function runImageUploadTest() {
           if (parsed && typeof parsed === "object") {
             if ("skinAnalysis" in parsed || "analysis" in parsed) {
               warnHasMetadata = true;
+            }
+            if (parsed.delta) {
+              warnAssistantText += parsed.delta;
+            }
+            if (parsed.code) {
+              warnDoneCode = parsed.code;
             }
           }
         } catch (_) {}
@@ -206,6 +271,17 @@ async function runImageUploadTest() {
       if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
       process.exit(1);
     }
+
+    // Regression checks
+    console.log("✔ WARNING Assistant Text length:", warnAssistantText.length);
+    console.log("✔ WARNING Done Code:", warnDoneCode);
+
+    if (warnAssistantText.includes("connection or analysis service failed")) {
+      console.error("FAIL: WARNING assistant response contained generic failure message!");
+      if (userId) await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
+      process.exit(1);
+    }
+
     console.log("✔ WARNING SSE response parsed. hasConversation:", warnHasConv, "hasMetadata:", warnHasMetadata, "hasDone:", warnHasDone);
     console.log("PASS warning image upload response returned JSON and conversation event");
   } catch (err) {

@@ -60,8 +60,14 @@ export async function runCriticRevisionLoopAgent(input: {
     attemptCount++;
   }
 
+  const hasQualityWarning =
+    input.evidence?.visualEvidence?.inputQualityStatus === "WARNING" ||
+    input.evidence?.inputQualityStatus === "WARNING";
+
   return {
-    finalText: CONSERVATIVE_FALLBACK_TEXT,
+    finalText: hasQualityWarning
+      ? `The image result is uncertain because the photo quality had warnings such as suboptimal lighting or low resolution. I’ll keep the guidance conservative. This is non-diagnostic skincare support and does not replace a dermatologist or licensed clinician. Retaking the image in bright, even lighting may improve reliability.`
+      : CONSERVATIVE_FALLBACK_TEXT,
     attempts,
     fallbackUsed: true,
   };

@@ -8,6 +8,7 @@ import SpeechRecognition, {
 import * as faceapi from "face-api.js";
 import { apiFetch, AUTH_HEADERS, BACKEND_URL } from "@/lib/backend";
 import { parseSSE } from "@/lib/sse";
+import { getGlobalLocale } from "@/lib/i18n";
 import { SkinReportCard, isReportableSkinSummary } from "@/components/chat/SkinReportCard";
 import { CartPanel } from "@/components/chat/CartPanel";
 import { CheckoutPanel } from "@/components/chat/CheckoutPanel";
@@ -16,7 +17,7 @@ import { OrdersPanel, type OrderHistoryItem } from "@/components/chat/OrdersPane
 import { type OrderSummary } from "@/components/chat/OrderHistoryMessage";
 import { ReportHistoryPanel } from "@/components/chat/ReportHistoryPanel";
 import type { ProductEvidence } from "@/components/chat/ProductEvidenceCard";
-import type { ChatBubbleMessage } from "@/components/chat/MessageBubble";
+import { isRenderablePendingAction, type ChatBubbleMessage } from "@/components/chat/MessageBubble";
 import type { UploadedImageMetadata } from "@/components/chat/UserImageAttachmentCard";
 import { AppShell } from "@/components/chat/AppShell";
 import { TopGlassNav, type ChatPanelKey } from "@/components/chat/TopGlassNav";
@@ -46,15 +47,47 @@ import {
 } from "@/lib/backend";
 import { approveAgentAction, declineAgentAction } from "@/lib/agent-actions";
 import { FaceGatekeeperV2Result, FaceGatekeeperQualityStatus } from "@/components/chat/ImageQualityBadge";
+import { mergeMessagesById } from "@/lib/chat/mergeMessages";
+import { AssistantStage } from "@/components/chat/AssistantThinkingIndicator";
+import {
+  GENERIC_IMAGE_ANALYSIS_FAILURE_TEXT,
+  isGenericImageAnalysisFailureMessage,
+  isHiddenPatientDebugMessage,
+  removeFalseGenericImageFailure,
+} from "@/lib/chat/debug-message-filter";
+import { removeFalseGenericImageFailures } from "@/lib/chat/removeFalseGenericFailures";
 import { CaptureGuidanceCard } from "@/components/chat/CaptureGuidanceCard";
 import { useCommandBar } from "@/hooks/useCommandBar";
 import { CommandBar } from "@/components/search/CommandBar";
 import { ProductCompareDrawer } from "@/components/products/ProductCompareDrawer";
 import { NotificationCenter } from "@/components/notifications/NotificationCenter";
+import { isAdminUser } from "@/lib/auth/isAdminUser";
+import { dedupeAttachments, getCartAttachmentActionId } from "@/lib/chat/dedupeAttachments";
 
 type ChatMessage = ChatBubbleMessage & {
   id: string;
+  _id?: string;
+  tempId?: string;
+  createdAt?: string;
+  metadata?: Record<string, unknown>;
 };
+
+function sanitizeIncomingMessages(messages: ChatMessage[]): ChatMessage[] {
+  return removeFalseGenericImageFailure(
+    messages.filter((message) => !isHiddenPatientDebugMessage(message)),
+  );
+}
+
+function mergeSanitizedMessages(existing: ChatMessage[], incoming: ChatMessage[]): ChatMessage[] {
+  return mergeMessagesById(
+    sanitizeIncomingMessages(existing),
+    sanitizeIncomingMessages(incoming),
+  );
+}
+
+function sanitizeMessageState(messages: ChatMessage[]): ChatMessage[] {
+  return mergeMessagesById([], sanitizeIncomingMessages(messages));
+}
 
 type JsonRecord = Record<string, unknown>;
 
@@ -71,6 +104,15 @@ export default function ChatPage() {
   const [messages, setMessages] = React.useState<ChatMessage[]>([]);
   const [input, setInput] = React.useState("");
   const [isStreaming, setIsStreaming] = React.useState(false);
+  const [assistantStage, setAssistantStage] = React.useState<AssistantStage | null>(null);
+  const [pendingAssistant, setPendingAssistant] = React.useState<{
+    tempId: string;
+    requestId: string;
+    stage: AssistantStage;
+    streamBuffer: string;
+    finalMessage?: ChatMessage | null;
+    revealMode: "thinking" | "streaming" | "revealing" | "done";
+  } | null>(null);
   const [imageFile, setImageFile] = React.useState<File | null>(null);
   const [currentAnalysisImageFile, setCurrentAnalysisImageFile] = React.useState<File | null>(null);
   const [qualityResult, setQualityResult] = React.useState<FaceGatekeeperV2Result | null>(null);
@@ -163,6 +205,28 @@ export default function ChatPage() {
   const [isNearBottom, setIsNearBottom] = React.useState(true);
   const faceModelsLoadedRef = React.useRef(false);
   const faceModelsLoadingRef = React.useRef<Promise<void> | null>(null);
+
+  const pendingRequestRef = React.useRef<{
+    requestId: string;
+    conversationId: string | null;
+    tempAssistantId: string;
+    startedAt: number;
+    hasFinalEvent: boolean;
+    isRecovering: boolean;
+  } | null>(null);
+
+  const hasFinalEventRef = React.useRef(false);
+  const isRecoveringRef = React.useRef(false);
+
+  const pendingUploadRef = React.useRef<{
+    conversationId: string | null;
+    startedAt: Date;
+  } | null>(null);
+  const conversationIdRef = React.useRef<string | null>(null);
+
+  React.useEffect(() => {
+    conversationIdRef.current = conversationId;
+  }, [conversationId]);
 
   const {
     transcript,
@@ -428,12 +492,22 @@ export default function ChatPage() {
   }
 
   function startNewChat() {
+    abortRef.current?.abort();
+    pendingRequestRef.current = null;
+    pendingUploadRef.current = null;
+    conversationIdRef.current = null;
+    hasFinalEventRef.current = false;
+    isRecoveringRef.current = false;
+    setIsStreaming(false);
+    setAssistantStage(null);
     setConversationId(null);
+    setPendingAssistant(null);
     setMessages([]);
     setImageFile(null);
     setCurrentAnalysisImageFile(null);
     setQualityResult(null);
     setUploadTimestamp(null);
+    setAnalysisStatus("Idle");
     setSkinSummary(null);
     setSkinAnalysis(null);
     setLatestUploadMetadata(null);
@@ -465,16 +539,24 @@ export default function ChatPage() {
   }
 
   async function openConversation(id: string) {
+    abortRef.current?.abort();
+    pendingRequestRef.current = null;
+    setIsStreaming(false);
+    setAssistantStage(null);
+    setPendingAssistant(null);
+    hasFinalEventRef.current = false;
+    isRecoveringRef.current = false;
     const res = await fetch(`${BACKEND_URL}/api/conversations/${id}`, {
       credentials: "include",
       headers: AUTH_HEADERS,
     });
     if (!res.ok) throw new Error(await res.text());
     const json = (await res.json()) as {
-      messages: Array<{ id: string; role: string; content: string; toolName?: string; metadata?: JsonRecord }>;
+      messages: Array<{ id: string; role: string; content: string; toolName?: string; metadata?: JsonRecord; attachments?: any[]; createdAt?: string }>;
       skinAnalysis?: unknown;
     };
     setConversationId(id);
+    conversationIdRef.current = id;
     setImageFile(null);
     setCurrentAnalysisImageFile(null);
     setQualityResult(null);
@@ -505,6 +587,8 @@ export default function ChatPage() {
           id: m.id,
           role: "user",
           content: m.content,
+          metadata: m.metadata,
+          createdAt: m.createdAt,
           imageMetadata: getUploadedImageMetadata(m.metadata),
         });
       } else if (m.role === "assistant") {
@@ -522,6 +606,8 @@ export default function ChatPage() {
           id: m.id,
           role: "assistant",
           content: m.content,
+          metadata: meta,
+          createdAt: m.createdAt,
           orders: meta.orders as OrderSummary[] | undefined,
           skinAnalysis: skinAnalysisVal,
           skinSummary: skinSummaryVal,
@@ -533,14 +619,16 @@ export default function ChatPage() {
           trace: (meta.actionTrace || meta.trace) as JsonRecord | null,
           personalizationActive: groundingVal?.personalizationUsed === true || personalizationVal?.used === true,
           pendingAction: meta.pendingAction || null,
+          attachments: dedupeAttachments(m.attachments || []),
         });
       }
     }
 
-    setMessages(chatBubbleMessages);
+    const sanitizedChatBubbleMessages = sanitizeMessageState(chatBubbleMessages);
+    setMessages(removeFalseGenericImageFailures(sanitizedChatBubbleMessages));
 
     // Sync page-level states to match the latest assistant response
-    const lastAssistantMsg = [...chatBubbleMessages].reverse().find((m) => m.role === "assistant");
+    const lastAssistantMsg = [...sanitizedChatBubbleMessages].reverse().find((m) => m.role === "assistant");
     if (lastAssistantMsg) {
       if (lastAssistantMsg.skinAnalysis) {
         setSkinAnalysis(lastAssistantMsg.skinAnalysis);
@@ -658,9 +746,234 @@ export default function ChatPage() {
     if (activePanel === "grounding") loadLatestTrace().catch((e) => toast.error(String(e)));
   }, [activePanel, auth.authenticated]);
 
+  type SavedAssistantMessage = {
+    id: string;
+    _id?: string;
+    role: string;
+    content: string;
+    toolName?: string;
+    metadata?: JsonRecord;
+    attachments?: any[];
+    createdAt?: string;
+  };
+
+  function sleep(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  async function fetchConversationMessages(convId: string): Promise<SavedAssistantMessage[]> {
+    const res = await fetch(`${BACKEND_URL}/api/conversations/${convId}`, {
+      credentials: "include",
+      headers: AUTH_HEADERS,
+    });
+    if (!res.ok) return [];
+    const json = (await res.json()) as { messages?: SavedAssistantMessage[] };
+    return Array.isArray(json.messages) ? json.messages : [];
+  }
+
+  function messageCreatedAtMs(message: SavedAssistantMessage): number {
+    if (!message.createdAt) return 0;
+    const time = new Date(message.createdAt).getTime();
+    return Number.isFinite(time) ? time : 0;
+  }
+
+  function findNewestAssistantAfter(
+    messages: SavedAssistantMessage[],
+    requestStartedAt: number,
+  ): SavedAssistantMessage | null {
+    const threshold = requestStartedAt - 2000;
+    const assistantMsgs = messages
+      .filter((message) => {
+        const content = String(message.content ?? "").trim();
+        const createdAtMs = messageCreatedAtMs(message);
+        return (
+          message.role === "assistant" &&
+          Boolean(content) &&
+          (createdAtMs === 0 || createdAtMs >= threshold) &&
+          !isHiddenPatientDebugMessage(message) &&
+          !isGenericImageAnalysisFailureMessage(message)
+        );
+      })
+      .sort((a, b) => messageCreatedAtMs(a) - messageCreatedAtMs(b));
+
+    return assistantMsgs[assistantMsgs.length - 1] ?? null;
+  }
+
+  async function recoverSavedAssistantAfterImageUpload(input: {
+    conversationId?: string | null;
+    requestStartedAt: number;
+    tempAssistantId: string;
+    clientRequestId?: string;
+    userMessageId?: string;
+    maxRetries?: number;
+  }): Promise<SavedAssistantMessage | null> {
+    const convId = input.conversationId;
+    if (!convId) return null;
+    
+    const maxRetries = input.maxRetries ?? 8;
+    const clientRequestId = input.clientRequestId;
+    const userMessageId = input.userMessageId;
+
+    if (process.env.NEXT_PUBLIC_DEBUG_SSE_RECOVERY === "true" || process.env.NODE_ENV !== "production") {
+      console.log("[SSE recovery] Starting recovery process for conversation:", convId, { clientRequestId });
+    }
+
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        await sleep(1000);
+        if (process.env.NEXT_PUBLIC_DEBUG_SSE_RECOVERY === "true" || process.env.NODE_ENV !== "production") {
+          console.log(`[SSE recovery] Attempt ${attempt} to recover message from conversation ${convId}`);
+        }
+
+        // Attempt 1: Query by clientRequestId & userMessageId recovery endpoint
+        if (clientRequestId) {
+          let url = `${BACKEND_URL}/api/chat/recover?conversationId=${encodeURIComponent(convId)}&clientRequestId=${encodeURIComponent(clientRequestId)}`;
+          if (userMessageId) {
+            url += `&userMessageId=${encodeURIComponent(userMessageId)}`;
+          }
+          const res = await fetch(url, {
+            credentials: "include",
+            headers: AUTH_HEADERS,
+          });
+          if (res.ok) {
+            const json = await res.json() as { success: boolean; assistantMessage?: SavedAssistantMessage | null };
+            if (json.success && json.assistantMessage) {
+              if (process.env.NEXT_PUBLIC_DEBUG_SSE_RECOVERY === "true" || process.env.NODE_ENV !== "production") {
+                console.log("[SSE recovery] Recovery successful via recover endpoint! Message:", json.assistantMessage.id);
+              }
+              return json.assistantMessage;
+            }
+          }
+        }
+
+        // Attempt 2: Fallback lookup on full messages list
+        const messages = await fetchConversationMessages(convId);
+        const assistant = findNewestAssistantAfter(messages, input.requestStartedAt);
+        if (assistant) {
+          if (process.env.NEXT_PUBLIC_DEBUG_SSE_RECOVERY === "true" || process.env.NODE_ENV !== "production") {
+            console.log("[SSE recovery] Recovery successful via history fallback! Message:", assistant.id);
+          }
+          return assistant;
+        }
+      } catch (err) {
+        console.error(`[recovery] attempt ${attempt} failed:`, err);
+      }
+    }
+    
+    if (process.env.NEXT_PUBLIC_DEBUG_SSE_RECOVERY === "true" || process.env.NODE_ENV !== "production") {
+      console.log("[SSE recovery] Recovery failed after retries.");
+    }
+    return null;
+  }
+
+  function buildAssistantChatMessage(
+    savedMessage: SavedAssistantMessage,
+    fallbackMessage?: ChatMessage,
+    sessionImageFile?: File | null,
+  ): ChatMessage {
+    const meta = (savedMessage.metadata || {}) as JsonRecord;
+    const skinAnalysisVal = meta.skinAnalysis || fallbackMessage?.skinAnalysis || null;
+    const skinSummaryVal = skinAnalysisVal
+      ? summarizeSkin(skinAnalysisVal)
+      : fallbackMessage?.skinSummary || null;
+    const uploadMetadataVal = skinAnalysisVal
+      ? getUploadedImageMetadata(skinAnalysisVal)
+      : fallbackMessage?.uploadMetadata || null;
+    const safetyTriageVal = isRecord(meta.safetyTriage)
+      ? (meta.safetyTriage as JsonRecord)
+      : fallbackMessage?.safetyTriage || null;
+    const recommendationGroundingVal = isRecord(meta.recommendationGrounding)
+      ? (meta.recommendationGrounding as JsonRecord)
+      : fallbackMessage?.recommendationGrounding || null;
+    const productEvidenceVal = Array.isArray(meta.productEvidence)
+      ? (meta.productEvidence as ProductEvidence[])
+      : fallbackMessage?.productEvidence || null;
+    const reportVal = isRecord(meta.report)
+      ? (meta.report as JsonRecord)
+      : fallbackMessage?.report || null;
+    const traceVal = isRecord(meta.actionTrace || meta.trace)
+      ? ((meta.actionTrace || meta.trace) as JsonRecord)
+      : fallbackMessage?.trace || null;
+    const personalizationVal = meta.personalization as JsonRecord | undefined;
+    const personalizationActiveVal =
+      (recommendationGroundingVal?.personalizationUsed === true) ||
+      Boolean(personalizationVal?.used) ||
+      fallbackMessage?.personalizationActive;
+    const metaPendingAction = isRecord(meta.pendingAction) ? meta.pendingAction : null;
+    const pendingActionVal = isRenderablePendingAction(metaPendingAction)
+      ? metaPendingAction
+      : isRenderablePendingAction(fallbackMessage?.pendingAction)
+      ? fallbackMessage?.pendingAction
+      : null;
+
+    return {
+      ...fallbackMessage,
+      id: String(savedMessage.id || savedMessage._id),
+      role: "assistant",
+      content: savedMessage.content || fallbackMessage?.content || "",
+      metadata: meta,
+      createdAt: savedMessage.createdAt,
+      orders: (meta.orders as OrderSummary[] | undefined) || fallbackMessage?.orders,
+      skinAnalysis: skinAnalysisVal,
+      skinSummary: skinSummaryVal,
+      uploadMetadata: uploadMetadataVal,
+      safetyTriage: safetyTriageVal,
+      recommendationGrounding: recommendationGroundingVal,
+      productEvidence: productEvidenceVal,
+      report: reportVal,
+      trace: traceVal,
+      personalizationActive: personalizationActiveVal,
+      pendingAction: pendingActionVal,
+      attachments: dedupeAttachments([
+        ...(Array.isArray(fallbackMessage?.attachments) ? fallbackMessage.attachments : []),
+        ...(Array.isArray(savedMessage.attachments) ? savedMessage.attachments : []),
+      ]),
+      xaiImageFile: fallbackMessage?.xaiImageFile ?? sessionImageFile ?? null,
+    };
+  }
+
+  function handleAssistantUiActions(message: ChatMessage) {
+    const attachments = dedupeAttachments(message.attachments ?? []);
+    if (attachments.some((att) => att?.type === "ui_action" && att.action === "open_report_history")) {
+      setActivePanel("reports");
+      loadReports().catch(() => {});
+    }
+  }
+
+  function updatePendingActionStatusInMessages(
+    messages: ChatMessage[],
+    actionId: string,
+    status: "executed" | "declined",
+  ): ChatMessage[] {
+    return messages.map((m) => {
+      const nextAttachments = dedupeAttachments(m.attachments ?? []).map((attachment) => {
+        if (attachment?.type !== "cart_confirmation") return attachment;
+        return getCartAttachmentActionId(attachment) === actionId
+          ? { ...attachment, status }
+          : attachment;
+      });
+
+      if (m.pendingAction && m.pendingAction.id === actionId) {
+        return {
+          ...m,
+          pendingAction: { ...m.pendingAction, status },
+          attachments: nextAttachments,
+        };
+      }
+
+      return {
+        ...m,
+        attachments: nextAttachments,
+      };
+    });
+  }
+
   async function sendMessage() {
     const text = input.trim();
     if ((!text && !imageFile) || isStreaming) return;
+
+    hasFinalEventRef.current = false;
+    isRecoveringRef.current = false;
 
     const hasImage = Boolean(imageFile);
     if (hasImage && !(imageFile instanceof File)) {
@@ -669,10 +982,18 @@ export default function ChatPage() {
     }
 
     const sessionImageFile = imageFile;
+    const requestStartedAt = Date.now();
     setInput("");
     resetTranscript();
     lastTranscriptRef.current = "";
     let hasCompletedAnalysis = false;
+    let currentConvId = conversationId;
+
+    pendingUploadRef.current = {
+      conversationId: conversationId,
+      startedAt: new Date(requestStartedAt),
+    };
+    conversationIdRef.current = conversationId;
 
     const userMsg: ChatMessage = {
       id: crypto.randomUUID(),
@@ -689,15 +1010,36 @@ export default function ChatPage() {
           }
         : undefined,
     };
+    const currentRequestId = crypto.randomUUID();
     const assistantMsgId = crypto.randomUUID();
-    const assistantMsg: ChatMessage = {
-      id: assistantMsgId,
-      role: "assistant",
-      content: "",
-      xaiImageFile: sessionImageFile,
+    pendingRequestRef.current = {
+      requestId: currentRequestId,
+      conversationId,
+      tempAssistantId: assistantMsgId,
+      startedAt: requestStartedAt,
+      hasFinalEvent: false,
+      isRecovering: false,
     };
-    setMessages((prev) => [...prev, userMsg, assistantMsg]);
+    
+    setPendingAssistant({
+      tempId: assistantMsgId,
+      requestId: currentRequestId,
+      stage: sessionImageFile ? "checking_quality" : "thinking",
+      streamBuffer: "",
+      revealMode: "thinking",
+      finalMessage: null,
+    });
+
+    setMessages((prev) =>
+      mergeSanitizedMessages(
+        sessionImageFile
+          ? prev.filter((message) => !isGenericImageAnalysisFailureMessage(message))
+          : prev,
+        [userMsg],
+      ),
+    );
     scrollToBottom("auto");
+    setAssistantStage(sessionImageFile ? "checking_quality" : "thinking");
 
     const controller = new AbortController();
     abortRef.current = controller;
@@ -710,6 +1052,7 @@ export default function ChatPage() {
     try {
       const form = new FormData();
       form.append("message", text || (sessionImageFile ? "Please analyze this image." : "Analyze my skin and recommend products."));
+      form.append("preferredLanguage", getGlobalLocale());
       if (conversationId) form.append("conversationId", conversationId);
       if (sessionImageFile) {
         if (sessionImageFile instanceof File) {
@@ -747,12 +1090,46 @@ export default function ChatPage() {
       if (!res.body) throw new Error("No response body");
 
       for await (const ev of parseSSE(res.body)) {
+        if (pendingRequestRef.current?.requestId !== currentRequestId) {
+          break;
+        }
         if (ev.event === "conversation") {
           const payload = JSON.parse(ev.data) as { conversationId: string; userMessageId?: string };
           if (payload.conversationId) {
+            currentConvId = payload.conversationId;
+            conversationIdRef.current = payload.conversationId;
+            if (pendingUploadRef.current) {
+              pendingUploadRef.current.conversationId = payload.conversationId;
+            }
+            if (pendingRequestRef.current?.requestId === currentRequestId) {
+              pendingRequestRef.current.conversationId = payload.conversationId;
+            }
             setConversationId(payload.conversationId);
+            if (typeof window !== "undefined") {
+              const url = new URL(window.location.href);
+              if (url.searchParams.get("conversationId") !== payload.conversationId) {
+                url.searchParams.set("conversationId", payload.conversationId);
+                window.history.replaceState({}, "", url.toString());
+              }
+            }
             loadConversations().catch(() => {});
           }
+        }
+        if (ev.event === "progress") {
+          try {
+            const payload = JSON.parse(ev.data) as { stage: AssistantStage };
+            if (payload.stage) {
+              setAssistantStage(payload.stage);
+              setPendingAssistant((prev) => {
+                if (!prev || prev.requestId !== currentRequestId) return prev;
+                return { ...prev, stage: payload.stage };
+              });
+            }
+          } catch (e) {}
+          continue;
+        }
+        if (ev.event === "heartbeat" || ev.event === "recovery_status" || ev.event === "recovered") {
+          continue;
         }
         if (ev.event === "skin") {
           const payload = JSON.parse(ev.data) as { skinAnalysis?: unknown };
@@ -762,19 +1139,26 @@ export default function ChatPage() {
             const skinSummaryVal = summarizeSkin(skinAnalysisVal);
             const uploadMetadataVal = getUploadedImageMetadata(skinAnalysisVal);
 
-            setMessages((prev) =>
-              prev.map((m) =>
-                m.id === assistantMsgId
-                  ? {
-                      ...m,
-                      skinAnalysis: skinAnalysisVal,
-                      skinSummary: skinSummaryVal,
-                      uploadMetadata: uploadMetadataVal,
-                      xaiImageFile: sessionImageFile,
-                    }
-                  : m,
-              ),
-            );
+            setPendingAssistant((prev) => {
+              if (!prev || prev.requestId !== currentRequestId) return prev;
+              const existingFinal = prev.finalMessage || {
+                id: prev.tempId,
+                tempId: prev.tempId,
+                role: "assistant",
+                content: "",
+                xaiImageFile: sessionImageFile,
+              };
+              return {
+                ...prev,
+                finalMessage: {
+                  ...existingFinal,
+                  skinAnalysis: skinAnalysisVal,
+                  skinSummary: skinSummaryVal,
+                  uploadMetadata: uploadMetadataVal,
+                  xaiImageFile: sessionImageFile,
+                },
+              };
+            });
 
             setSkinAnalysis(payload.skinAnalysis);
             setSkinSummary(summarizeSkin(payload.skinAnalysis));
@@ -787,13 +1171,19 @@ export default function ChatPage() {
           const el = scrollContainerRef.current;
           const wasNear = el ? isUserNearBottom(el) : true;
 
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === assistantMsgId
-                ? { ...m, content: m.content + payload.delta }
-                : m,
-            ),
-          );
+          setPendingAssistant((prev) => {
+            if (!prev || prev.requestId !== currentRequestId) return prev;
+            const newBuffer = prev.streamBuffer + payload.delta;
+            const minChars = 24;
+            const newMode = (prev.revealMode === "thinking" && newBuffer.length >= minChars)
+              ? "streaming"
+              : prev.revealMode;
+            return {
+              ...prev,
+              streamBuffer: newBuffer,
+              revealMode: newMode,
+            };
+          });
 
           if (wasNear) {
             scrollToBottom("auto");
@@ -816,29 +1206,42 @@ export default function ChatPage() {
           const personalizationActiveVal = (recommendationGroundingVal?.personalizationUsed === true) || Boolean(personalizationVal?.used);
           const pendingActionVal = isRecord(payload.pendingAction) ? payload.pendingAction : null;
 
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === assistantMsgId
-                ? {
-                    ...m,
-                    orders: Array.isArray(payload.orders) ? (payload.orders as OrderSummary[]) : m.orders,
-                    skinAnalysis: skinAnalysisVal || m.skinAnalysis,
-                    skinSummary: skinSummaryVal || m.skinSummary,
-                    uploadMetadata: uploadMetadataVal || m.uploadMetadata,
-                    safetyTriage: safetyTriageVal || m.safetyTriage,
-                    recommendationGrounding: recommendationGroundingVal || m.recommendationGrounding,
-                    productEvidence: productEvidenceVal || m.productEvidence,
-                    report: reportVal || m.report,
-                    trace: traceVal || m.trace,
-                    personalizationActive: personalizationActiveVal || m.personalizationActive,
-                    pendingAction: pendingActionVal || m.pendingAction,
-                    xaiImageFile: m.xaiImageFile ?? sessionImageFile,
-                  }
-                : m,
-            ),
-          );
+          setPendingAssistant((prev) => {
+            if (!prev || prev.requestId !== currentRequestId) return prev;
+            const existingFinal = prev.finalMessage || {
+              id: prev.tempId,
+              tempId: prev.tempId,
+              role: "assistant",
+              content: "",
+              xaiImageFile: sessionImageFile,
+            };
+            return {
+              ...prev,
+              finalMessage: {
+                ...existingFinal,
+                orders: Array.isArray(payload.orders) ? (payload.orders as OrderSummary[]) : existingFinal.orders,
+                skinAnalysis: skinAnalysisVal || existingFinal.skinAnalysis,
+                skinSummary: skinSummaryVal || existingFinal.skinSummary,
+                uploadMetadata: uploadMetadataVal || existingFinal.uploadMetadata,
+                safetyTriage: safetyTriageVal || existingFinal.safetyTriage,
+                recommendationGrounding: recommendationGroundingVal || existingFinal.recommendationGrounding,
+                productEvidence: productEvidenceVal || existingFinal.productEvidence,
+                report: reportVal || existingFinal.report,
+                trace: traceVal || existingFinal.trace,
+                personalizationActive: personalizationActiveVal || existingFinal.personalizationActive,
+                pendingAction: pendingActionVal || existingFinal.pendingAction,
+                xaiImageFile: existingFinal.xaiImageFile ?? sessionImageFile,
+              },
+            };
+          });
 
-          if (typeof payload.conversationId === "string") setConversationId(payload.conversationId);
+          if (typeof payload.conversationId === "string") {
+            conversationIdRef.current = payload.conversationId;
+            if (pendingRequestRef.current?.requestId === currentRequestId) {
+              pendingRequestRef.current.conversationId = payload.conversationId;
+            }
+            setConversationId(payload.conversationId);
+          }
           if (payload.skinAnalysis) {
             setSkinAnalysis(payload.skinAnalysis);
             setSkinSummary(summarizeSkin(payload.skinAnalysis));
@@ -865,21 +1268,105 @@ export default function ChatPage() {
             scrollToBottom("smooth");
           }
         }
+        if (ev.event === "final") {
+          hasFinalEventRef.current = true;
+          if (pendingRequestRef.current) {
+            pendingRequestRef.current.hasFinalEvent = true;
+          }
+          const payload = JSON.parse(ev.data) as {
+            type: "final";
+            conversationId: string;
+            message: {
+              id: string;
+              role: "assistant";
+              content: string;
+              createdAt?: string;
+              attachments?: any[];
+              metadata?: JsonRecord;
+            };
+          };
+          if (payload.message) {
+            const msg = payload.message;
+            if (payload.conversationId) {
+              currentConvId = payload.conversationId;
+              conversationIdRef.current = payload.conversationId;
+              if (pendingRequestRef.current?.requestId === currentRequestId) {
+                pendingRequestRef.current.conversationId = payload.conversationId;
+              }
+              setConversationId(payload.conversationId);
+            }
+            if (isHiddenPatientDebugMessage(msg) || isGenericImageAnalysisFailureMessage(msg)) {
+              continue;
+            }
+            const finalChatMessage = buildAssistantChatMessage(msg, undefined, sessionImageFile);
+            handleAssistantUiActions(finalChatMessage);
+
+            setPendingAssistant((prev) => {
+              if (!prev || prev.requestId !== currentRequestId) return prev;
+
+              const mergedFinal: ChatMessage = {
+                ...finalChatMessage,
+                orders: prev.finalMessage?.orders || finalChatMessage.orders,
+                skinAnalysis: prev.finalMessage?.skinAnalysis || finalChatMessage.skinAnalysis,
+                skinSummary: prev.finalMessage?.skinSummary || finalChatMessage.skinSummary,
+                uploadMetadata: prev.finalMessage?.uploadMetadata || finalChatMessage.uploadMetadata,
+                safetyTriage: prev.finalMessage?.safetyTriage || finalChatMessage.safetyTriage,
+                recommendationGrounding: prev.finalMessage?.recommendationGrounding || finalChatMessage.recommendationGrounding,
+                productEvidence: prev.finalMessage?.productEvidence || finalChatMessage.productEvidence,
+                report: prev.finalMessage?.report || finalChatMessage.report,
+                trace: prev.finalMessage?.trace || finalChatMessage.trace,
+                personalizationActive: prev.finalMessage?.personalizationActive || finalChatMessage.personalizationActive,
+                pendingAction: prev.finalMessage?.pendingAction || finalChatMessage.pendingAction,
+                xaiImageFile: prev.finalMessage?.xaiImageFile ?? finalChatMessage.xaiImageFile ?? sessionImageFile,
+              };
+
+              const minChars = 24;
+              const shouldReveal = prev.streamBuffer.length < minChars;
+
+              if (!shouldReveal) {
+                // If token streams were already visible in real-time, skip typewriter animation
+                queueMicrotask(() => {
+                  setMessages((prevMsgs) =>
+                    removeFalseGenericImageFailures(
+                      sanitizeMessageState(mergeSanitizedMessages(prevMsgs, [mergedFinal]))
+                    )
+                  );
+                  setPendingAssistant(null);
+                });
+                return {
+                  ...prev,
+                  finalMessage: mergedFinal,
+                  revealMode: "done",
+                };
+              } else {
+                return {
+                  ...prev,
+                  finalMessage: mergedFinal,
+                  revealMode: "revealing",
+                };
+              }
+            });
+
+            if (finalChatMessage.skinAnalysis) {
+              hasCompletedAnalysis = true;
+              setSkinAnalysis(finalChatMessage.skinAnalysis);
+              setSkinSummary(finalChatMessage.skinSummary || null);
+              setLatestUploadMetadata(finalChatMessage.uploadMetadata || null);
+              setAnalysisStatus("Analysis complete");
+            }
+            if (finalChatMessage.safetyTriage) setSafetyTriage(finalChatMessage.safetyTriage);
+            if (finalChatMessage.recommendationGrounding) setRecommendationGrounding(finalChatMessage.recommendationGrounding);
+            if (finalChatMessage.productEvidence) setProductEvidence(finalChatMessage.productEvidence);
+            if (finalChatMessage.report) setReport(finalChatMessage.report);
+            if (finalChatMessage.trace) {
+              setActionTrace(finalChatMessage.trace);
+              setLatestTrace(finalChatMessage.trace);
+            }
+          }
+        }
         if (ev.event === "error") {
-          const payload = JSON.parse(ev.data) as { error: string };
-          toast.error(payload.error || "Agent error");
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === assistantMsgId && !m.content
-                ? {
-                    ...m,
-                    content: sessionImageFile
-                      ? "I could not complete the image analysis because the connection or analysis service failed. Please try again, or retake the image in bright, even lighting."
-                      : (payload.error || "The request could not be completed."),
-                  }
-                : m,
-            ),
-          );
+          const payload = JSON.parse(ev.data) as { error?: string };
+          throw new Error(payload.error || "Agent error");
         }
         if (ev.event === "done") break;
       }
@@ -887,25 +1374,153 @@ export default function ChatPage() {
       await Promise.allSettled([loadCart(), loadReports(), loadLatestOrder(), loadLatestTrace()]);
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") return;
-      toast.error(String(e));
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === assistantMsgId && !m.content
-            ? {
-                ...m,
-                content: sessionImageFile
-                  ? "I could not complete the image analysis because the connection or analysis service failed. Please try again, or retake the image in bright, even lighting."
-                  : "The request could not be completed.",
-              }
-            : m,
+
+      if (pendingRequestRef.current?.hasFinalEvent || hasFinalEventRef.current) {
+        // Stream completed successfully with final event, ignore network close
+        return;
+      }
+
+      if (pendingRequestRef.current?.requestId !== currentRequestId) {
+        return;
+      }
+
+      if (pendingRequestRef.current?.isRecovering || isRecoveringRef.current) {
+        return;
+      }
+
+      if (pendingRequestRef.current) {
+        pendingRequestRef.current.isRecovering = true;
+      }
+      isRecoveringRef.current = true;
+      setAssistantStage("recovering");
+
+      let routeConvId: string | null = null;
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        routeConvId = url.searchParams.get("conversationId");
+      }
+
+      let safeLatestConversationId: string | null = null;
+      if (conversations && conversations.length > 0) {
+        const latest = conversations[0];
+        const latestUpdatedAt = latest.updatedAt ? new Date(latest.updatedAt).getTime() : 0;
+        if (Number.isFinite(latestUpdatedAt) && latestUpdatedAt >= requestStartedAt - 5000) {
+          safeLatestConversationId = latest.id || (latest as any)._id || null;
+        }
+      }
+
+      const candidateConvIds = Array.from(
+        new Set(
+          [
+            conversationIdRef.current,
+            routeConvId,
+            currentConvId,
+            pendingRequestRef.current?.conversationId,
+            pendingUploadRef.current?.conversationId,
+            conversationId,
+            safeLatestConversationId,
+          ].filter((id): id is string => Boolean(id)),
         ),
       );
+
+      let recoveredMsg: any = null;
+      let recoveredConvId: string | null = null;
+      try {
+        for (const targetConvId of candidateConvIds) {
+          recoveredMsg = await recoverSavedAssistantAfterImageUpload({
+            conversationId: targetConvId,
+            requestStartedAt,
+            tempAssistantId: assistantMsgId,
+            clientRequestId: currentRequestId,
+            userMessageId: String(userMsg.id),
+          });
+          if (recoveredMsg) {
+            recoveredConvId = targetConvId;
+            break;
+          }
+        }
+      } finally {
+        if (pendingRequestRef.current) {
+          pendingRequestRef.current.isRecovering = false;
+        }
+        isRecoveringRef.current = false;
+      }
+
+      if (pendingRequestRef.current?.requestId !== currentRequestId) {
+        return;
+      }
+
+      if (recoveredMsg) {
+        if (recoveredConvId) {
+          conversationIdRef.current = recoveredConvId;
+          if (pendingRequestRef.current?.requestId === currentRequestId) {
+            pendingRequestRef.current.conversationId = recoveredConvId;
+          }
+          setConversationId(recoveredConvId);
+        }
+        const recoveredChatMessage = buildAssistantChatMessage(recoveredMsg, undefined, sessionImageFile);
+        handleAssistantUiActions(recoveredChatMessage);
+
+        setPendingAssistant((prev) => {
+          if (!prev || prev.requestId !== currentRequestId) return prev;
+          return {
+            ...prev,
+            finalMessage: recoveredChatMessage,
+            revealMode: "revealing",
+          };
+        });
+
+        if (recoveredChatMessage.skinAnalysis) {
+          hasCompletedAnalysis = true;
+          setSkinAnalysis(recoveredChatMessage.skinAnalysis);
+          setSkinSummary(recoveredChatMessage.skinSummary || null);
+          setLatestUploadMetadata(recoveredChatMessage.uploadMetadata || null);
+          setAnalysisStatus("Analysis complete");
+        }
+        if (recoveredChatMessage.safetyTriage) setSafetyTriage(recoveredChatMessage.safetyTriage);
+        if (recoveredChatMessage.recommendationGrounding) setRecommendationGrounding(recoveredChatMessage.recommendationGrounding);
+        if (recoveredChatMessage.productEvidence) setProductEvidence(recoveredChatMessage.productEvidence);
+        if (recoveredChatMessage.report) setReport(recoveredChatMessage.report);
+        if (recoveredChatMessage.trace) {
+          setActionTrace(recoveredChatMessage.trace);
+          setLatestTrace(recoveredChatMessage.trace);
+        }
+
+        await Promise.allSettled([loadCart(), loadReports(), loadLatestOrder(), loadLatestTrace()]);
+      } else {
+        if (viewMode === "expert") {
+          toast.error(`NetworkError during SSE stream; recovery attempted. Original error: ${e instanceof Error ? e.message : String(e)}`);
+        } else {
+          toast.error("The connection was interrupted before the response finished. Please try again.");
+        }
+        const fallbackContent = sessionImageFile
+          ? GENERIC_IMAGE_ANALYSIS_FAILURE_TEXT
+          : "The request could not be completed. The connection was interrupted.";
+        
+        const fallbackMessage: ChatMessage = {
+          id: assistantMsgId,
+          tempId: assistantMsgId,
+          role: "assistant",
+          content: fallbackContent,
+          xaiImageFile: sessionImageFile,
+        };
+
+        setMessages((prev) =>
+          removeFalseGenericImageFailures(
+            sanitizeMessageState(mergeSanitizedMessages(prev, [fallbackMessage]))
+          )
+        );
+        setPendingAssistant(null);
+      }
     } finally {
-      setIsStreaming(false);
-      abortRef.current = null;
-      setImageFile(null);
-      setUploadTimestamp(null);
-      setAnalysisStatus(hasCompletedAnalysis ? "Analysis complete" : "Idle");
+      if (pendingRequestRef.current?.requestId === currentRequestId) {
+        setIsStreaming(false);
+        setAssistantStage(null);
+        abortRef.current = null;
+        setImageFile(null);
+        setUploadTimestamp(null);
+        setAnalysisStatus(hasCompletedAnalysis ? "Analysis complete" : "Idle");
+      }
     }
   }
 
@@ -921,15 +1536,14 @@ export default function ChatPage() {
         source: "product_card",
       });
 
-      setMessages((prev) => [
-        ...prev,
+      setMessages((prev) => mergeSanitizedMessages(prev, [
         {
           id: crypto.randomUUID(),
           role: "assistant",
           content: "I found this product. Please confirm before I update your cart.",
           pendingAction: res.pendingAction,
         },
-      ]);
+      ]));
       scrollToBottom("smooth");
     } catch (e) {
       toast.error(String(e));
@@ -940,6 +1554,7 @@ export default function ChatPage() {
 
   function stop() {
     abortRef.current?.abort();
+    setPendingAssistant(null);
   }
 
   async function toggleMic() {
@@ -967,8 +1582,7 @@ export default function ChatPage() {
 
   async function generateReport() {
     if (!skinAnalysis || !isReportableSkinSummary(skinSummary)) {
-      setMessages((prev) => [
-        ...prev,
+      setMessages((prev) => mergeSanitizedMessages(prev, [
         {
           id: crypto.randomUUID(),
           role: "assistant",
@@ -976,7 +1590,7 @@ export default function ChatPage() {
             ? "The last analysis did not produce enough usable visual results for a report. Please upload a clearer facial image and run analysis again."
             : "Please upload a facial image or run skin analysis first.",
         },
-      ]);
+      ]));
       return;
     }
     try {
@@ -1006,18 +1620,20 @@ export default function ChatPage() {
       }
       await Promise.allSettled([loadReports(), loadReportTrends()]);
       setActivePanel("reports");
-      setMessages((prev) => [
-        ...prev,
+      setMessages((prev) => mergeSanitizedMessages(prev, [
         {
           id: crypto.randomUUID(),
           role: "assistant",
-          content: [
-            "Report generated.",
-            `Report ID: ${String(json.report.reportId ?? "unknown")}`,
-            `Report hash: ${String(json.report.reportHash ?? "unknown")}`,
-          ].join("\n"),
+          content: json.report.reportMode === "uncertain_visual_support_report"
+            ? "The last analysis was uncertain, so I generated a conservative non-diagnostic support report instead of a severity-specific report."
+            : [
+                "Report generated.",
+                `Report ID: ${String(json.report.reportId ?? "unknown")}`,
+                `Report hash: ${String(json.report.reportHash ?? "unknown")}`,
+              ].join("\n"),
+          report: json.report,
         },
-      ]);
+      ]));
       toast.success("Report generated in MongoDB.");
     } catch (e) {
       toast.error(String(e));
@@ -1061,14 +1677,13 @@ export default function ChatPage() {
         productEvidence.forEach((item) => next.add(item.productId));
         return next;
       });
-      setMessages((prev) => [
-        ...prev,
+      setMessages((prev) => mergeSanitizedMessages(prev, [
         {
           id: crypto.randomUUID(),
           role: "assistant",
           content: `Added supportive routine to cart after confirmation.\nProducts: ${productEvidence.map((item) => item.productName).join(", ")}`,
         },
-      ]);
+      ]));
       toast.success("Routine products added to cart.");
     } catch (e) {
       toast.error(String(e));
@@ -1172,23 +1787,14 @@ export default function ChatPage() {
 
   async function handleApprovedPendingAction(actionId: string, result: any) {
     setMessages((prev) => {
-      const updated = prev.map((m) => {
-        if (m.pendingAction && m.pendingAction.id === actionId) {
-          return {
-            ...m,
-            pendingAction: { ...m.pendingAction, status: "executed" },
-          };
-        }
-        return m;
-      });
-      return [
-        ...updated,
+      const updated = updatePendingActionStatusInMessages(prev, actionId, "executed");
+      return mergeSanitizedMessages(updated, [
         {
           id: crypto.randomUUID(),
           role: "assistant" as const,
           content: `Added to cart successfully.\n${result.productName} × ${result.quantity}\nCart subtotal: $${result.cart.subtotal.toFixed(2)}`,
         },
-      ];
+      ]);
     });
 
     if (result.cart) {
@@ -1207,23 +1813,14 @@ export default function ChatPage() {
 
   async function handleDeclinedPendingAction(actionId: string) {
     setMessages((prev) => {
-      const updated = prev.map((m) => {
-        if (m.pendingAction && m.pendingAction.id === actionId) {
-          return {
-            ...m,
-            pendingAction: { ...m.pendingAction, status: "declined" },
-          };
-        }
-        return m;
-      });
-      return [
-        ...updated,
+      const updated = updatePendingActionStatusInMessages(prev, actionId, "declined");
+      return mergeSanitizedMessages(updated, [
         {
           id: crypto.randomUUID(),
           role: "assistant" as const,
           content: "No problem. I did not change your cart.",
         },
-      ];
+      ]);
     });
     scrollToBottom("smooth");
   }
@@ -1238,6 +1835,15 @@ export default function ChatPage() {
       }
     });
   }, [isUserNearBottom, scrollToBottom]);
+
+  const handleRevealComplete = React.useCallback((finalMsg: ChatMessage) => {
+    setMessages((prev) =>
+      removeFalseGenericImageFailures(
+        sanitizeMessageState(mergeSanitizedMessages(prev, [finalMsg]))
+      )
+    );
+    setPendingAssistant(null);
+  }, []);
 
   return (
     <ProtectedRoute>
@@ -1258,13 +1864,14 @@ export default function ChatPage() {
         onLogout={() => auth.logout().catch((e) => toast.error(String(e)))}
       />
       <div className="flex min-h-0 flex-1 overflow-hidden">
-        <CollapsibleSidebar
-          open={sidebarOpen}
-          conversations={conversations}
-          activeConversationId={conversationId}
-          search={chatSearch}
-          renamingId={renamingId}
-          renameValue={renameValue}
+          <CollapsibleSidebar
+            open={sidebarOpen}
+            conversations={conversations}
+            activeConversationId={conversationId}
+            showAdminLinks={!auth.demoMode && isAdminUser(auth.user)}
+            search={chatSearch}
+            renamingId={renamingId}
+            renameValue={renameValue}
           onSearchChange={setChatSearch}
           onNewChat={startNewChat}
           onOpenConversation={(id) => openConversation(id).catch((e) => toast.error(String(e)))}
@@ -1295,6 +1902,21 @@ export default function ChatPage() {
                 setQualityResult(null);
                 return;
               }
+
+              // Reset previous analysis, error, and report states before new processing begins
+              setImageFile(null);
+              setCurrentAnalysisImageFile(null);
+              setQualityResult(null);
+              setSkinAnalysis(null);
+              setSkinSummary(null);
+              setLatestUploadMetadata(null);
+              setSafetyTriage(null);
+              setRecommendationGrounding(null);
+              setProductEvidence([]);
+              setReport(null);
+              setActionTrace(null);
+              setLatestTrace(null);
+              setAssistantStage(null);
 
               try {
                 setAnalysisStatus("Assessing image quality");
@@ -1329,6 +1951,9 @@ export default function ChatPage() {
             onToggleViewMode={handleToggleViewMode}
             messages={messages}
             isStreaming={isStreaming}
+            assistantStage={assistantStage}
+            pendingAssistant={pendingAssistant}
+            onRevealComplete={handleRevealComplete}
             skinSummary={skinSummary}
             uploadMetadata={latestUploadMetadata}
             safetyTriage={safetyTriage}
@@ -1395,7 +2020,7 @@ export default function ChatPage() {
             onStartCamera={() => setIsCameraOpen(true)}
             onGenerateReport={generateReport}
             onOpenPanel={setActivePanel}
-            canOpenAgentOps={auth.user?.role === "admin" || auth.user?.role === "researcher"}
+            canOpenAgentOps={!auth.demoMode && (isAdminUser(auth.user) || auth.user?.role === "researcher")}
             onRemoveImage={() => {
               setImageFile(null);
               setCurrentAnalysisImageFile(null);

@@ -2,6 +2,12 @@
 
 FastAPI-based Python host microservice for running evidential uncertainty estimation and YOLO lesion detection locally.
 
+For report-ready visual-pipeline documentation, see:
+
+```text
+../../docs/skinagent-report-pack/07_VISUAL_ANALYSIS_PIPELINE.md
+```
+
 ## Config Options
 
 Environment variables can configure model devices and weights paths:

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MessageSquareText, Pencil, Plus, Search, X, Calendar, Scale, Sparkles, Lock } from "lucide-react";
+import { MessageSquareText, Pencil, Plus, Search, X, Calendar, Scale, Sparkles, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
@@ -17,6 +17,7 @@ export function CollapsibleSidebar({
   open,
   conversations,
   activeConversationId,
+  showAdminLinks = false,
   search,
   renamingId,
   renameValue,
@@ -31,6 +32,7 @@ export function CollapsibleSidebar({
   open: boolean;
   conversations: ConversationListItem[];
   activeConversationId: string | null;
+  showAdminLinks?: boolean;
   search: string;
   renamingId: string | null;
   renameValue: string;
@@ -111,6 +113,15 @@ export function CollapsibleSidebar({
               <Lock className="h-4 w-4 text-teal-600 dark:text-teal-400" />
               Privacy Center
             </Link>
+            {showAdminLinks ? (
+              <Link
+                href="/admin"
+                className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/40 transition-all duration-200"
+              >
+                <ShieldCheck className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+                Admin Dashboard
+              </Link>
+            ) : null}
           </div>
         ) : (
           <div className="hidden lg:flex flex-col items-center gap-4 py-3 border-b border-slate-200/60 dark:border-slate-800/70">
@@ -134,6 +145,13 @@ export function CollapsibleSidebar({
                 <Lock className="h-4 w-4" />
               </div>
             </Link>
+            {showAdminLinks ? (
+              <Link href="/admin" title="Admin Dashboard">
+                <div className="grid h-8 w-8 place-items-center rounded-xl bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 hover:scale-105 transition-all">
+                  <ShieldCheck className="h-4 w-4" />
+                </div>
+              </Link>
+            ) : null}
           </div>
         )}
 

@@ -49,6 +49,7 @@ function AdminContent() {
   const [activeTab, setActiveTab] = React.useState<TabKey>("dashboard");
   const [loading, setLoading] = React.useState(true);
   const [data, setData] = React.useState<ApiRecord | null>(null);
+  const [dashboardError, setDashboardError] = React.useState<string | null>(null);
 
   // Tab-specific states
   const [users, setUsers] = React.useState<ApiRecord[]>([]);
@@ -68,15 +69,19 @@ function AdminContent() {
 
   const loadDashboard = React.useCallback(async () => {
     setLoading(true);
+    setDashboardError(null);
     try {
       const res = await apiFetch<{ ok: boolean } & ApiRecord>("/api/admin/dashboard");
       if (res.ok) {
         setData(res);
       } else {
         toast.error("Failed to load admin dashboard.");
+        setDashboardError("Dashboard metrics are unavailable, but admin routes and tools are ready.");
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Network error.");
+      const message = err instanceof Error ? err.message : "Network error.";
+      toast.error(message);
+      setDashboardError(message);
     } finally {
       setLoading(false);
     }
@@ -223,7 +228,7 @@ function AdminContent() {
       <div className="mx-auto max-w-7xl space-y-5">
         <header className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200/60 bg-white/80 p-5 shadow-sm backdrop-blur dark:border-slate-800/80 dark:bg-slate-950/70">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Admin Portal</h1>
+            <h1 className="text-2xl font-bold tracking-tight">Admin Dashboard</h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Clinical validation and system administration workspace. Signed in as {auth.user?.name} ({auth.user?.role}).
             </p>
@@ -276,8 +281,8 @@ function AdminContent() {
         </nav>
 
         {/* Tab Contents */}
-        {activeTab === "dashboard" && data && (
-          <DashboardTab data={data} setActiveTab={setActiveTab} />
+        {activeTab === "dashboard" && (
+          <DashboardTab data={data ?? {}} error={dashboardError} setActiveTab={setActiveTab} />
         )}
 
         {activeTab === "users" && (
@@ -352,32 +357,42 @@ function TableHeader({ cols }: { cols: string[] }) {
 }
 
 // 1. Dashboard Tab
-function DashboardTab({ data, setActiveTab }: { data: ApiRecord; setActiveTab: (key: TabKey) => void }) {
+function DashboardTab({ data, error, setActiveTab }: { data: ApiRecord; error?: string | null; setActiveTab: (key: TabKey) => void }) {
   const metrics = (data.metrics as ApiRecord) || {};
   const counts = (data.collectionCounts as ApiRecord) || {};
+  const metricValue = (key: string, fallback: string | number = 0) => metrics[key] ?? fallback;
 
   return (
     <div className="space-y-6">
+      {error ? (
+        <section className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-100">
+          <div className="font-semibold">Admin dashboard route is available.</div>
+          <p className="mt-1">
+            Live dashboard metrics could not be loaded: {error}
+          </p>
+        </section>
+      ) : null}
+
       {/* Metrics Row */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Metric label="Total Reports" value={metrics.totalReports} />
-        <Metric label="Active Users" value={metrics.activeUsers} />
-        <Metric label="Total Products" value={metrics.totalProducts} />
-        <Metric label="Total Orders" value={metrics.totalOrders} />
-        <Metric label="LLM Recommendations" value={`${metrics.llmUsedRate}%`} />
-        <Metric label="Rule-based Fallback" value={`${metrics.fallbackRate}%`} />
-        <Metric label="Hallucination Guard Pass" value={`${metrics.hallucinationGuardPassRate}%`} />
-        <Metric label="Average Run Duration" value={`${metrics.averageRunDurationMs} ms`} />
+        <Metric label="Total Reports" value={metricValue("totalReports")} />
+        <Metric label="Active Users" value={metricValue("activeUsers")} />
+        <Metric label="Total Products" value={metricValue("totalProducts")} />
+        <Metric label="Total Orders" value={metricValue("totalOrders")} />
+        <Metric label="LLM Recommendations" value={`${metricValue("llmUsedRate")}%`} />
+        <Metric label="Rule-based Fallback" value={`${metricValue("fallbackRate")}%`} />
+        <Metric label="Hallucination Guard Pass" value={`${metricValue("hallucinationGuardPassRate")}%`} />
+        <Metric label="Average Run Duration" value={`${metricValue("averageRunDurationMs")} ms`} />
         <Metric label="Safety Blocked" value={((metrics.safetyGuardCounts as ApiRecord)?.blocked)} />
         <Metric label="Safety Fallback" value={((metrics.safetyGuardCounts as ApiRecord)?.fallbackUsed)} />
-        <Metric label="Add-to-cart Count" value={metrics.addToCartCount} />
-        <Metric label="Report Downloads" value={metrics.reportDownloads} />
+        <Metric label="Add-to-cart Count" value={metricValue("addToCartCount")} />
+        <Metric label="Report Downloads" value={metricValue("reportDownloads")} />
       </div>
 
       {/* Admin QA & Observability Tools */}
       <section className="rounded-3xl border border-slate-200 bg-white/70 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950/70">
         <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Admin QA & Observability Tools</h2>
-        <div className="grid gap-4 grid-cols-1 sm:grid-cols-3">
+        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
           <Link href="/admin/product-qa">
             <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 hover:bg-slate-100/50 dark:border-slate-800 dark:bg-slate-900/30 transition-all cursor-pointer">
               <span className="text-xs font-bold text-slate-850 dark:text-slate-200 block">Product QA Workflow</span>
@@ -394,6 +409,12 @@ function DashboardTab({ data, setActiveTab }: { data: ApiRecord; setActiveTab: (
             <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 hover:bg-slate-100/50 dark:border-slate-800 dark:bg-slate-900/30 transition-all cursor-pointer">
               <span className="text-xs font-bold text-slate-860 dark:text-slate-200 block">System Health Diagnostics</span>
               <p className="text-[10px] text-slate-460 mt-1 dark:text-slate-400">Observe mongoose cluster replica state, server logs, and errors.</p>
+            </div>
+          </Link>
+          <Link href="/admin/agentic">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 hover:bg-slate-100/50 dark:border-slate-800 dark:bg-slate-900/30 transition-all cursor-pointer">
+              <span className="text-xs font-bold text-slate-870 dark:text-slate-200 block">Agentic Reliability</span>
+              <p className="text-[10px] text-slate-470 mt-1 dark:text-slate-400">Review intent routing, tool verifiers, and response-mode-aware evaluations.</p>
             </div>
           </Link>
         </div>

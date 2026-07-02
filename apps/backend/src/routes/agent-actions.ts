@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { createPendingCartAdd } from "../services/pending-agent-action-service";
 import { PendingAgentAction } from "../models/pending-agent-action";
+import { Message } from "../models/message";
 import { addCartItem } from "../services/cart-service";
 import { createAuditLog } from "../services/audit-log-service";
 import { createActionTrace } from "../services/agent-trace-service";
@@ -17,6 +18,39 @@ const createPendingSchema = z.object({
   quantity: z.number().int().min(1).max(20).optional(),
   source: z.enum(["chat", "product_card", "quick_action", "agent_tool"]).optional(),
 });
+
+async function updateCartConfirmationMessageStatus(
+  userId: string,
+  actionId: string,
+  status: "executed" | "declined" | "expired",
+) {
+  await Message.updateMany(
+    { userId, "attachments.actionId": actionId },
+    {
+      $set: {
+        "attachments.$[attachment].status": status,
+      },
+    },
+    {
+      arrayFilters: [{ "attachment.actionId": actionId }],
+    },
+  );
+
+  await Message.updateMany(
+    {
+      userId,
+      $or: [
+        { "metadata.pendingAction.id": actionId },
+        { "metadata.pendingAction._id": actionId },
+      ],
+    },
+    {
+      $set: {
+        "metadata.pendingAction.status": status,
+      },
+    },
+  );
+}
 
 agentActionRoutes.post("/agent-actions/pending", async (c) => {
   try {
@@ -109,6 +143,7 @@ agentActionRoutes.post("/agent-actions/:actionId/approve", async (c) => {
     pendingAction.approvedAt = new Date();
     pendingAction.executedAt = new Date();
     await pendingAction.save();
+    await updateCartConfirmationMessageStatus(userId, actionId, "executed");
 
     // Create action trace step
     await createActionTrace({
@@ -187,6 +222,7 @@ agentActionRoutes.post("/agent-actions/:actionId/decline", async (c) => {
     pendingAction.status = "declined";
     pendingAction.declinedAt = new Date();
     await pendingAction.save();
+    await updateCartConfirmationMessageStatus(userId, actionId, "declined");
 
     // Create action trace step
     await createActionTrace({

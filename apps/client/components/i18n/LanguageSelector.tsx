@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import { useTranslation, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 
 const LANGUAGE_OPTIONS: Array<{
   value: Locale;
@@ -31,7 +32,8 @@ const LANGUAGE_OPTIONS: Array<{
 ];
 
 export function LanguageSelector({ compact = false }: { compact?: boolean }) {
-  const { locale, setLocale } = useTranslation();
+  const { locale } = useTranslation();
+  const { setLanguage } = useLanguagePreference();
 
   return (
     <div className={cn("grid w-full min-w-0 gap-2", compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-3")}>
@@ -43,7 +45,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
             key={option.value}
             type="button"
             aria-pressed={active}
-            onClick={() => setLocale(option.value)}
+            onClick={() => setLanguage(option.value)}
             className={cn(
               "flex min-w-0 items-center justify-between gap-2 rounded-2xl border px-3 py-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/40",
               active

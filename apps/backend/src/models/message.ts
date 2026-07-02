@@ -15,6 +15,7 @@ const schema = new Schema(
     toolArgs: { type: Schema.Types.Mixed },
     toolResult: { type: Schema.Types.Mixed },
     metadata: { type: Schema.Types.Mixed },
+    attachments: { type: Schema.Types.Mixed },
   },
   { timestamps: true },
 );

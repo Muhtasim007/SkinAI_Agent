@@ -10,7 +10,7 @@ type PendingActionCardProps = {
   actionId: string;
   actionType: "cart_add_item" | "cart_update_item" | "checkout_confirm";
   status: "pending" | "approved" | "declined" | "expired" | "executed" | "failed";
-  preview: {
+  preview?: {
     title: string;
     description?: string;
     productName?: string;
@@ -27,7 +27,7 @@ export function PendingActionCard({
   actionId,
   actionType,
   status: initialStatus,
-  preview,
+  preview = { title: "Confirm cart action" },
   onApproved,
   onDeclined,
 }: PendingActionCardProps) {

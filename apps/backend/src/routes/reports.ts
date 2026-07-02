@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { z } from "zod";
+import { Types } from "mongoose";
 import { Message } from "../models/message";
+import { Conversation } from "../models/conversation";
 import {
   createSkinReport,
   findReport,
@@ -14,6 +16,7 @@ import {
 import { toErrorResponse } from "../services/errors";
 import type { StoredSkinAnalysis } from "../services/skin-apis";
 import { createAuditLog } from "../services/audit-log-service";
+import { isInternalRecoveryDebugText } from "../utils/internal-debug-messages";
 
 export const reportRoutes = new Hono();
 
@@ -63,11 +66,69 @@ reportRoutes.post("/reports", async (c) => {
       userMessage: body.userMessage,
     });
 
+    const serialized = serializeReport(result.report);
+
+    // Save assistant message to the database for persistence if conversationId is provided
+    if (body.conversationId && Types.ObjectId.isValid(body.conversationId)) {
+      const isUncertain = result.report.reportMode === "uncertain_visual_support_report";
+      const contentText = isUncertain
+        ? "The last analysis was uncertain, so I generated a conservative non-diagnostic support report instead of a severity-specific report."
+        : `Report generated successfully. Report ID: ${result.report.reportId}`;
+
+      if (!isInternalRecoveryDebugText(contentText)) {
+        await Message.create({
+          conversationId: new Types.ObjectId(body.conversationId),
+          userId,
+          role: "assistant",
+          content: contentText,
+          metadata: {
+            report: serializeReportSummary(result.report),
+            conversationId: String(body.conversationId),
+          },
+        });
+
+        await Conversation.updateOne(
+          { _id: new Types.ObjectId(body.conversationId), userId },
+          { $set: { updatedAt: new Date() } }
+        );
+      }
+    }
+
+    const isUncertain = result.report.reportMode === "uncertain_visual_support_report";
+    const reportTitle = isUncertain
+      ? "Conservative Non-Diagnostic Support Report"
+      : "Non-Diagnostic Visual Support Report";
+
+    const standardPayload = {
+      success: true,
+      report: {
+        id: String(result.report._id),
+        reportId: result.report.reportId,
+        reportMode: result.report.reportMode || "standard_visual_support_report",
+        title: reportTitle,
+        status: "generated" as const,
+        createdAt: result.report.generatedAt.toISOString(),
+        nonDiagnostic: true as const,
+      },
+      message: isUncertain
+        ? "The last analysis was uncertain, so I generated a conservative non-diagnostic support report instead of a severity-specific report."
+        : "Report generated successfully.",
+      links: {
+        viewUrl: `/reports/${result.report.reportId}`,
+        pdfUrl: `/api/reports/${result.report.reportId}/pdf`,
+      },
+    };
+
     return c.json({
       ok: true,
-      report: serializeReport(result.report),
+      report: serialized,
       actionTrace: result.actionTrace,
       pdfUrl: `/api/reports/${result.report.reportId}/pdf`,
+      // Standardized contract fields
+      success: true,
+      standardizedReport: standardPayload.report,
+      message: standardPayload.message,
+      links: standardPayload.links,
     });
   } catch (err) {
     const res = toErrorResponse(err);
@@ -132,6 +193,27 @@ reportRoutes.get("/reports/trends", async (c) => {
   });
 });
 
+reportRoutes.get("/reports/latest/pdf", async (c) => {
+  const { userId } = c.get("auth");
+  const { SkinReport } = await import("../models/skin-report");
+  const latestReport = await SkinReport.findOne({ userId })
+    .sort({ createdAt: -1 });
+  if (!latestReport) return c.json({ ok: false, error: "report_not_found" }, 404);
+
+  const pdf =
+    c.req.query("debug") === "true"
+      ? generateSkinReportDebugPdf(latestReport)
+      : generateSkinReportPdf(latestReport);
+  await markReportPdfGenerated(userId, latestReport.reportId);
+  await createAuditLog({ userId, eventType: "REPORT_DOWNLOADED", c, metadata: { reportId: latestReport.reportId } });
+  return new Response(new Blob([pdf as BlobPart], { type: "application/pdf" }), {
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="skin-analysis-report-${latestReport.reportId}.pdf"`,
+    },
+  });
+});
+
 reportRoutes.get("/reports/:reportId", async (c) => {
   const { userId } = c.get("auth");
   const report = await findReport(userId, c.req.param("reportId"));
@@ -190,6 +272,7 @@ function serializeReportSummary(report: any) {
     pdfGenerated: report.pdfGenerated,
     pdfUrl: `/api/reports/${report.reportId}/pdf`,
     createdAt: report.createdAt,
+    reportMode: report.reportMode,
   };
 }
 

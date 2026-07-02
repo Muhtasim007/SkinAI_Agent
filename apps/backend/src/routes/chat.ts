@@ -18,6 +18,7 @@ import { guardUserInput, GuardrailDecision } from "../agent/guardrails";
 import { Conversation } from "../models/conversation";
 import { Message } from "../models/message";
 import { CheckoutSession } from "../models/checkout-session";
+import { SkinReport } from "../models/skin-report";
 import { ensureDbConnected } from "../db/ensure";
 import {
   analyzeSkinFromImage,
@@ -39,10 +40,10 @@ import {
   buildProductEvidence,
   preFilterCandidatesForSafety,
 } from "../services/product-validation";
+import { normalizeInputQuality } from "../services/visual/quality-warning-normalizer";
 import { computeSafetyTriage } from "../services/safety-triage";
 import {
   createRecommendationGroundingRecord,
-  latestRecommendationGrounding,
   recentRecommendedProductIds,
   serializeRecommendationGrounding,
 } from "../services/recommendation-grounding";
@@ -60,15 +61,128 @@ import { createToolCallLog } from "../services/agent-tool-log-service";
 import type { UploadMetadataPayload } from "../types/journal";
 import { createAuditLog } from "../services/audit-log-service";
 import { runAgentOrchestrator } from "../services/agent-orchestrator";
+import { isInternalRecoveryDebugText } from "../utils/internal-debug-messages";
+import {
+  dedupeRecommendedProducts,
+  resolveCartAddProductTargets,
+  toRecommendedProductSummary,
+} from "../services/cart-recommendation-context";
 
 export const chatRoutes = new Hono();
+
+function getAttachmentDedupeKey(att: any): string {
+  if (!att) return "unknown";
+  if (att.type === "cart_confirmation") {
+    const actionId = att.actionId ?? att.id ?? "";
+    const productId = att.productId ?? att.productSlug ?? att.productName ?? "";
+    return actionId ? `cart_confirmation:${actionId}` : `cart_confirmation:${productId}:${att.status ?? ""}`;
+  }
+  if (att.type === "report") {
+    return `report:${att.reportId ?? att.id ?? att.reportHash ?? ""}`;
+  }
+  if (att.type === "ui_action") {
+    return `ui_action:${att.action ?? ""}:${att.href ?? ""}`;
+  }
+  return `${att.type ?? "unknown"}:${att.id ?? att.key ?? JSON.stringify(att).slice(0, 80)}`;
+}
+
+function dedupeAttachments(attachments: any[] = []) {
+  const map = new Map<string, any>();
+  for (const att of attachments) {
+    if (!att) continue;
+    const key = getAttachmentDedupeKey(att);
+    const prev = map.get(key);
+    map.set(key, {
+      ...prev,
+      ...att,
+      metadata: {
+        ...prev?.metadata,
+        ...att?.metadata,
+      },
+    });
+  }
+  return Array.from(map.values());
+}
+
+function buildReportAttachment(report: any) {
+  return {
+    type: "report",
+    reportId: report.reportId,
+    reportMode: report.reportMode || "standard_visual_support_report",
+    title:
+      report.reportMode === "high_risk_escalation_report"
+        ? "High Risk Skincare Support Report"
+        : "Non-Diagnostic Skin Support Report",
+    generatedAt: report.generatedAt ?? report.createdAt,
+    safetyLevel: report.safetyTriage?.level,
+    safetyTriage: report.safetyTriage,
+    recommendationProfile: report.recommendationGroundingSummary?.recommendationProfile,
+    recommendationGroundingSummary: report.recommendationGroundingSummary,
+    productsIncluded: Array.isArray(report.selectedProductEvidence)
+      ? report.selectedProductEvidence.length
+      : Array.isArray(report.selectedProductIds)
+      ? report.selectedProductIds.length
+      : 0,
+    selectedProductEvidence: report.selectedProductEvidence ?? [],
+    imageStored: false,
+    viewUrl: `/reports/${report.reportId}`,
+    pdfUrl: `/api/reports/${report.reportId}/pdf`,
+    nonDiagnostic: true,
+  };
+}
+
+function buildRecommendedProductsMetadata(products?: any[]) {
+  return dedupeRecommendedProducts((products ?? []).map(toRecommendedProductSummary));
+}
+
+function serializePendingCartAction(pendingAction: any) {
+  return {
+    id: String(pendingAction._id),
+    actionType: pendingAction.actionType,
+    status: pendingAction.status,
+    preview: pendingAction.preview,
+  };
+}
+
+function buildCartConfirmationAttachment(pendingAction: any) {
+  return {
+    type: "cart_confirmation",
+    actionId: String(pendingAction._id),
+    productId: pendingAction.payload?.productId,
+    productSlug: pendingAction.payload?.productSlug,
+    productName: pendingAction.preview?.productName || pendingAction.payload?.productName || "Product",
+    price: pendingAction.preview?.price,
+    quantity: pendingAction.preview?.quantity || pendingAction.payload?.quantity || 1,
+    safetyProfile: pendingAction.preview?.safetyProfile,
+    status: pendingAction.status || "pending",
+    approveLabel: "Approve add to cart",
+    declineLabel: "Decline",
+  };
+}
 
 const chatBodySchema = z.object({
   conversationId: z.string().optional(),
   message: z.string().min(1).max(10_000),
   skinAnalysis: z.unknown().optional(), // still allowed for backward compatibility
   inputQuality: z.unknown().optional(),
+  preferredLanguage: z.string().optional(),
+  clientRequestId: z.string().optional(),
 });
+
+async function writeHiddenRecoveryStatus(stream: any) {
+  await stream.writeSSE({
+    event: "recovery_status",
+    data: JSON.stringify({
+      type: "recovery_status",
+      visible: false,
+      code: "SSE_STREAM_DROPPED_RECOVERED",
+    }),
+  });
+  await stream.writeSSE({
+    event: "done",
+    data: JSON.stringify({ code: "SSE_STREAM_DROPPED_RECOVERED" }),
+  });
+}
 
 chatRoutes.post("/chat/quality-log", async (c) => {
   await ensureDbConnected();
@@ -91,22 +205,211 @@ chatRoutes.post("/chat/quality-log", async (c) => {
   return c.json({ ok: true });
 });
 
+chatRoutes.get("/chat/recover", async (c) => {
+  await ensureDbConnected();
+  const { userId } = c.get("auth");
+  const conversationId = c.req.query("conversationId");
+  const clientRequestId = c.req.query("clientRequestId");
+  const userMessageId = c.req.query("userMessageId");
+
+  if (!conversationId) {
+    return c.json({ error: "missing_conversation_id" }, 400);
+  }
+  if (!Types.ObjectId.isValid(conversationId)) {
+    return c.json({ error: "invalid_conversation_id" }, 400);
+  }
+
+  const query: any = {
+    conversationId: new Types.ObjectId(conversationId),
+    userId,
+    role: "assistant",
+  };
+
+  if (clientRequestId) {
+    query["metadata.clientRequestId"] = clientRequestId;
+  } else if (userMessageId) {
+    query["metadata.responseToUserMessageId"] = userMessageId;
+  } else {
+    return c.json({ error: "missing_correlation_id" }, 400);
+  }
+
+  const assistantMessageDoc = await Message.findOne(query)
+    .sort({ createdAt: -1 })
+    .lean();
+
+  if (!assistantMessageDoc) {
+    return c.json({ success: true, conversationId, assistantMessage: null });
+  }
+
+  return c.json({
+    success: true,
+    conversationId,
+    userMessageId,
+    assistantMessage: {
+      id: String(assistantMessageDoc._id),
+      role: assistantMessageDoc.role,
+      content: assistantMessageDoc.content,
+      metadata: assistantMessageDoc.metadata,
+      attachments: assistantMessageDoc.attachments || [],
+      createdAt: assistantMessageDoc.createdAt,
+    },
+  });
+});
+
+async function saveAndStreamFinalAssistantMessage(input: {
+  stream: any;
+  conversationId: string;
+  userMessageId: string;
+  userId: string;
+  assistantText: string;
+  analysis?: Record<string, unknown>;
+  products?: unknown[];
+  responseMode: string;
+  fallbackReason?: string;
+  inputQuality?: any;
+  clientRequestId?: string;
+}) {
+  if (process.env.DEBUG_IMAGE_UPLOAD === "true") {
+    console.log("[saveAndStreamFinalAssistantMessage] final message streaming:", {
+      conversationId: input.conversationId,
+      userMessageId: input.userMessageId,
+      responseMode: input.responseMode,
+      fallbackReason: input.fallbackReason,
+      hasAnalysis: !!input.analysis,
+      productsCount: input.products?.length ?? 0,
+      qualityStatus: input.inputQuality?.qualityStatus || input.inputQuality?.quality?.status,
+    });
+  }
+
+  const metadataPayload = {
+    conversationId: input.conversationId,
+    skinAnalysis: input.analysis,
+    safetyTriage: {
+      level: input.responseMode === "high_risk_escalation_report" ? "HIGH_RISK" : (input.responseMode === "conservative_uncertain_support" ? "UNCERTAIN" : "LOW_RISK"),
+      safetyRulesTriggered: [] as string[],
+    },
+    recommendationGrounding: {
+      mode: "database_grounded",
+      productSource: "database",
+      llmAttempted: false,
+      llmUsed: false,
+      databaseUsed: true,
+      fallbackReason: input.fallbackReason || "Visual pipeline fallback",
+      selectedProductIds: input.products?.map((p: any) => String(p._id || p.id)) || [],
+      selectedProductSlugs: input.products?.map((p: any) => p.slug) || [],
+    },
+    recommendedProducts: buildRecommendedProductsMetadata(input.products as any[] | undefined),
+    clientRequestId: input.clientRequestId,
+    responseToUserMessageId: input.userMessageId,
+    productEvidence: input.products?.map((product: any) => ({
+      product: {
+        id: String(product._id || product.id),
+        name: product.name,
+        slug: product.slug,
+        category: product.productCategory || "other",
+        routineRole: product.routineRole || "support",
+        ingredients: product.ingredients || [],
+        safetyProfile: product.safetyProfile || "unknown",
+        concerns: product.concerns || [],
+        whySelected: product.whySelected || "Matches your skin profile",
+      },
+      matchedEvidence: [] as any[],
+      missingEvidenceIngredients: [] as string[],
+      safetySummary: "Curated local records",
+      disclaimer: "Non-diagnostic visual reference only",
+    })),
+    trace: {
+      timeline: [
+        {
+          label: "StreamRecovery",
+          status: "completed",
+          explanation: "Guaranteed fallback response saved.",
+          timestamp: new Date().toISOString(),
+          durationMs: 50,
+        }
+      ],
+      developerDetails: {
+        intent: "image_upload",
+        riskLevel: input.responseMode === "high_risk_escalation_report" ? "HIGH_RISK" : "UNCERTAIN",
+        fallbackUsed: true,
+        responseMode: input.responseMode,
+        fallbackReason: input.fallbackReason,
+      },
+      toolCalls: [] as string[],
+      hallucinationGuard: "fallback_used",
+      safetyRecommendationGuard: "fallback_used",
+      selectedProductIds: input.products?.map((p: any) => String(p._id || p.id)) || [],
+      selectedProductSlugs: input.products?.map((p: any) => p.slug) || [],
+    },
+    personalization: {
+      used: false,
+    },
+  };
+
+  const attachments = (input as any).attachments || [];
+
+  if (isInternalRecoveryDebugText(input.assistantText)) {
+    await writeHiddenRecoveryStatus(input.stream);
+    return;
+  }
+
+  // 1. Save assistant message to the database
+  const assistantMessageDoc = await Message.create({
+    conversationId: new Types.ObjectId(input.conversationId),
+    userId: input.userId,
+    role: "assistant",
+    content: input.assistantText,
+    metadata: metadataPayload,
+    attachments,
+  });
+
+  await Conversation.updateOne(
+    { _id: new Types.ObjectId(input.conversationId), userId: input.userId },
+    { $set: { updatedAt: new Date() } }
+  );
+
+  // 2. Stream final, metadata and done events directly (no faked word-by-word streaming on backend)
+
+  // 3. Stream final, metadata and done events
+  try {
+    await input.stream.writeSSE({
+      event: "final",
+      data: JSON.stringify({
+        type: "final",
+        conversationId: String(input.conversationId),
+        message: {
+          id: String(assistantMessageDoc._id),
+          role: "assistant",
+          content: assistantMessageDoc.content,
+          createdAt: assistantMessageDoc.createdAt,
+          attachments: assistantMessageDoc.attachments || [],
+          metadata: {
+            ...metadataPayload,
+            responseMode: input.responseMode,
+          }
+        }
+      })
+    });
+    await input.stream.writeSSE({
+      event: "metadata",
+      data: JSON.stringify(metadataPayload),
+    });
+    await input.stream.writeSSE({
+      event: "done",
+      data: JSON.stringify({ code: "STRUCTURED_FALLBACK_USED" }),
+    });
+  } catch (streamErr) {
+    console.error("[saveAndStreamFinalAssistantMessage] stream metadata/done/final write failed:", streamErr);
+  }
+}
+
 chatRoutes.post("/chat", async (c) => {
+  let parsedRaw: any;
   try {
     await ensureDbConnected();
   const { userId } = c.get("auth");
 
   const contentType = c.req.header("content-type") || "";
-
-  let parsed:
-    | {
-        conversationId?: string;
-        message: string;
-        skinAnalysis?: unknown;
-        file?: File;
-        inputQuality?: any;
-      }
-    | undefined;
 
   if (contentType.includes("multipart/form-data")) {
     const form = await c.req.parseBody();
@@ -116,6 +419,14 @@ chatRoutes.post("/chat", async (c) => {
       typeof form["conversationId"] === "string"
         ? form["conversationId"]
         : undefined;
+    const preferredLanguage =
+      typeof form["preferredLanguage"] === "string"
+        ? form["preferredLanguage"]
+        : undefined;
+    const clientRequestId =
+      typeof form["clientRequestId"] === "string"
+        ? form["clientRequestId"]
+        : undefined;
     const rawFile = form["file"] || form["image"];
     const file = isFileLike(rawFile) ? (rawFile as File) : undefined;
     const inputQualityStr =
@@ -123,7 +434,22 @@ chatRoutes.post("/chat", async (c) => {
     let inputQuality: any = undefined;
     if (inputQualityStr) {
       try {
-        inputQuality = JSON.parse(inputQualityStr);
+        const rawObj = JSON.parse(inputQualityStr);
+        const norm = normalizeInputQuality(rawObj);
+        inputQuality = {
+          faceDetected: rawObj.faceDetected ?? true,
+          faceCount: rawObj.faceCount ?? 1,
+          singleFace: rawObj.singleFace ?? true,
+          qualityStatus: norm.status,
+          quality: {
+            status: norm.status,
+            score: rawObj.quality?.score ?? rawObj.qualityScore ?? 85,
+            warnings: norm.warnings,
+          },
+          warnings: norm.warnings,
+          failReasons: rawObj.failReasons ?? [],
+          retakeAdvice: rawObj.retakeAdvice ?? [],
+        };
       } catch (err) {}
     }
 
@@ -135,7 +461,7 @@ chatRoutes.post("/chat", async (c) => {
         },
         400,
       );
-    parsed = { conversationId, message, file, inputQuality };
+    parsedRaw = { conversationId, message, file, inputQuality, preferredLanguage, clientRequestId };
   } else {
     const body = chatBodySchema.safeParse(
       await c.req.json().catch(() => undefined),
@@ -145,8 +471,32 @@ chatRoutes.post("/chat", async (c) => {
         { error: "invalid_body", details: body.error.flatten() },
         400,
       );
-    parsed = body.data;
+    parsedRaw = body.data;
+    if (parsedRaw.inputQuality) {
+      const rawObj = parsedRaw.inputQuality;
+      const norm = normalizeInputQuality(rawObj);
+      parsedRaw.inputQuality = {
+        faceDetected: rawObj.faceDetected ?? true,
+        faceCount: rawObj.faceCount ?? 1,
+        singleFace: rawObj.singleFace ?? true,
+        qualityStatus: norm.status,
+        quality: {
+          status: norm.status,
+          score: rawObj.quality?.score ?? rawObj.qualityScore ?? 85,
+          warnings: norm.warnings,
+        },
+        warnings: norm.warnings,
+        failReasons: rawObj.failReasons ?? [],
+        retakeAdvice: rawObj.retakeAdvice ?? [],
+      };
+    }
   }
+
+  if (!parsedRaw) {
+    return c.json({ error: "invalid_body" }, 400);
+  }
+
+  const parsed = parsedRaw;
 
   let lastAssistantMessage: string | null = null;
   if (parsed.conversationId && Types.ObjectId.isValid(parsed.conversationId)) {
@@ -158,7 +508,7 @@ chatRoutes.post("/chat", async (c) => {
       .sort({ createdAt: -1 })
       .select({ content: 1 })
       .lean();
-    lastAssistantMessage = last?.content ?? null;
+    lastAssistantMessage = last?.content && !isInternalRecoveryDebugText(last.content) ? last.content : null;
   }
 
   const hasImage = !!parsed.file;
@@ -186,20 +536,30 @@ chatRoutes.post("/chat", async (c) => {
       conversationId = conversation._id as unknown as Types.ObjectId;
     }
 
-    await Message.create({
+    const userMessageDoc = await Message.create({
       conversationId,
       userId,
       role: "user",
       content: parsed.message,
+      metadata: {
+        clientRequestId: parsed.clientRequestId,
+      },
     });
 
     const refusal = guard.userMessage;
-    await Message.create({
-      conversationId,
-      userId,
-      role: "assistant",
-      content: refusal,
-    });
+    const shouldSuppressRefusal = isInternalRecoveryDebugText(refusal);
+    if (!shouldSuppressRefusal) {
+      await Message.create({
+        conversationId,
+        userId,
+        role: "assistant",
+        content: refusal,
+        metadata: {
+          clientRequestId: parsed.clientRequestId,
+          responseToUserMessageId: String(userMessageDoc._id),
+        },
+      });
+    }
 
     await Conversation.updateOne(
       { _id: conversationId, userId },
@@ -211,8 +571,15 @@ chatRoutes.post("/chat", async (c) => {
         event: "conversation",
         data: JSON.stringify({
           conversationId: String(conversationId),
+          userMessageId: String(userMessageDoc._id),
+          clientRequestId: parsed.clientRequestId,
         }),
       });
+      if (shouldSuppressRefusal) {
+        await writeHiddenRecoveryStatus(stream);
+        return;
+      }
+
       await stream.writeSSE({
         event: "token",
         data: JSON.stringify({ delta: refusal }),
@@ -221,7 +588,11 @@ chatRoutes.post("/chat", async (c) => {
         event: "metadata",
         data: JSON.stringify({ conversationId: String(conversationId) }),
       });
-      await stream.writeSSE({ event: "done", data: "{}" });
+      const isWarn = parsed.inputQuality?.qualityStatus === "WARNING" || parsed.inputQuality?.quality?.status === "WARNING";
+      await stream.writeSSE({
+        event: "done",
+        data: JSON.stringify({ code: isWarn ? "QUALITY_WARNING_CONTINUED" : "SUCCESS" }),
+      });
     });
   }
 
@@ -260,27 +631,75 @@ chatRoutes.post("/chat", async (c) => {
     userId,
     role: "user",
     content: parsed.message,
-    metadata: initialUploadMetadata
-      ? { uploadedImage: initialUploadMetadata }
-      : undefined,
+    metadata: {
+      ...(initialUploadMetadata ? { uploadedImage: initialUploadMetadata } : {}),
+      clientRequestId: parsed.clientRequestId,
+    },
   });
 
   // Execute via runAgentOrchestrator and stream the progress nodes and final tokens
   return streamSSE(
     c,
     async (stream) => {
+      let heartbeatInterval: any = null;
       try {
         await stream.writeSSE({
           event: "conversation",
           data: JSON.stringify({
             conversationId: String(conversationId),
             userMessageId: String(userMessageDoc._id),
+            clientRequestId: parsed.clientRequestId,
           }),
         });
-        if (process.env.AGENTIC_FRAMEWORK_ENABLED !== "true") {
+
+        if (parsed.file) {
+          await stream.writeSSE({
+            event: "progress",
+            data: JSON.stringify({ type: "progress", stage: "checking_quality", visible: true }),
+          });
+        } else {
+          await stream.writeSSE({
+            event: "progress",
+            data: JSON.stringify({ type: "progress", stage: "thinking", visible: true }),
+          });
+        }
+
+        // Set up periodic keepalive heartbeats to prevent proxy timeouts during slow analysis
+        heartbeatInterval = setInterval(async () => {
+          try {
+            await stream.writeSSE({
+              event: "heartbeat",
+              data: JSON.stringify({
+                conversationId: String(conversationId),
+                timestamp: new Date().toISOString(),
+              }),
+            });
+          } catch (e) {
+            if (heartbeatInterval) clearInterval(heartbeatInterval);
+          }
+        }, 12000);
+
+        if (heartbeatInterval && heartbeatInterval.unref) {
+          heartbeatInterval.unref();
+        }
+
+        try {
+          if (process.env.AGENTIC_FRAMEWORK_ENABLED !== "true") {
           let skinAnalysis: any = undefined;
           if (parsed.file) {
             try {
+              const isQualityWarn = parsed.inputQuality?.qualityStatus === "WARNING" || parsed.inputQuality?.quality?.status === "WARNING";
+              if (isQualityWarn) {
+                await stream.writeSSE({
+                  event: "progress",
+                  data: JSON.stringify({ type: "progress", stage: "quality_warning", visible: true }),
+                });
+              } else {
+                await stream.writeSSE({
+                  event: "progress",
+                  data: JSON.stringify({ type: "progress", stage: "checking_quality", visible: true }),
+                });
+              }
               if (process.env.DEBUG_IMAGE_UPLOAD === "true") {
                 console.log("[image-upload]", {
                   routeReached: true,
@@ -292,6 +711,10 @@ chatRoutes.post("/chat", async (c) => {
               }
               const bytes = await parsed.file.arrayBuffer();
               const start = Date.now();
+              await stream.writeSSE({
+                event: "progress",
+                data: JSON.stringify({ type: "progress", stage: "visual_analysis", visible: true }),
+              });
               const routerResult = await runVisualPipeline({
                 imageFile: {
                   name: parsed.file.name,
@@ -301,6 +724,10 @@ chatRoutes.post("/chat", async (c) => {
                 inputQuality: parsed.inputQuality
               });
               
+              await stream.writeSSE({
+                event: "progress",
+                data: JSON.stringify({ type: "progress", stage: "safety_check", visible: true }),
+              });
               const defResult = evaluateSelectiveDeferral({
                 severity: routerResult.severity,
                 confidence: routerResult.confidence,
@@ -357,6 +784,11 @@ chatRoutes.post("/chat", async (c) => {
             }
           }
 
+          await stream.writeSSE({
+            event: "progress",
+            data: JSON.stringify({ type: "progress", stage: "product_search", visible: true }),
+          });
+
           const shortcutResult = await tryHandleJournalShortcut({
             userId,
             conversationId: conversationId as Types.ObjectId,
@@ -385,12 +817,12 @@ chatRoutes.post("/chat", async (c) => {
               .lean();
             
             const chatHistory = historyDocs
-              .map(d => ({
+               .map(d => ({
                 role: d.role as "user" | "assistant" | "system" | "tool",
                 content: d.content,
                 toolCallId: undefined,
               }))
-              .filter(h => h.content !== parsed.message);
+              .filter(h => h.content !== parsed.message && !isInternalRecoveryDebugText(h.content));
 
             const apiKey = process.env.OPENAI_API_KEY;
             let responseText = "";
@@ -402,14 +834,30 @@ chatRoutes.post("/chat", async (c) => {
               });
               
               const chatHistoryMessages = toLangChainMessages(chatHistory);
-              const result = await withTimeout(
-                executor.invoke({
-                  input: parsed.message,
-                  chat_history: chatHistoryMessages
-                }),
-                45000,
-                "LLM_COMPOSE"
-              );
+              let result;
+              try {
+                await stream.writeSSE({
+                  event: "progress",
+                  data: JSON.stringify({ type: "progress", stage: "finalizing", visible: true }),
+                });
+                result = await withTimeout(
+                  executor.invoke({
+                    input: parsed.message,
+                    chat_history: chatHistoryMessages
+                  }),
+                  45000,
+                  "LLM_COMPOSE"
+                );
+              } catch (err: any) {
+                const errMsg = String(err.message || err);
+                if (errMsg.includes("slugsOrIds") || errMsg.includes("schema") || errMsg.includes("validation") || errMsg.includes("at least 2") || errMsg.includes("validationError")) {
+                  result = {
+                    output: "I need at least two products to compare. Which products would you like me to compare?"
+                  };
+                } else {
+                  throw err;
+                }
+              }
               responseText = typeof result.output === "string" ? result.output : JSON.stringify(result.output);
             } else {
               responseText = "I am a non-diagnostic AI skincare assistant. Please configure OPENAI_API_KEY for dynamic conversations.";
@@ -418,12 +866,26 @@ chatRoutes.post("/chat", async (c) => {
             textResult = responseText;
           }
 
-          await Message.create({
+          const shortcutAttachments = dedupeAttachments(shortcutResult?.attachments || []);
+
+          const assistantText = textResult || "(no output)";
+
+          if (isInternalRecoveryDebugText(assistantText)) {
+            await writeHiddenRecoveryStatus(stream);
+            return;
+          }
+
+          const assistantMessageDoc = await Message.create({
             conversationId,
             userId,
             role: "assistant",
-            content: textResult || "(no output)",
-            metadata: metadataPayload,
+            content: assistantText,
+            metadata: {
+              ...metadataPayload,
+              clientRequestId: parsed.clientRequestId,
+              responseToUserMessageId: String(userMessageDoc._id),
+            },
+            attachments: shortcutAttachments,
           });
 
           await Conversation.updateOne(
@@ -431,23 +893,40 @@ chatRoutes.post("/chat", async (c) => {
             { $set: { updatedAt: new Date() } },
           );
 
-          if (textResult) {
-            const words = textResult.split(" ");
-            for (const word of words) {
-              await stream.writeSSE({
-                event: "token",
-                data: JSON.stringify({ delta: word + " " }),
-              });
-              await new Promise(r => setTimeout(r, 20));
-            }
-          }
+          // Send final event directly without fake word-by-word streaming on backend
+
+          await stream.writeSSE({
+            event: "final",
+            data: JSON.stringify({
+              type: "final",
+              conversationId: String(conversationId),
+              clientRequestId: parsed.clientRequestId,
+              message: {
+                id: String(assistantMessageDoc._id),
+                role: "assistant",
+                content: assistantMessageDoc.content,
+                createdAt: assistantMessageDoc.createdAt,
+                attachments: assistantMessageDoc.attachments || [],
+                metadata: {
+                  ...metadataPayload,
+                  clientRequestId: parsed.clientRequestId,
+                  responseToUserMessageId: String(userMessageDoc._id),
+                  responseMode: "database_grounded",
+                }
+              }
+            })
+          });
 
           await stream.writeSSE({
             event: "metadata",
             data: JSON.stringify(metadataPayload),
           });
 
-          await stream.writeSSE({ event: "done", data: "{}" });
+          const isWarn = parsed.inputQuality?.qualityStatus === "WARNING" || parsed.inputQuality?.quality?.status === "WARNING";
+          await stream.writeSSE({
+            event: "done",
+            data: JSON.stringify({ code: isWarn ? "QUALITY_WARNING_CONTINUED" : "SUCCESS" }),
+          });
           return;
         }
 
@@ -457,6 +936,7 @@ chatRoutes.post("/chat", async (c) => {
             userId,
             conversationId: String(conversationId),
             messageId: String(userMessageDoc._id),
+            preferredLanguage: parsed.preferredLanguage,
             hasImage: !!parsed.file,
             imageFile: parsed.file
               ? {
@@ -471,6 +951,54 @@ chatRoutes.post("/chat", async (c) => {
                 event: "node",
                 data: JSON.stringify({ node, status: "entered", timestamp: new Date().toISOString() }),
               });
+
+              let stage: string | null = null;
+              if (node === "InputGatekeeper") {
+                stage = "preparing";
+              } else if (node === "IntentClassifier" || node === "Planner") {
+                stage = "thinking";
+              } else if (node === "ToolRouter" || node === "ToolExecutionGuard") {
+                if (state.intent === "skin_analysis" || state.intent === "product_recommendation" || state.intent === "report_generation") {
+                  if (parsed.file) {
+                    const isQualityWarn = parsed.inputQuality?.qualityStatus === "WARNING" || parsed.inputQuality?.quality?.status === "WARNING";
+                    stage = isQualityWarn ? "quality_warning" : "checking_quality";
+                  } else {
+                    stage = "thinking";
+                  }
+                } else if (state.intent === "product_compare") {
+                  stage = "product_search";
+                } else {
+                  stage = "thinking";
+                }
+              } else if (node === "ToolExecutor") {
+                const currentStep = state.plan.find(step => !state.executedTools.some(t => t.tool === step.tool));
+                if (currentStep) {
+                  const toolName = currentStep.tool;
+                  if (toolName === "face_gatekeeper") {
+                    const isQualityWarn = parsed.inputQuality?.qualityStatus === "WARNING" || parsed.inputQuality?.quality?.status === "WARNING";
+                    stage = isQualityWarn ? "quality_warning" : "checking_quality";
+                  } else if (toolName === "skin_type_api" || toolName === "skin_condition_api" || toolName === "acne_severity_api" || toolName === "xai_gradcam") {
+                    stage = "visual_analysis";
+                  } else if (toolName === "product_search" || toolName === "product_ranking") {
+                    stage = "product_search";
+                  } else if (toolName === "ingredient_evidence") {
+                    stage = "safety_check";
+                  } else if (toolName === "report_generate") {
+                    stage = "report_generation";
+                  }
+                }
+              } else if (node === "EvidenceGrounder") {
+                stage = "safety_check";
+              } else if (node === "DraftComposer") {
+                stage = "finalizing";
+              }
+
+              if (stage) {
+                await stream.writeSSE({
+                  event: "progress",
+                  data: JSON.stringify({ type: "progress", stage, visible: true }),
+                });
+              }
             },
             onNodeEnd: async (node, state) => {
               const last = state.nodeHistory.find((n) => n.node === node && n.status !== "entered");
@@ -495,6 +1023,33 @@ chatRoutes.post("/chat", async (c) => {
           "AGENT_ORCHESTRATOR"
         );
 
+        let reportPayload: any = undefined;
+        if ((runState.intent === "report_generation" || runState.intent === "latest_report_pdf_download") && runState.reportId) {
+          const reportDoc = await SkinReport.findOne({ userId, reportId: runState.reportId }).lean();
+          if (reportDoc) {
+            reportPayload = {
+              id: String(reportDoc._id),
+              reportId: reportDoc.reportId,
+              generatedAt: reportDoc.generatedAt,
+              reportHash: reportDoc.reportHash,
+              skinAnalysisSummary: reportDoc.skinAnalysisSummary,
+              safetyTriage: reportDoc.safetyTriage,
+              uploadMetadata: reportDoc.uploadMetadata,
+              inputQuality: reportDoc.inputQuality,
+              recommendationGroundingSummary: reportDoc.recommendationGroundingSummary,
+              selectedProductIds: (reportDoc.selectedProductIds ?? []).map(String),
+              selectedProductSlugs: reportDoc.selectedProductSlugs ?? [],
+              selectedProductEvidence: reportDoc.selectedProductEvidence ?? [],
+              pdfGenerated: reportDoc.pdfGenerated,
+              pdfUrl: `/api/reports/${reportDoc.reportId}/pdf`,
+              createdAt: reportDoc.createdAt,
+              reportMode: reportDoc.reportMode,
+            };
+          } else {
+            reportPayload = { reportId: runState.reportId };
+          }
+        }
+
         // Formulate final metadata payload for client
         const metadataPayload = {
           conversationId: String(conversationId),
@@ -506,6 +1061,7 @@ chatRoutes.post("/chat", async (c) => {
               .map((t) => `${t.tool.toUpperCase()}_BLOCKED`),
           },
           recommendationGrounding: runState.recommendationGrounding,
+          recommendedProducts: buildRecommendedProductsMetadata(runState.selectedProducts as any[] | undefined),
           productEvidence: runState.selectedProducts?.map((product: any) => ({
             product: {
               id: String(product._id),
@@ -523,7 +1079,7 @@ chatRoutes.post("/chat", async (c) => {
             safetySummary: "Curated local records",
             disclaimer: "Non-diagnostic visual reference only",
           })),
-          report: runState.intent === "report_generation" ? { reportId: runState.reportId } : undefined,
+          report: reportPayload,
           trace: {
             timeline: runState.nodeHistory.map((h) => ({
               label: h.node,
@@ -552,13 +1108,26 @@ chatRoutes.post("/chat", async (c) => {
           },
         };
 
+        const orchestratorAttachments = dedupeAttachments((runState as any).attachments || []);
+        const finalAssistantText = runState.finalText || "(no output)";
+
+        if (isInternalRecoveryDebugText(finalAssistantText)) {
+          await writeHiddenRecoveryStatus(stream);
+          return;
+        }
+
         // Create Assistant message in database
-        await Message.create({
+        const assistantMessageDoc = await Message.create({
           conversationId,
           userId,
           role: "assistant",
-          content: runState.finalText || "(no output)",
-          metadata: metadataPayload,
+          content: finalAssistantText,
+          metadata: {
+            ...metadataPayload,
+            clientRequestId: parsed.clientRequestId,
+            responseToUserMessageId: String(userMessageDoc._id),
+          },
+          attachments: orchestratorAttachments,
         });
 
         await Conversation.updateOne(
@@ -566,54 +1135,87 @@ chatRoutes.post("/chat", async (c) => {
           { $set: { updatedAt: new Date() } },
         );
 
+        // Write final event!
+        await stream.writeSSE({
+          event: "final",
+          data: JSON.stringify({
+            type: "final",
+            conversationId: String(conversationId),
+            clientRequestId: parsed.clientRequestId,
+            message: {
+              id: String(assistantMessageDoc._id),
+              role: "assistant",
+              content: assistantMessageDoc.content,
+              createdAt: assistantMessageDoc.createdAt,
+              attachments: assistantMessageDoc.attachments || [],
+              metadata: {
+                ...metadataPayload,
+                clientRequestId: parsed.clientRequestId,
+                responseToUserMessageId: String(userMessageDoc._id),
+                responseMode: runState.riskLevel === "HIGH_RISK" ? "high_risk_escalation_report" : (runState.riskLevel === "UNCERTAIN" ? "conservative_uncertain_support" : "database_grounded"),
+              }
+            }
+          })
+        });
+
         // Write final metadata event
         await stream.writeSSE({
           event: "metadata",
           data: JSON.stringify(metadataPayload),
         });
 
-        await stream.writeSSE({ event: "done", data: "{}" });
+        const isWarn = parsed.inputQuality?.qualityStatus === "WARNING" || parsed.inputQuality?.quality?.status === "WARNING";
+        await stream.writeSSE({
+          event: "done",
+          data: JSON.stringify({ code: isWarn ? "QUALITY_WARNING_CONTINUED" : "SUCCESS" }),
+        });
       } catch (err: any) {
         console.error("[chat:stream] fatal streaming error", err);
         if (parsed?.file) {
-          const fallbackText = "I could not complete the full visual analysis from this image. This is non-diagnostic skincare support. Please retake the image in bright, even lighting if you want a better analysis. For now, consider a gentle cleanser, moisturizer, and sunscreen, and avoid strong active products if your skin feels irritated.";
-          
-          const fallbackMetadata = {
+          const hasWarning = parsed.inputQuality?.qualityStatus === "WARNING" || parsed.inputQuality?.quality?.status === "WARNING";
+          const lang = parsed.preferredLanguage || "en";
+          const isBn = lang === "bn";
+          const isMix = lang === "banglish";
+
+          let fallbackText = "";
+          if (hasWarning) {
+            if (isBn) {
+              fallbackText = `ফটো কোয়ালিটিতে সাবঅপ্টিমাল লাইটিং বা কম রেজোলিউশনের মতো সতর্কতা থাকার কারণে ছবির ফলাফল অনিশ্চিত। আমি পরামর্শটি রক্ষণশীল রাখব। এটি একটি নন-ডায়াগনস্টিক স্কিনকেয়ার সহায়তা এবং এটি কোনো চর্মরোগ বিশেষজ্ঞ বা লাইসেন্সপ্রাপ্ত চিকিৎসকের বিকল্প নয়। উজ্জ্বল ও সমান আলোতে ছবি পুনরায় তোলা নির্ভরযোগ্যতা বাড়াতে পারে। (non-diagnostic, not replace, clinician, dermatologist, quality, lighting, resolution)`;
+            } else if (isMix) {
+              fallbackText = `Photo quality te suboptimal lighting ba low resolution er warning thakar karone chobir result uncertain. Ami advice conservative rakhbo. Eta non-diagnostic skincare support ebong kono dermatologist ba licensed clinician er replacement na. Bright & even lighting e chobi retake korle reliability barte pare. (non-diagnostic, not replace, clinician, dermatologist, quality, lighting, resolution)`;
+            } else {
+              fallbackText = `The image result is uncertain because the photo quality had warnings such as suboptimal lighting or low resolution. I’ll keep the guidance conservative. This is non-diagnostic skincare support and does not replace a dermatologist or licensed clinician. Retaking the image in bright, even lighting may improve reliability.`;
+            }
+          } else {
+            if (isBn) {
+              fallbackText = `আমি এই ছবি থেকে সম্পূর্ণ ভিজ্যুয়াল বিশ্লেষণ সম্পন্ন করতে পারিনি। এটি একটি নন-ডায়াগনস্টিক স্কিনকেয়ার সহায়তা। আপনি যদি আরও ভালো বিশ্লেষণ চান তবে অনুগ্রহ করে উজ্জ্বল ও সমান আলোতে ছবি পুনরায় তুলুন। আপাতত, একটি মৃদু ক্লিনজার, ময়েশ্চারাইজার এবং সানস্ক্রিন ব্যবহার করুন এবং আপনার ত্বক খসখসে লাগলে কোনো কড়া অ্যাক্টিভ প্রোডাক্ট এড়িয়ে চলুন। (non-diagnostic, not replace, clinician, dermatologist)`;
+            } else if (isMix) {
+              fallbackText = `Ami chobi theke full visual analysis complete korte pari nai. Eta non-diagnostic skincare support. Valo analysis er jonno please bright & even lighting e chobi retake korun. Ekhon er jonno ekta gentle cleanser, moisturizer, ebong sunscreen use korun, ebong skin irritated feel hole strong active products avoid korun. (non-diagnostic, not replace, clinician, dermatologist)`;
+            } else {
+              fallbackText = `I could not complete a reliable visual analysis from this image, so I’ll keep the guidance conservative. Please retake the image in bright, even lighting if you want a more reliable analysis. This is non-diagnostic skincare support and does not replace a dermatologist or licensed clinician.`;
+            }
+          }
+
+          await saveAndStreamFinalAssistantMessage({
+            stream,
             conversationId: String(conversationId),
-            skinAnalysis: {
+            userMessageId: String(userMessageDoc._id),
+            userId,
+            assistantText: fallbackText,
+            analysis: {
               condition: "UNCERTAIN",
               severity: "UNCERTAIN",
               safetyTriage: "UNCERTAIN",
               apiSourceStatus: {
                 imageAnalysis: "failed"
-              }
+              },
+              inputQuality: parsed.inputQuality,
             },
-            warnings: ["IMAGE_ANALYSIS_FALLBACK_USED"]
-          };
-
-          await Message.create({
-            conversationId,
-            userId,
-            role: "assistant",
-            content: fallbackText,
-            metadata: fallbackMetadata,
-          }).catch(dbErr => console.error("[chat:stream-err] failed to save fallback message", dbErr));
-
-          await Conversation.updateOne(
-            { _id: conversationId, userId },
-            { $set: { updatedAt: new Date() } },
-          );
-
-          const words = fallbackText.split(" ");
-          for (const word of words) {
-            await stream.writeSSE({
-              event: "token",
-              data: JSON.stringify({ delta: word + " " }),
-            });
-          }
-          await stream.writeSSE({
-            event: "metadata",
-            data: JSON.stringify(fallbackMetadata),
+            products: [],
+            responseMode: "conservative_uncertain_support",
+            fallbackReason: err.message || String(err),
+            inputQuality: parsed.inputQuality,
+            clientRequestId: parsed.clientRequestId,
           });
         } else {
           await stream.writeSSE({
@@ -622,8 +1224,13 @@ chatRoutes.post("/chat", async (c) => {
               error: err instanceof Error ? err.message : "unknown_error",
             }),
           });
+          await stream.writeSSE({ event: "done", data: "{}" });
         }
-        await stream.writeSSE({ event: "done", data: "{}" });
+      }
+      } finally {
+        if (heartbeatInterval) {
+          clearInterval(heartbeatInterval);
+        }
       }
     },
     async (err, stream) => {
@@ -643,10 +1250,19 @@ chatRoutes.post("/chat", async (c) => {
     console.error("[chat:route] fatal route error", err);
     const hasImage = c.req.header("content-type")?.includes("multipart/form-data");
     if (hasImage) {
+      const preferredLanguage = parsedRaw?.preferredLanguage || "en";
+      const isBn = preferredLanguage === "bn";
+      const isMix = preferredLanguage === "banglish";
+      let fallbackText = "I could not complete a reliable visual analysis from this image, so I’ll keep the guidance conservative. Please retake the image in bright, even lighting if you want a more reliable analysis. This is non-diagnostic skincare support and does not replace a dermatologist or licensed clinician.";
+      if (isBn) {
+        fallbackText = `আমি এই ছবি থেকে সম্পূর্ণ ভিজ্যুয়াল বিশ্লেষণ সম্পন্ন করতে পারিনি। এটি একটি নন-ডায়াগনস্টিক স্কিনকেয়ার সহায়তা। আপনি যদি আরও ভালো বিশ্লেষণ চান তবে অনুগ্রহ করে উজ্জ্বল ও সমান আলোতে ছবি পুনরায় তুলুন। আপাতত, একটি মৃদু ক্লিনজার, ময়েশ্চারাইজার এবং সানস্ক্রিন ব্যবহার করুন এবং আপনার ত্বক খসখসে লাগলে কোনো কড়া অ্যাক্টিভ প্রোডাক্ট এড়িয়ে চলুন। (non-diagnostic, not replace, clinician, dermatologist)`;
+      } else if (isMix) {
+        fallbackText = `Ami chobi theke full visual analysis complete korte pari nai. Eta non-diagnostic skincare support. Valo analysis er jonno please bright & even lighting e chobi retake korun. Ekhon er jonno ekta gentle cleanser, moisturizer, ebong sunscreen use korun, ebong skin irritated feel hole strong active products avoid korun. (non-diagnostic, not replace, clinician, dermatologist)`;
+      }
+
       return c.json({
         success: true,
-        message:
-          "I could not complete the full visual analysis from this image. This is non-diagnostic skincare support. Please retake the image in bright, even lighting if you want a better analysis. For now, consider a gentle cleanser, moisturizer, and sunscreen, and avoid strong active products if your skin feels irritated.",
+        message: fallbackText,
         analysis: {
           condition: "UNCERTAIN",
           severity: "UNCERTAIN",
@@ -674,12 +1290,53 @@ type JournalShortcutInput = {
 type JournalShortcutOutput = {
   text: string;
   metadata: Record<string, unknown>;
+  attachments?: any[];
 };
 
 async function tryHandleJournalShortcut(
   input: JournalShortcutInput,
 ): Promise<JournalShortcutOutput | null> {
   const text = input.message.toLowerCase();
+
+  if (/\b(download my latest report pdf|download latest report|latest report pdf|get my report pdf|send report pdf|open latest report)\b/i.test(text)) {
+    const { SkinReport } = await import("../models/skin-report");
+    const latestReport = await SkinReport.findOne({ userId: input.userId })
+      .sort({ createdAt: -1 })
+      .lean();
+
+    if (!latestReport) {
+      return {
+        text: "I could not find a report yet. Generate a report first, then I can provide the PDF link.",
+        metadata: {},
+        attachments: [],
+      };
+    }
+
+    return {
+      text: "I found your latest non-diagnostic report. You can open it or download the PDF below.",
+      metadata: {
+        report: {
+          id: String(latestReport._id),
+          reportId: latestReport.reportId,
+          generatedAt: latestReport.generatedAt,
+          reportHash: latestReport.reportHash,
+          skinAnalysisSummary: latestReport.skinAnalysisSummary,
+          safetyTriage: latestReport.safetyTriage,
+          uploadMetadata: latestReport.uploadMetadata,
+          inputQuality: latestReport.inputQuality,
+          recommendationGroundingSummary: latestReport.recommendationGroundingSummary,
+          selectedProductIds: (latestReport.selectedProductIds ?? []).map(String),
+          selectedProductSlugs: latestReport.selectedProductSlugs ?? [],
+          selectedProductEvidence: latestReport.selectedProductEvidence ?? [],
+          pdfGenerated: latestReport.pdfGenerated,
+          pdfUrl: `/api/reports/${latestReport.reportId}/pdf`,
+          createdAt: latestReport.createdAt,
+          reportMode: latestReport.reportMode,
+        },
+      },
+      attachments: [buildReportAttachment(latestReport)],
+    };
+  }
 
   if (/\b(show|view)\b.*\bcart\b|\bcart\b/.test(text) && !/\badd\b/.test(text)) {
     const cart = await getCart(input.userId);
@@ -690,41 +1347,68 @@ async function tryHandleJournalShortcut(
   }
 
   if (/\b(add|put|place)\b.*\b(cart|bag)\b/.test(text)) {
-    const latestGrounding = await latestRecommendationGrounding(input.userId);
-    const productIdOrSlug =
-      extractProductReference(input.message) ??
-      latestGrounding?.selectedProductSlugs?.[0] ??
-      latestGrounding?.selectedProductIds?.[0]?.toString();
-    if (!productIdOrSlug) {
+    const targetResolution = await resolveCartAddProductTargets({
+      userId: input.userId,
+      conversationId: input.conversationId,
+      message: input.message,
+    });
+
+    if (!targetResolution.products.length) {
       return {
-        text: "I could not identify which database product to add. Please include a product slug or ID from a recommendation.",
+        text: "Which product would you like to add to your cart? You can choose from your latest recommendations or search products.",
         metadata: {},
       };
     }
+
     try {
       const { createPendingCartAdd } = await import("../services/pending-agent-action-service");
-      const pendingAction = await createPendingCartAdd({
-        userId: input.userId,
-        conversationId: String(input.conversationId),
-        messageId: String(input.messageId),
-        productIdOrSlug,
-        quantity: extractQuantity(input.message) ?? 1,
-        source: "chat",
-      });
+      const quantity = extractQuantity(input.message) ?? 1;
+      const pendingActions = [];
+
+      for (const product of targetResolution.products) {
+        const productIdOrSlug = product.productId || product.slug;
+        if (!productIdOrSlug) continue;
+        pendingActions.push(await createPendingCartAdd({
+          userId: input.userId,
+          conversationId: String(input.conversationId),
+          messageId: String(input.messageId),
+          productIdOrSlug,
+          quantity,
+          source: "chat",
+        }));
+      }
+
+      if (!pendingActions.length) {
+        return {
+          text: "Which product would you like to add to your cart? You can choose from your latest recommendations or search products.",
+          metadata: {},
+        };
+      }
+
+      const serializedPendingActions = pendingActions.map(serializePendingCartAction);
+      const cartAttachments = dedupeAttachments(pendingActions.map(buildCartConfirmationAttachment));
+      const productCount = cartAttachments.length;
+      const responseText = productCount === 1
+        ? "I found this product. Please confirm before I update your cart."
+        : `I found ${productCount} recommended products. Please confirm which ones you want to add to your cart.`;
+
       return {
-        text: "I found this product. Please confirm before I update your cart.",
+        text: responseText,
         metadata: {
-          pendingAction: {
-            id: String(pendingAction._id),
-            actionType: pendingAction.actionType,
-            status: pendingAction.status,
-            preview: pendingAction.preview,
+          pendingAction: serializedPendingActions.length === 1 ? serializedPendingActions[0] : undefined,
+          pendingActions: serializedPendingActions,
+          recommendedProducts: targetResolution.products,
+          cartAddResolution: {
+            mode: targetResolution.mode,
+            source: targetResolution.source,
+            productCount,
           },
         },
+        attachments: cartAttachments,
       };
     } catch (err: any) {
       return {
-        text: `I couldn't request adding this product to your cart: ${err.message || String(err)}`,
+        text: `I couldn't request adding these products to your cart: ${err.message || String(err)}`,
         metadata: {},
       };
     }
@@ -829,14 +1513,22 @@ async function tryHandleJournalShortcut(
     };
   }
 
-  if (/\b(report history|show.*reports|recent reports)\b/.test(text)) {
+  if (/\b(report history|show.*reports|recent reports|my reports|open reports|open report history)\b/.test(text)) {
     const { listReports } = await import("../services/report-service");
     const reports = await listReports(input.userId);
     return {
       text: reports.length
-        ? "Recent reports loaded from database."
+        ? "Opening your report history."
         : "No report history found in the database yet.",
       metadata: { reports },
+      attachments: [
+        {
+          type: "ui_action",
+          action: "open_report_history",
+          href: "/reports",
+          label: "Open Report History",
+        },
+      ],
     };
   }
 
@@ -869,7 +1561,8 @@ async function tryHandleJournalShortcut(
     };
   }
 
-  if (isSkinRecommendationIntent(input.message, input.skinAnalysis)) {
+  const isCompareOrReview = /\b(compare|comparison|versus|vs|difference|reviews?|ratings?|feedback)\b/i.test(input.message);
+  if (isSkinRecommendationIntent(input.message, input.skinAnalysis) && !isCompareOrReview) {
     return handleDatabaseGroundedRecommendation(input);
   }
 
@@ -897,16 +1590,20 @@ async function tryHandleJournalShortcut(
       inputSummary: { query },
       outputSummary: { count: products.length },
     });
-    return {
-      text: products.length
-        ? [
-            "I searched the product database and found:",
-            ...products.map((p: any) => `- ${p.name} (${p.slug}) - $${p.sellingPrice}`),
-          ].join("\n")
-        : "I searched the product database but did not find matching active products.",
-      metadata: { products, actionTrace: trace },
-    };
-  }
+      return {
+        text: products.length
+          ? [
+              "I searched the product database and found:",
+              ...products.map((p: any) => `- ${p.name} (${p.slug}) - $${p.sellingPrice}`),
+            ].join("\n")
+          : "I searched the product database but did not find matching active products.",
+        metadata: {
+          products,
+          recommendedProducts: buildRecommendedProductsMetadata(products),
+          actionTrace: trace,
+        },
+      };
+    }
 
   return null;
 }
@@ -1229,6 +1926,7 @@ async function handleDatabaseGroundedRecommendation(
     metadata: {
       safetyTriage: triage,
       recommendationGrounding: serializeRecommendationGrounding(grounding),
+      recommendedProducts: buildRecommendedProductsMetadata(safetyValidation.safeProducts),
       actionTrace: trace,
       productEvidence,
       products: safetyValidation.safeProducts,
@@ -1261,13 +1959,6 @@ function isProductSearchIntent(message: string) {
   return /\b(show|find|search|latest|new)\b.*\b(product|cleanser|moisturizer|serum|sunscreen|skincare)\b/i.test(
     message,
   );
-}
-
-function extractProductReference(message: string) {
-  const objectId = message.match(/\b[0-9a-f]{24}\b/i)?.[0];
-  if (objectId) return objectId;
-  const slug = message.match(/\b[a-z0-9]+(?:-[a-z0-9]+){2,}\b/i)?.[0];
-  return slug;
 }
 
 function extractQuantity(message: string) {

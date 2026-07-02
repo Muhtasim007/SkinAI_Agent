@@ -61,12 +61,49 @@ const productSearchTool = new DynamicStructuredTool({
 const productCompareTool = new DynamicStructuredTool({
   name: "product_compare",
   description:
-    "Compare 2-5 products by slug or id. Use when the user asks to compare or pick the best for a purpose (e.g., gaming phone).",
+    "Compare 2-5 products by slug or id. Use when the user asks to compare or pick the best for a purpose.",
   schema: z.object({
-    slugsOrIds: z.array(z.string()).min(2).max(5),
+    slugsOrIds: z.array(z.string()),
   }),
   func: async (input) => {
-    const res = await productCompare(input);
+    let items = input.slugsOrIds || [];
+    if (items.length > 0) {
+      try {
+        const { Product } = await import("../models/product");
+        const allProducts = await Product.find({ status: true }).select({ _id: 1, name: 1, slug: 1 }).lean();
+        const { getMatchScore } = await import("../services/products/product-compare-context-resolver");
+
+        items = items.map((item) => {
+          if (/^[0-9a-fA-F]{24}$/.test(item)) return item;
+          const exactSlug = allProducts.find(p => p.slug === item);
+          if (exactSlug) return item;
+
+          let bestSlug = item;
+          let bestScore = 0;
+          for (const p of allProducts) {
+            const score = getMatchScore(item, p);
+            if (score > bestScore) {
+              bestScore = score;
+              bestSlug = p.slug;
+            }
+          }
+          if (bestScore >= 0.5) {
+            return bestSlug;
+          }
+          return item;
+        });
+      } catch (err) {
+        console.error("Fuzzy resolving slugs in productCompareTool failed:", err);
+      }
+    }
+
+    if (items.length < 2) {
+      return "I need at least two products to compare. Which products would you like me to compare?";
+    }
+    const res = await productCompare({ slugsOrIds: items });
+    if ("error" in res && res.error === "need_at_least_two_products") {
+      return "I need at least two products to compare. Which products would you like me to compare?";
+    }
     return JSON.stringify(res);
   },
 });

@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { AuthCard } from "@/components/auth/AuthCard";
 import { useAuth } from "@/hooks/useAuth";
 import type { AuthUser } from "@/lib/backend";
+import { isAdminUser } from "@/lib/auth/isAdminUser";
 
 export default function LoginPage() {
   const auth = useAuth();
@@ -28,7 +29,7 @@ export default function LoginPage() {
       const nextParam = new URLSearchParams(window.location.search).get("next");
       const safeNext = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("/login") && !nextParam.startsWith("/register") ? nextParam : null;
       
-      if (user.role === "admin" || user.role === "researcher") {
+      if (isAdminUser(user) || user.role === "researcher") {
         setLoggedInUser(user);
       } else {
         router.replace(safeNext || "/chat");
@@ -61,7 +62,7 @@ export default function LoginPage() {
             Open Chat Workspace
           </Button>
 
-          {loggedInUser.role === "admin" && (
+          {isAdminUser(loggedInUser) && (
             <Button
               variant="outline"
               onClick={() => {

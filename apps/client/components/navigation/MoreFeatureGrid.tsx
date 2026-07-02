@@ -115,7 +115,7 @@ export function MoreFeatureGrid({
       label: "Evidence",
       description: "Ingredient notes",
       icon: BookOpen,
-      href: "/chat",
+      href: "/ingredient-notes",
     },
     {
       key: "preferences",
@@ -144,7 +144,7 @@ export function MoreFeatureGrid({
       label: "Search",
       description: "Global search",
       icon: Search,
-      action: "commandBar",
+      href: "/search",
     },
     {
       key: "account",
@@ -171,7 +171,7 @@ export function MoreFeatureGrid({
     },
     {
       key: "admin",
-      label: "Admin",
+      label: "Admin Dashboard",
       description: "Manage system",
       icon: Database,
       href: "/admin",

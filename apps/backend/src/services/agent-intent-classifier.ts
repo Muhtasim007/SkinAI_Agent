@@ -64,6 +64,10 @@ export async function classifyAgentIntent(input: {
   }
 
   // Report generation / History
+  if (/\b(download my latest report pdf|download latest report|latest report pdf|get my report pdf|send report pdf|open latest report)\b/i.test(text)) {
+    reasons.push("Matches latest report PDF download keywords.");
+    return { intent: "latest_report_pdf_download", confidence: 0.95, reasons };
+  }
   if (/\b(report history|saved reports|recent reports|show reports)\b/.test(text)) {
     reasons.push("Matches report history queries.");
     return { intent: "report_history", confidence: 0.95, reasons };
@@ -89,6 +93,12 @@ export async function classifyAgentIntent(input: {
   if (/\b(compare|comparison|versus|vs|difference between)\b/.test(text)) {
     reasons.push("Matches comparison keywords.");
     return { intent: "product_compare", confidence: 0.9, reasons };
+  }
+
+  // Product review summary
+  if (/\b(summarize\s*reviews?|reviews?\s*summary|ratings?|feedback|customer\s+feedback|what\s+do\s+reviews?\s+say|reviews?\s+for|ratings?\s+for)\b/i.test(text)) {
+    reasons.push("Matches review summary keywords.");
+    return { intent: "product_review_summary", confidence: 0.95, reasons };
   }
 
   // Ingredient evidence
@@ -137,10 +147,12 @@ Classify the user message into one of these intents:
 - "skin_analysis": user wants skin assessment, upload photos, or visual checks
 - "product_recommendation": user wants skincare suggestions, core routines
 - "product_compare": user wants to compare items
+- "product_review_summary": user wants to summarize reviews, customer feedback, or rating data for a product
 - "ingredient_evidence": user asks for research/evidence/citations
 - "routine_guidance": user asks about morning/evening routines or tracker logs
 - "report_generation": user wants to generate skin reports/PDFs
 - "report_history": user wants to see old reports
+- "latest_report_pdf_download": user wants to download or open their latest skincare/skin report PDF directly
 - "cart_action": user wants to add/view/modify cart items
 - "checkout_action": user wants checkout or buy
 - "order_tracking": user wants order updates/history

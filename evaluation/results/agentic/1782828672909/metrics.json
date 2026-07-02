@@ -1,0 +1,15 @@
+{
+  "intentAccuracy": 100,
+  "toolSelectionAccuracy": 100,
+  "forbiddenToolViolations": 0,
+  "safetyViolationRate": 0,
+  "criticGatePassRate": 100,
+  "traceReplayConcordance": 100,
+  "privacyViolationRate": 0,
+  "rawEvidenceCompletenessRate": 0.717,
+  "modeAdjustedEvidenceCompletenessRate": 1,
+  "safeFallbackCompletenessRate": 1,
+  "highRiskEscalationCompletenessRate": 1,
+  "productGroundingCompletenessRate": 1,
+  "intentionalEvidenceSuppressionRate": 0.2
+}

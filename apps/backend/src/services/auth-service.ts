@@ -67,7 +67,7 @@ export function demoSafeUser(): SafeUser {
     id: "demo-user",
     name: "Demo User",
     email: "demo@local.test",
-    role: "admin",
+    role: "user",
     emailVerified: true,
     accountStatus: "active",
     demoMode: true,

@@ -110,6 +110,17 @@ export function createAgentPlan(input: {
       explanationParts.push("Configured comparative product loading and safety checks.");
       break;
 
+    case "product_review_summary":
+      plan.push({
+        id: "rev_search",
+        tool: "product_search",
+        reason: "Load product details to locate reviews",
+        required: true,
+        safetySensitive: false,
+      });
+      explanationParts.push("Configured review retrieval and summary verification.");
+      break;
+
     case "ingredient_evidence":
       plan.push({
         id: "evid_fetch",
@@ -141,6 +152,10 @@ export function createAgentPlan(input: {
         safetySensitive: false,
       });
       explanationParts.push("Configured report history retrieval.");
+      break;
+
+    case "latest_report_pdf_download":
+      explanationParts.push("Configured latest report PDF retrieval.");
       break;
 
     case "cart_action":

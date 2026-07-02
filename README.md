@@ -1,21 +1,34 @@
-# thesis-minimal
+# SkinAgent AI
 
-Database-backed multimodal skincare ecommerce assistant built with a Hono backend, MongoDB/Mongoose, LangChain/OpenAI tooling, and a Next.js client.
+SkinAgent AI is a database-backed, non-diagnostic multimodal skincare support system built with a Hono backend, MongoDB/Mongoose persistence, LangChain/OpenAI tooling where configured, and a Next.js client.
 
-## What This Implements
+Full report-ready documentation is available in:
 
-- Product and review database search remains intact.
-- Conversation and message persistence remains intact.
-- Database-backed user accounts and MongoDB-backed sessions protect user-owned data.
-- Skin analysis routes now tolerate partial visual API failure and include `apiSourceStatus`.
-- Cart, checkout sessions, sandbox orders, order tracking, reports, report history, recommendation grounding, hallucination guard records, action traces, tool logs, feedback, and evaluation logs are persisted in MongoDB.
-- The client does not use `localStorage` as a source of truth and never stores session tokens there.
-- Report PDFs are generated from stored MongoDB report records.
+```text
+docs/skinagent-report-pack/
+```
+
+## What It Provides
+
+- Chat-based non-diagnostic skincare support.
+- Facial image upload with model-estimated visual results.
+- PASS/WARNING/FAIL image-quality handling.
+- Conservative support for uncertain images.
+- Database-grounded product recommendation and comparison.
+- Approval-first add-to-cart workflow.
+- Report generation, report history, and PDF download.
+- Ingredient Notes and local guideline verification scaffold.
+- Patient View and Expert/Admin metadata separation.
+- Admin dashboard and Agentic Reliability console.
+- Internal scripted agentic evaluation and rubric scoring.
+
+SkinAgent AI does not diagnose, prescribe, provide treatment plans, claim cures, or replace a dermatologist or licensed clinician.
 
 ## Apps
 
 - `apps/backend`: Hono API on port `9000`.
-- `apps/client`: Next.js chat and journal UI.
+- `apps/client`: Next.js UI on port `3000` or `3001`.
+- `apps/visual-service`: optional FastAPI visual-service scaffold on port `9100`.
 
 ## Environment
 
@@ -30,89 +43,77 @@ CLIENT_ORIGIN=http://localhost:3000
 ALLOW_DEMO_USER=false
 ```
 
-Skin API URLs are optional; defaults remain in `apps/backend/src/services/skin-apis.ts`.
-
-Optional Expert View XAI:
-
-```sh
-XAI_API_ENABLED=true
-XAI_API_GRADCAM_URL=https://dubbed-machinist-reverend.ngrok-free.dev/xai/acne-severity/gradcam
-XAI_API_TIMEOUT_MS=180000
-```
-
-The Colab/ngrok XAI endpoint must be running for Grad-CAM, Grad-CAM++, or EigenCAM generation. Main skin analysis, reports, recommendations, cart, orders, and PDF generation continue to work if the XAI service is disabled or unavailable. XAI images are session-only browser response data and are not stored.
-
 Client:
 
 ```sh
 NEXT_PUBLIC_BACKEND_URL=http://localhost:9000
 ```
 
+Optional local visual service:
+
+```sh
+VISUAL_SERVICE_URL=http://localhost:9100
+```
+
 ## Run
 
-### Admin Bootstrapping
-Before running, set `ADMIN_PASSWORD` in your backend `.env` file (and optionally `ADMIN_EMAIL`, `ADMIN_NAME`, `RESEARCHER_EMAIL`, `RESEARCHER_PASSWORD`, `RESEARCHER_NAME`).
-Then run:
-```sh
-cd apps/backend
-bun run seed:admin
-```
-Admins and researchers log in through the normal `/login` page on the client. Admin-only pages are available under `/admin`. Normal registration always creates only the `user` role.
+Seed products and start the backend:
 
-### General Running
 ```sh
 cd apps/backend
 bun run seed
 bun run dev
 ```
 
+Start the client:
+
 ```sh
 cd apps/client
 bun run dev
 ```
 
-Open `/chat`. Protected pages redirect to `/login` unless the browser has a valid HttpOnly session cookie. For local-only demo fallback, set `ALLOW_DEMO_USER=true`; otherwise unauthenticated protected API calls return `401`.
+Seed admin/research users when needed:
 
-### MongoDB Verification
-After registering, logging in, or running the admin seed, the following collections should exist in MongoDB:
-- `users`
-- `sessions`
-- `auditlogs`
-Along with the standard application collections: `conversations`, `messages`, `carts`, `checkoutsessions`, `orders`, `skinreports`, `recommendationgroundings`, `agentactiontraces`, `agenttoolcalls`, `products`, `reviews`, `feedbacks`, `evaluationlogs`, `userpreferences`.
+```sh
+cd apps/backend
+bun run seed:admin
+```
+
+Set `ADMIN_PASSWORD` in the backend environment before seeding admin users.
+
+## Key Routes
+
+| Route | Purpose |
+| :--- | :--- |
+| `/chat` | Main chat, image upload, product cards, reports, cart approvals. |
+| `/reports` | Report history panel/page. |
+| `/cart` | Cart panel/page. |
+| `/ingredient-notes` | Ingredient notes and guideline-supported cautions. |
+| `/search` | Global/product search. |
+| `/admin` | Admin dashboard. |
+| `/admin/agentic` | Agentic Reliability console. |
 
 ## Verification
 
 ```sh
 npx tsc --noEmit -p apps/backend/tsconfig.json
 npx tsc --noEmit -p apps/client/tsconfig.json
+bun run build
+bun run apps/backend/src/scripts/smoke-image-upload.ts
+bun run evaluation/agentic/run_agentic_eval.ts
+bun run evaluation/agentic/run_rubric_eval.ts
 ```
 
-See `EVALUATION_PROTOCOL.md`, `JOURNAL_FEATURES.md`, `PROJECT_DOCUMENTATION.md`, and the JSON rubrics in `evaluation/`.
+## Documentation
 
-## Documentation Index
+- [Report Pack](docs/skinagent-report-pack/README.md) - chaptered project/thesis documentation.
+- [Project Atlas](PROJECT_ATLAS.md) - engineering map and source folder guide.
+- [Walkthrough](walkthrough.md) - demo walkthrough notes.
+- [Safety and Privacy Architecture](docs/SAFETY_AND_PRIVACY_ARCHITECTURE.md) - existing safety reference.
+- [Run and Troubleshooting](docs/RUN_AND_TROUBLESHOOTING.md) - setup and issue resolution.
 
-- [PROJECT_ATLAS.md](PROJECT_ATLAS.md) - Master overview, folder mapping, and route/model catalogs.
-- [docs/SAFETY_AND_PRIVACY_ARCHITECTURE.md](docs/SAFETY_AND_PRIVACY_ARCHITECTURE.md) - Safe wording boundaries, image privacy rules, and Face Gatekeeper specifications.
-- [docs/AGENTIC_AI_FRAMEWORK.md](docs/AGENTIC_AI_FRAMEWORK.md) - Safety-Grounded Reflective Tool-Orchestration Framework details.
-- [docs/RUN_AND_TROUBLESHOOTING.md](docs/RUN_AND_TROUBLESHOOTING.md) - Database seeding, launch scripts, and troubleshooting matrix.
-- [docs/API_REFERENCE_FULL.md](docs/API_REFERENCE_FULL.md) - Detailed catalog of Hono endpoints and JSON response shapes.
-- [docs/DATA_FLOW_MAP.md](docs/DATA_FLOW_MAP.md) - Data transitions for chat, XAI, commerce, and logs.
-- [docs/FRONTEND_COMPONENT_MAP.md](docs/FRONTEND_COMPONENT_MAP.md) - Complete React components listing.
-- [docs/BACKEND_SERVICE_MAP.md](docs/BACKEND_SERVICE_MAP.md) - Mappings of backend business logic services and their fallbacks.
-- [docs/JOURNAL_CONTRIBUTION_SUMMARY.md](docs/JOURNAL_CONTRIBUTION_SUMMARY.md) - Academic paper outlines and research contribution definitions.
-- [docs/GLOSSARY.md](docs/GLOSSARY.md) - Definitions of terms and safety risk classes.
-- [docs/MANUAL_TESTING_CHECKLIST.md](docs/MANUAL_TESTING_CHECKLIST.md) - User scenario manual testing checklist.
-- [docs/KNOWN_ISSUES_AND_RISK_REGISTER.md](docs/KNOWN_ISSUES_AND_RISK_REGISTER.md) - Severity risk register and mitigations map.
+## Safety and Privacy Notes
 
-## Latest UI/XAI Updates
-
-- XAI image rendering now normalizes both raw base64 strings and full `data:image/png;base64,...` URLs before display.
-- Expert View shows Heatmap and Overlay as the primary XAI images; original/model input references are collapsed under Advanced image references.
-- XAI images remain session-only React state and are not stored in MongoDB, localStorage, reports, exports, or standard PDFs.
-- Mobile `More` opens a feature sheet with shortcuts instead of opening Preferences directly.
-- The public landing page now presents the current health-tech feature set with illustrative-only animation and non-diagnostic wording.
-- The account dropdown language selector is a contained responsive option-card control for English, বাংলা, and Banglish, avoiding horizontal overflow in desktop and mobile menus.
-- The public landing page includes upgraded CSS-only motion, feature showcase sections, product/report/admin preview cards, and clear illustrative labels for mock XAI visuals.
-- **Safety and Resilience Layer**: The advanced agentic framework and LLM critic loops are optional and feature-flagged (`AGENTIC_FRAMEWORK_ENABLED` and `CRITIC_REVIEW_ENABLED`). If disabled or failing, the chat endpoint falls back to a deterministic safety validator and standard LangChain shopping executor, preventing system crashes or hung response states.
-- **Robust Client Network Handling**: Client-side fetch requests parse responses safely, handle empty/malformed error bodies without throwing raw JSON stack traces, notify users of backend offline status via friendly error cards, and redirect to the login page on auth expiration.
-- **Restored Landing Skin-Scan Orb**: Fixed stacking context rules in the public landing page hero component to guarantee the animated CSS face outline and scan line render correctly on page load without layout shifting or text overlap.
+- Raw image bytes, base64 payloads, browser object URLs, face crops, local image paths, API keys, hidden prompts, chain-of-thought, raw session tokens, and raw LLM payloads should not be exposed or persisted in standard reports/telemetry.
+- Generated outputs must use non-diagnostic wording.
+- Internal evaluation metrics are scripted reliability results, not clinical validation.

@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { Types } from "mongoose";
 import { Conversation } from "../models/conversation";
 import { Message } from "../models/message";
+import { SkinReport } from "../models/skin-report";
 
 export const conversationRoutes = new Hono();
 
@@ -36,7 +37,7 @@ conversationRoutes.get("/conversations/:id", async (c) => {
 
   const messages = await Message.find({ conversationId: conversation._id, userId })
     .sort({ createdAt: 1 })
-    .select({ _id: 1, role: 1, content: 1, toolName: 1, metadata: 1, createdAt: 1 })
+    .select({ _id: 1, role: 1, content: 1, toolName: 1, metadata: 1, attachments: 1, createdAt: 1 })
     .lean();
 
   const latestSkin = await Message.findOne({
@@ -49,6 +50,48 @@ conversationRoutes.get("/conversations/:id", async (c) => {
     .select({ toolResult: 1 })
     .lean();
 
+  // Load and populate reports for messages containing report metadata
+  const populatedMessages = await Promise.all(
+    messages.map(async (m) => {
+      const metadata = m.metadata ? { ...m.metadata } : {};
+      if (metadata.report && typeof metadata.report === "object") {
+        const reportId = (metadata.report as any).reportId;
+        if (reportId) {
+          const reportDoc = await SkinReport.findOne({ userId, reportId }).lean();
+          if (reportDoc) {
+            metadata.report = {
+              id: String(reportDoc._id),
+              reportId: reportDoc.reportId,
+              generatedAt: reportDoc.generatedAt,
+              reportHash: reportDoc.reportHash,
+              skinAnalysisSummary: reportDoc.skinAnalysisSummary,
+              safetyTriage: reportDoc.safetyTriage,
+              uploadMetadata: reportDoc.uploadMetadata,
+              inputQuality: reportDoc.inputQuality,
+              recommendationGroundingSummary: reportDoc.recommendationGroundingSummary,
+              selectedProductIds: (reportDoc.selectedProductIds ?? []).map(String),
+              selectedProductSlugs: reportDoc.selectedProductSlugs ?? [],
+              selectedProductEvidence: reportDoc.selectedProductEvidence ?? [],
+              pdfGenerated: reportDoc.pdfGenerated,
+              pdfUrl: `/api/reports/${reportDoc.reportId}/pdf`,
+              createdAt: reportDoc.createdAt,
+              reportMode: reportDoc.reportMode,
+            };
+          }
+        }
+      }
+      return {
+        id: String(m._id),
+        role: m.role,
+        content: m.content,
+        toolName: m.toolName,
+        metadata,
+        attachments: m.attachments || [],
+        createdAt: m.createdAt,
+      };
+    })
+  );
+
   return c.json({
     conversation: {
       id: String(conversation._id),
@@ -56,14 +99,7 @@ conversationRoutes.get("/conversations/:id", async (c) => {
       createdAt: conversation.createdAt,
       updatedAt: conversation.updatedAt,
     },
-    messages: messages.map((m) => ({
-      id: String(m._id),
-      role: m.role,
-      content: m.content,
-      toolName: m.toolName,
-      metadata: m.metadata,
-      createdAt: m.createdAt,
-    })),
+    messages: populatedMessages,
     skinAnalysis: latestSkin?.toolResult ?? null,
   });
 });

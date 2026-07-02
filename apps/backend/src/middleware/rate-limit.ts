@@ -7,8 +7,6 @@ interface RateLimitStore {
   };
 }
 
-const stores: { [windowMs: number]: RateLimitStore } = {};
-
 export const rateLimiter = (options: {
   windowMs: number;
   max: number;
@@ -16,20 +14,23 @@ export const rateLimiter = (options: {
 }): MiddlewareHandler => {
   const { windowMs, max, message = "Too many requests, please try again later." } = options;
 
-  if (!stores[windowMs]) {
-    stores[windowMs] = {};
-  }
-  const store = stores[windowMs];
+  // Local store per middleware instance prevents leakage across different routes
+  const store: RateLimitStore = {};
 
   // Clean up store periodically
-  setInterval(() => {
+  const interval = setInterval(() => {
     const now = Date.now();
-    for (const ip in store) {
-      if (store[ip].resetTime <= now) {
-        delete store[ip];
+    for (const key in store) {
+      if (store[key].resetTime <= now) {
+        delete store[key];
       }
     }
   }, windowMs * 2);
+
+  // Prevent interval from keeping the process alive in tests/scripts
+  if (interval.unref) {
+    interval.unref();
+  }
 
   return async (c, next) => {
     // Get IP address from headers

@@ -14,18 +14,38 @@ export async function createPendingCartAdd(input: {
 }) {
   const quantity = input.quantity ?? 1;
   const product = await findCartProduct(input.productIdOrSlug);
+  const conversationId =
+    input.conversationId && Types.ObjectId.isValid(input.conversationId)
+      ? new Types.ObjectId(input.conversationId)
+      : undefined;
+  const messageId =
+    input.messageId && Types.ObjectId.isValid(input.messageId)
+      ? new Types.ObjectId(input.messageId)
+      : undefined;
+
+  const existingQuery: Record<string, unknown> = {
+    userId: input.userId,
+    actionType: "cart_add_item",
+    status: "pending",
+    "payload.productId": String(product._id),
+  };
+  if (conversationId) {
+    existingQuery.conversationId = conversationId;
+  }
+
+  const existingPendingAction = await PendingAgentAction.findOne(existingQuery)
+    .sort({ createdAt: -1 });
+  if (existingPendingAction && existingPendingAction.expiresAt > new Date()) {
+    return existingPendingAction;
+  }
 
   // Expiration: 15 minutes from now
   const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
 
   const pendingAction = await PendingAgentAction.create({
     userId: input.userId,
-    conversationId: input.conversationId && Types.ObjectId.isValid(input.conversationId)
-      ? new Types.ObjectId(input.conversationId)
-      : undefined,
-    messageId: input.messageId && Types.ObjectId.isValid(input.messageId)
-      ? new Types.ObjectId(input.messageId)
-      : undefined,
+    conversationId,
+    messageId,
     actionType: "cart_add_item",
     status: "pending",
     payload: {

@@ -193,6 +193,7 @@ const schema = new Schema(
     reportHash: { type: String, required: true, index: true },
     pdfGenerated: { type: Boolean, required: true, default: false },
     pdfGeneratedAt: Date,
+    reportMode: { type: String, enum: ["standard_visual_support_report", "uncertain_visual_support_report", "high_risk_escalation_report", "image_quality_retake_report"] },
   },
   { timestamps: true },
 );

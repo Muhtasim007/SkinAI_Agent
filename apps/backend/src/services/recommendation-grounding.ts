@@ -56,8 +56,15 @@ export async function createRecommendationGroundingRecord(
   });
 }
 
-export async function latestRecommendationGrounding(userId: string) {
-  return RecommendationGrounding.findOne({ userId })
+export async function latestRecommendationGrounding(
+  userId: string,
+  conversationId?: string | Types.ObjectId,
+) {
+  const query: Record<string, unknown> = { userId };
+  const scopedConversationId = toObjectId(conversationId);
+  if (scopedConversationId) query.conversationId = scopedConversationId;
+
+  return RecommendationGrounding.findOne(query)
     .sort({ createdAt: -1 })
     .lean();
 }

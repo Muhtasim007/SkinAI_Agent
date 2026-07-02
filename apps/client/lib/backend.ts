@@ -142,6 +142,9 @@ export type AuthUser = {
   name: string;
   email: string;
   role: "user" | "admin" | "researcher";
+  roles?: string[];
+  permissions?: string[];
+  isAdmin?: boolean;
   emailVerified?: boolean;
   accountStatus?: string;
   avatarUrl?: string;
@@ -555,3 +558,24 @@ export async function generateGradCamXai(input: {
   return (await response.json()) as XaiGradCamResponse;
 }
 
+export interface IngredientNote {
+  ingredient: string;
+  category: string;
+  summary: string;
+  suitability: {
+    acneProne?: string;
+    sensitiveSkin?: string;
+  };
+  cautions: string[];
+  evidenceLevel: string;
+  citations: string[];
+}
+
+export function getIngredientNotes(q?: string): Promise<IngredientNote[] | IngredientNote> {
+  const url = q ? `/api/ingredient-notes?q=${encodeURIComponent(q)}` : "/api/ingredient-notes";
+  return apiFetch<IngredientNote[] | IngredientNote>(url);
+}
+
+export function getProductIngredientNotes(productId: string): Promise<IngredientNote[]> {
+  return apiFetch<IngredientNote[]>(`/api/ingredient-notes/product/${encodeURIComponent(productId)}`);
+}
