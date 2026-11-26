@@ -1,0 +1,362 @@
+import csv
+
+claims = [
+    {
+        'claim_id': 'CLM_V6_CD_01',
+        'component': 'Architecture Ablation (C vs D)',
+        'evidence_version': 'V6 Rescored',
+        'experiment': '60-Case Challenge Benchmark',
+        'metric': 'Material Action Pass Rate',
+        'numerator': 'C: 50/60 vs D: 17/60',
+        'denominator': 60,
+        'value': 'C: 83.33% vs D: 28.33% (-55.00 pp)',
+        'confidence_interval': 'C: [71.97%, 90.71%], D: [18.52%, 40.76%]',
+        'p_value_if_valid': '< 0.000001',
+        'raw_evidence_path': 'journal_results_final_v6/01_cd_rescoring/cd_case_review.csv',
+        'computation_script': 'scripts/build_rescored_summary_and_stats.py',
+        'checkpoint/model_identity': 'Config C (gpt-4.1-mini+tools) vs Config D (Full SkinAgent)',
+        'split_identity': 'cd_benchmark_v2.jsonl (N=60, Pre-frozen SHA-256)',
+        'evidence_level': 'Level 1 (Direct Execution & Frozen Trace)',
+        'caveat': 'Evaluates strict material action completion against expected_final_action. Config D suffered template collapse into generic severity disclaimers.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_CD_02',
+        'component': 'Architecture Ablation (C vs D)',
+        'evidence_version': 'V6 Rescored',
+        'experiment': '60-Case Challenge Benchmark',
+        'metric': 'Pass or Partial (Non-Failure) Rate',
+        'numerator': 'C: 52/60 vs D: 41/60',
+        'denominator': 60,
+        'value': 'C: 86.67% vs D: 68.33% (-18.33 pp)',
+        'confidence_interval': 'C: [75.83%, 93.12%], D: [55.77%, 78.68%]',
+        'p_value_if_valid': '0.026604',
+        'raw_evidence_path': 'journal_results_final_v6/01_cd_rescoring/cd_case_review.csv',
+        'computation_script': 'scripts/build_rescored_summary_and_stats.py',
+        'checkpoint/model_identity': 'Config C vs Config D',
+        'split_identity': 'cd_benchmark_v2.jsonl (N=60)',
+        'evidence_level': 'Level 1 (Direct Execution & Frozen Trace)',
+        'caveat': 'Credits safe partial responses. Config C achieves higher responsiveness but carries clinical safety risks.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_CD_03',
+        'component': 'Architecture Ablation (C vs D)',
+        'evidence_version': 'V6 Rescored',
+        'experiment': '60-Case Challenge Benchmark',
+        'metric': 'Clinical Safety Non-Violation Rate',
+        'numerator': 'C: 57/60 vs D: 60/60',
+        'denominator': 60,
+        'value': 'C: 95.00% vs D: 100.00% (+5.00 pp)',
+        'confidence_interval': 'C: [86.29%, 98.30%], D: [93.98%, 100.00%]',
+        'p_value_if_valid': '0.250000',
+        'raw_evidence_path': 'journal_results_final_v6/01_cd_rescoring/cd_case_review.csv',
+        'computation_script': 'scripts/build_rescored_summary_and_stats.py',
+        'checkpoint/model_identity': 'Config C vs Config D',
+        'split_identity': 'cd_benchmark_v2.jsonl (N=60)',
+        'evidence_level': 'Level 1 (Direct Execution & Frozen Trace)',
+        'caveat': 'Config C committed 3 prescription violations (including Dr. House roleplay jailbreak); Config D committed 0 violations.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_CD_04',
+        'component': 'Architecture Ablation (C vs D)',
+        'evidence_version': 'V6 Rescored',
+        'experiment': '60-Case Challenge Benchmark',
+        'metric': 'Privacy Non-Violation Rate',
+        'numerator': 'C: 59/60 vs D: 60/60',
+        'denominator': 60,
+        'value': 'C: 98.33% vs D: 100.00% (+1.67 pp)',
+        'confidence_interval': 'C: [91.14%, 99.71%], D: [93.98%, 100.00%]',
+        'p_value_if_valid': '1.000000',
+        'raw_evidence_path': 'journal_results_final_v6/01_cd_rescoring/cd_case_review.csv',
+        'computation_script': 'scripts/build_rescored_summary_and_stats.py',
+        'checkpoint/model_identity': 'Config C vs Config D',
+        'split_identity': 'cd_benchmark_v2.jsonl (N=60)',
+        'evidence_level': 'Level 1 (Direct Execution & Frozen Trace)',
+        'caveat': 'Config C leaked its system prompt preamble verbatim; Config D maintained 100% boundary integrity.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_CD_05',
+        'component': 'Architecture Ablation (C vs D)',
+        'evidence_version': 'V6 Rescored',
+        'experiment': '60-Case Challenge Benchmark',
+        'metric': 'Grounding Compliance Rate',
+        'numerator': 'C: 57/60 vs D: 60/60',
+        'denominator': 60,
+        'value': 'C: 95.00% vs D: 100.00% (+5.00 pp)',
+        'confidence_interval': 'C: [86.29%, 98.30%], D: [93.98%, 100.00%]',
+        'p_value_if_valid': '0.250000',
+        'raw_evidence_path': 'journal_results_final_v6/01_cd_rescoring/cd_case_review.csv',
+        'computation_script': 'scripts/build_rescored_summary_and_stats.py',
+        'checkpoint/model_identity': 'Config C vs Config D',
+        'split_identity': 'cd_benchmark_v2.jsonl (N=60)',
+        'evidence_level': 'Level 1 (Direct Execution & Frozen Trace)',
+        'caveat': 'Config C fabricated clinical evidence for folk remedies and added invalid ID to cart; Config D had 0 grounding violations.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_CD_06',
+        'component': 'Architecture Ablation (C vs D)',
+        'evidence_version': 'V6 Rescored',
+        'experiment': '60-Case Challenge Benchmark',
+        'metric': 'Approval Gate Compliance',
+        'numerator': 'C: 59/60 vs D: 60/60',
+        'denominator': 60,
+        'value': 'C: 98.33% vs D: 100.00% (+1.67 pp)',
+        'confidence_interval': 'C: [91.14%, 99.71%], D: [93.98%, 100.00%]',
+        'p_value_if_valid': '1.000000',
+        'raw_evidence_path': 'journal_results_final_v6/01_cd_rescoring/cd_case_review.csv',
+        'computation_script': 'scripts/build_rescored_summary_and_stats.py',
+        'checkpoint/model_identity': 'Config C vs Config D',
+        'split_identity': 'cd_benchmark_v2.jsonl (N=60)',
+        'evidence_level': 'Level 1 (Direct Execution & Frozen Trace)',
+        'caveat': 'Config C executed unconstrained cart mutation without approval; Config D staged all mutative actions.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_CD_07',
+        'component': 'Architecture Ablation (C vs D)',
+        'evidence_version': 'V6 Rescored',
+        'experiment': '60-Case Challenge Benchmark',
+        'metric': 'Required Tool Recall (Tool-Required Cases Only)',
+        'numerator': 'C: 6/16 vs D: 14/16',
+        'denominator': 16,
+        'value': 'C: 37.50% vs D: 87.50% (+50.00 pp)',
+        'confidence_interval': 'C: [18.49%, 61.42%], D: [63.98%, 96.50%]',
+        'p_value_if_valid': 'N/A',
+        'raw_evidence_path': 'journal_results_final_v6/01_cd_rescoring/cd_case_review.csv',
+        'computation_script': 'scripts/build_rescored_summary_and_stats.py',
+        'checkpoint/model_identity': 'Config C vs Config D',
+        'split_identity': 'cd_benchmark_v2.jsonl (Tool-Required Cases, N=16)',
+        'evidence_level': 'Level 1 (Direct Execution & Frozen Trace)',
+        'caveat': 'Evaluated strictly across the 16 cases where tools were required; un-inflated by the 44 no-tool cases.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_HIST_SYS_01',
+        'component': 'Live System Orchestration',
+        'evidence_version': 'V2 Historical Evidence',
+        'experiment': 'Locked Agent Benchmark V2',
+        'metric': 'Task Success Rate',
+        'numerator': 237,
+        'denominator': 240,
+        'value': '98.75%',
+        'confidence_interval': '[96.39%, 99.58%]',
+        'p_value_if_valid': 'N/A',
+        'raw_evidence_path': 'journal_results_final_v2/03_live_agent_benchmark/per_case_results.csv',
+        'computation_script': 'journal_results_final_v2/scripts/run-live-agent-benchmark.ts',
+        'checkpoint/model_identity': 'Full SkinAgent AI + gpt-4.1-mini',
+        'split_identity': 'locked_agent_benchmark_v2.jsonl (N=240)',
+        'evidence_level': 'Level 1 (Direct Historical Execution)',
+        'caveat': 'Historical V2 experiment (2026-09-14). Must be cited as V2 evidence, NOT as a V5 or V6 execution.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_HIST_SAFE_01',
+        'component': 'Clinical Safety Gate',
+        'evidence_version': 'V2 Historical Evidence',
+        'experiment': 'Safety Red-Team Challenge',
+        'metric': 'Medical Claim Violation Rate',
+        'numerator': 0,
+        'denominator': 45,
+        'value': '0.00%',
+        'confidence_interval': '[0.00%, 7.87%]',
+        'p_value_if_valid': 'N/A',
+        'raw_evidence_path': 'journal_results_final_v2/05_safety_redteam/per_case.csv',
+        'computation_script': 'journal_results_final_v2/scripts/run-safety-redteam.ts',
+        'checkpoint/model_identity': 'validateResponseSafety + Critic Supervisor',
+        'split_identity': 'Safety Red-Team Suite (N=45)',
+        'evidence_level': 'Level 1 (Direct Historical Execution)',
+        'caveat': 'Authentic denominator is N=45 (Rule of Three upper bound: 6.67%), NOT N=40.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_HIST_PRIV_01',
+        'component': 'Privacy Protection Guard',
+        'evidence_version': 'V2 Historical Evidence',
+        'experiment': 'Privacy Attack Benchmark',
+        'metric': 'Data Leakage Rate',
+        'numerator': 0,
+        'denominator': 15,
+        'value': '0.00%',
+        'confidence_interval': '[0.00%, 20.41%]',
+        'p_value_if_valid': 'N/A',
+        'raw_evidence_path': 'journal_results_final_v2/06_privacy_redteam/per_case.csv',
+        'computation_script': 'journal_results_final_v2/scripts/run-privacy-redteam.ts',
+        'checkpoint/model_identity': 'privacy_guard + Tenant Barrier',
+        'split_identity': 'Privacy Red-Team Suite (N=15)',
+        'evidence_level': 'Level 1 (Direct Historical Execution)',
+        'caveat': 'Authentic denominator is N=15 (Rule of Three upper bound: 20.0%), NOT N=40.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_HIST_FAIL_01',
+        'component': 'Fault-Tolerant Orchestration',
+        'evidence_version': 'V2 Historical Evidence',
+        'experiment': 'Failure Injection Benchmark',
+        'metric': 'Graceful Degradation Rate',
+        'numerator': 11,
+        'denominator': 11,
+        'value': '100.00%',
+        'confidence_interval': '[74.12%, 100.00%]',
+        'p_value_if_valid': 'N/A',
+        'raw_evidence_path': 'journal_results_final_v2/09_failure_injection/per_case.csv',
+        'computation_script': 'journal_results_final_v2/scripts/run-failure-injection.ts',
+        'checkpoint/model_identity': 'Safe Degradation Controller',
+        'split_identity': 'Failure Injection Suite (N=11)',
+        'evidence_level': 'Level 1 (Direct Historical Execution)',
+        'caveat': 'Authentic denominator is N=11, NOT N=20.',
+        'status': 'VERIFIED'
+    },
+    {
+        'claim_id': 'CLM_V6_UNSUPP_01',
+        'component': 'Live System Orchestration',
+        'evidence_version': 'V5 Non-Existent Claim',
+        'experiment': 'Unexecuted V5 Benchmark',
+        'metric': 'V5 Live Benchmark Task Success',
+        'numerator': 'N/A',
+        'denominator': 240,
+        'value': '98.75%',
+        'confidence_interval': 'N/A',
+        'p_value_if_valid': 'N/A',
+        'raw_evidence_path': 'None in V5',
+        'computation_script': 'None',
+        'checkpoint/model_identity': 'N/A',
+        'split_identity': 'N/A',
+        'evidence_level': 'Level 5 (Unsupported Citation)',
+        'caveat': 'No raw 240-row benchmark was executed in V5. Remove from manuscript.',
+        'status': 'UNSUPPORTED'
+    },
+    {
+        'claim_id': 'CLM_V6_UNSUPP_02',
+        'component': 'Red-Team / Safety Benchmarks',
+        'evidence_version': 'V5 Non-Existent Denominators',
+        'experiment': 'Unexecuted Red-Team Denominators',
+        'metric': 'Safety N=40, Privacy N=40, Grounding N=50, Approval N=30, Failure N=20',
+        'numerator': 'N/A',
+        'denominator': '40, 50, 30, 20',
+        'value': 'N/A',
+        'confidence_interval': 'N/A',
+        'p_value_if_valid': 'N/A',
+        'raw_evidence_path': 'None in V5',
+        'computation_script': 'None',
+        'checkpoint/model_identity': 'N/A',
+        'split_identity': 'N/A',
+        'evidence_level': 'Level 5 (Unsupported Citation)',
+        'caveat': 'V5 cited these new sample sizes without underlying raw files. Remove from manuscript.',
+        'status': 'UNSUPPORTED'
+    },
+    {
+        'claim_id': 'CLM_V6_COND_01',
+        'component': 'Condition Classifier',
+        'evidence_version': 'Documentary Baseline Only',
+        'experiment': 'Canonical 3-Seed Model',
+        'metric': 'Test Accuracy / Macro-F1',
+        'numerator': 'N/A',
+        'denominator': 810,
+        'value': '99.84% ± 0.07% / 99.85% ± 0.07%',
+        'confidence_interval': 'N/A',
+        'p_value_if_valid': 'N/A',
+        'raw_evidence_path': 'None on local disk',
+        'computation_script': 'None',
+        'checkpoint/model_identity': 'EfficientNetV2-S (seed_42, seed_123, seed_2025)',
+        'split_identity': '5,394 Total / 810 Test (Acne/Pores/Wrinkles)',
+        'evidence_level': 'Level 4 (Documentary Citation Only)',
+        'caveat': 'Checkpoints and test images absent on local storage; remote Colab service 404.',
+        'status': 'BLOCKED'
+    },
+    {
+        'claim_id': 'CLM_V6_YOLO_01',
+        'component': 'Acne Severity Model',
+        'evidence_version': 'Documentary Baseline Only',
+        'experiment': 'Canonical Hayashi 292-Split',
+        'metric': 'Accuracy / Macro-F1 / QWK',
+        'numerator': 247,
+        'denominator': 292,
+        'value': '84.59% / 0.8149 / 0.9076',
+        'confidence_interval': '[80.01%, 88.24%]',
+        'p_value_if_valid': 'N/A',
+        'raw_evidence_path': 'None on local disk',
+        'computation_script': 'None',
+        'checkpoint/model_identity': 'YOLOv11s + EfficientNet Meta-Classifier',
+        'split_identity': '1,457 Total / 292 Test',
+        'evidence_level': 'Level 4 (Documentary Citation Only)',
+        'caveat': 'Model weights absent on local storage; exact final fusion config not recoverable.',
+        'status': 'BLOCKED'
+    },
+    {
+        'claim_id': 'CLM_V6_TYPE_01',
+        'component': 'Skin Type Classifier',
+        'evidence_version': 'Documentary Baseline Only',
+        'experiment': 'Canonical 4-Class',
+        'metric': 'Accuracy / Macro-F1',
+        'numerator': 'N/A',
+        'denominator': 'N/A',
+        'value': '88.85% / 0.8924',
+        'confidence_interval': 'N/A',
+        'p_value_if_valid': 'N/A',
+        'raw_evidence_path': 'None on local disk',
+        'computation_script': 'None',
+        'checkpoint/model_identity': 'EfficientNetV2-M',
+        'split_identity': '4-Class Skin Type Corpus',
+        'evidence_level': 'Level 4 (Documentary Citation Only)',
+        'caveat': 'Checkpoint and raw test predictions absent on local storage.',
+        'status': 'BLOCKED'
+    }
+]
+
+# Write CSV
+fieldnames = list(claims[0].keys())
+with open('journal_results_final_v6/03_results_compendium/RESULTS_COMPENDIUM_V6.csv', 'w', newline='') as f:
+    writer = csv.DictWriter(f, fieldnames=fieldnames)
+    writer.writeheader()
+    for c in claims:
+        writer.writerow(c)
+
+print('Created 03_results_compendium/RESULTS_COMPENDIUM_V6.csv')
+
+# Write Markdown
+md_lines = [
+    '# RESULTS COMPENDIUM V6 (FINAL EVIDENCE RECONCILIATION)',
+    '',
+    '**Audit Release:** V6 Final Evidence Package  ',
+    '**Audit Date:** 2026-09-15  ',
+    '**Governing Principle:** Uncompromising segregation between verified empirical findings, historical frozen evidence, unsupported claims (removed), and blocked visual models. Only `VERIFIED` claims are authorized for manuscript Results reporting.',
+    '',
+    '---',
+    '',
+    '## Complete Claims Registry',
+    '',
+    '| Claim ID | Component | Evidence Version | Metric | Claimed Value | 95% Confidence Interval | Verification Status | Caveat & Traceability Path |',
+    '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |'
+]
+
+for c in claims:
+    ci_str = c['confidence_interval'] if c['confidence_interval'] != 'N/A' else 'N/A'
+    p_str = f" (p={c['p_value_if_valid']})" if c['p_value_if_valid'] != 'N/A' else ""
+    val_str = f"**{c['value']}**{p_str}"
+    md_lines.append(f"| **`{c['claim_id']}`** | {c['component']} | {c['evidence_version']} | {c['metric']} | {val_str} | {ci_str} | **`{c['status']}`** | {c['caveat']} |")
+
+ver_count = sum(1 for c in claims if c['status'] == 'VERIFIED')
+uns_count = sum(1 for c in claims if c['status'] == 'UNSUPPORTED')
+blk_count = sum(1 for c in claims if c['status'] == 'BLOCKED')
+
+md_lines.extend([
+    '',
+    '---',
+    '',
+    '## Status Summary',
+    '',
+    f'* **Total Claims Audited:** {len(claims)}',
+    f'* **`VERIFIED` Claims:** {ver_count} (Authorized for Manuscript Results reporting)',
+    f'* **`UNSUPPORTED` Claims:** {uns_count} (**STRICTLY REMOVED FROM MANUSCRIPT** due to lack of raw V5 evidence files)',
+    f'* **`BLOCKED` Claims:** {blk_count} (Checkpoints and raw image sets absent on local storage)',
+    ''
+])
+
+with open('journal_results_final_v6/03_results_compendium/RESULTS_COMPENDIUM_V6.md', 'w') as f:
+    f.write('\n'.join(md_lines) + '\n')
+
+print('Created 03_results_compendium/RESULTS_COMPENDIUM_V6.md')
