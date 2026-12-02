@@ -1,0 +1,97 @@
+{
+  "evidence": [
+    {
+      "name": "hold unknown activity string",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.3132919999999899
+    },
+    {
+      "name": "reject unknown status",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.18650000000002365
+    },
+    {
+      "name": "reject unknown critical usage field",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.17129100000002495
+    },
+    {
+      "name": "reject unknown actionable output",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.17529199999998468
+    },
+    {
+      "name": "JSON syntax failure preserves HTTP acknowledgement without JSON or model validation",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.21070799999998258
+    },
+    {
+      "name": "headers followed by body truncation preserve acknowledgement and stop once",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.28691599999999085
+    },
+    {
+      "name": "before dispatch abort and caps do not become acknowledged requests",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.3525419999999997
+    },
+    {
+      "name": "possible dispatch timeout cannot be retried or relabeled JSON receipt",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 11.36654200000001
+    },
+    {
+      "name": "native session preserves post-ACK validation failure instead of dispatch unknown",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 138.650167
+    },
+    {
+      "name": "native release rejects late proof invalidation in C-star and D",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 272.0740420000001
+    },
+    {
+      "name": "prior proposal remains truthful after a subsequent denied staging attempt",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 250.10975000000008
+    },
+    {
+      "name": "sequential assigned pair traverses V53 and isolates action receipts",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 121.57912499999998
+    },
+    {
+      "name": "late unknown retains unattempted sibling and prevents reuse",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 92.78095899999994
+    },
+    {
+      "name": "engine timeout after possible dispatch holds output and unattempted sibling",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2099.9543750000003
+    },
+    {
+      "name": "unknown future call in supplemental metadata holds the response",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.6706250000002
+    }
+  ],
+  "lateAsyncSuccessAfterStop": "NOT_ESTABLISHED",
+  "stateAfterUnknown": "UNKNOWN; no inferred zero mutation",
+  "note": "Existing tests cover outer timeout, body truncation, pre-abort, late proof invalidation and unknown sibling. Near-deadline validated response and late successful completion require further focused tests."
+}

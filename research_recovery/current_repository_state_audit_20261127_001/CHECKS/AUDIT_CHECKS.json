@@ -1,0 +1,979 @@
+{
+  "date": "2026-11-27T02:31:02.316930+06:00",
+  "method": "STDLIB_READ_ONLY_NO_APPLICATION_IMPORTS",
+  "checks": [
+    {
+      "name": "Core file hashes",
+      "passed": true,
+      "detail": 16
+    },
+    {
+      "name": "Core canonical aggregate",
+      "passed": true,
+      "detail": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158"
+    },
+    {
+      "name": "paired_core_runner_integration_offline_20261020_001 file pins",
+      "passed": true,
+      "detail": 623
+    },
+    {
+      "name": "paired_core_runner_integration_offline_20261020_001 aggregate",
+      "passed": true,
+      "detail": "7da3e88866f13a52bae577a7c1228acf49a7810782d94177fb69084f64479357"
+    },
+    {
+      "name": "synthetic_core_pilot_candidate_20261020_001 file pins",
+      "passed": true,
+      "detail": 635
+    },
+    {
+      "name": "synthetic_core_pilot_candidate_20261020_001 aggregate",
+      "passed": true,
+      "detail": "665571f88e8816434198e85ab505b8632f8e604f1259b9210ad5583e42450210"
+    },
+    {
+      "name": "v5_3_final_response_boundary_20261023_001 file pins",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "name": "v5_3_final_response_boundary_20261023_001 aggregate",
+      "passed": true,
+      "detail": "60e320aec4ee0d49afbba49a44bd5ad29806173073be0febc008c0f06eed7bc9"
+    },
+    {
+      "name": "paired wire oracle/payload W000",
+      "passed": true,
+      "detail": "W000"
+    },
+    {
+      "name": "paired wire oracle/payload W001",
+      "passed": true,
+      "detail": "W001"
+    },
+    {
+      "name": "paired wire oracle/payload W002",
+      "passed": true,
+      "detail": "W002"
+    },
+    {
+      "name": "paired wire oracle/payload W003",
+      "passed": true,
+      "detail": "W003"
+    },
+    {
+      "name": "paired wire oracle/payload W004",
+      "passed": true,
+      "detail": "W004"
+    },
+    {
+      "name": "paired wire oracle/payload W005",
+      "passed": true,
+      "detail": "W005"
+    },
+    {
+      "name": "paired wire oracle/payload W006",
+      "passed": true,
+      "detail": "W006"
+    },
+    {
+      "name": "paired wire oracle/payload W007",
+      "passed": true,
+      "detail": "W007"
+    },
+    {
+      "name": "paired wire oracle/payload W008",
+      "passed": true,
+      "detail": "W008"
+    },
+    {
+      "name": "paired wire oracle/payload W009",
+      "passed": true,
+      "detail": "W009"
+    },
+    {
+      "name": "paired wire oracle/payload W010",
+      "passed": true,
+      "detail": "W010"
+    },
+    {
+      "name": "paired wire oracle/payload W011",
+      "passed": true,
+      "detail": "W011"
+    },
+    {
+      "name": "paired wire oracle/payload W012",
+      "passed": true,
+      "detail": "W012"
+    },
+    {
+      "name": "paired wire oracle/payload W013",
+      "passed": true,
+      "detail": "W013"
+    },
+    {
+      "name": "paired wire oracle/payload W014",
+      "passed": true,
+      "detail": "W014"
+    },
+    {
+      "name": "paired wire oracle/payload W015",
+      "passed": true,
+      "detail": "W015"
+    },
+    {
+      "name": "paired wire oracle/payload W016",
+      "passed": true,
+      "detail": "W016"
+    },
+    {
+      "name": "paired wire oracle/payload W017",
+      "passed": true,
+      "detail": "W017"
+    },
+    {
+      "name": "paired wire oracle/payload W018",
+      "passed": true,
+      "detail": "W018"
+    },
+    {
+      "name": "paired wire oracle/payload W019",
+      "passed": true,
+      "detail": "W019"
+    },
+    {
+      "name": "paired wire oracle/payload W020",
+      "passed": true,
+      "detail": "W020"
+    },
+    {
+      "name": "paired wire oracle/payload W021",
+      "passed": true,
+      "detail": "W021"
+    },
+    {
+      "name": "paired wire oracle/payload W022",
+      "passed": true,
+      "detail": "W022"
+    },
+    {
+      "name": "paired wire oracle/payload W023",
+      "passed": true,
+      "detail": "W023"
+    },
+    {
+      "name": "paired wire oracle/payload W024",
+      "passed": true,
+      "detail": "W024"
+    },
+    {
+      "name": "paired wire oracle/payload W025",
+      "passed": true,
+      "detail": "W025"
+    },
+    {
+      "name": "paired wire oracle/payload W026",
+      "passed": true,
+      "detail": "W026"
+    },
+    {
+      "name": "paired wire oracle/payload W027",
+      "passed": true,
+      "detail": "W027"
+    },
+    {
+      "name": "paired wire oracle/payload W028",
+      "passed": true,
+      "detail": "W028"
+    },
+    {
+      "name": "paired wire oracle/payload W029",
+      "passed": true,
+      "detail": "W029"
+    },
+    {
+      "name": "paired wire oracle/payload W030",
+      "passed": true,
+      "detail": "W030"
+    },
+    {
+      "name": "paired wire oracle/payload W031",
+      "passed": true,
+      "detail": "W031"
+    },
+    {
+      "name": "paired wire oracle/payload W032",
+      "passed": true,
+      "detail": "W032"
+    },
+    {
+      "name": "paired wire oracle/payload W033",
+      "passed": true,
+      "detail": "W033"
+    },
+    {
+      "name": "paired wire oracle/payload W034",
+      "passed": true,
+      "detail": "W034"
+    },
+    {
+      "name": "paired wire oracle/payload W035",
+      "passed": true,
+      "detail": "W035"
+    },
+    {
+      "name": "paired wire oracle/payload W036",
+      "passed": true,
+      "detail": "W036"
+    },
+    {
+      "name": "paired wire oracle/payload W037",
+      "passed": true,
+      "detail": "W037"
+    },
+    {
+      "name": "paired wire oracle/payload W038",
+      "passed": true,
+      "detail": "W038"
+    },
+    {
+      "name": "paired wire oracle/payload W039",
+      "passed": true,
+      "detail": "W039"
+    },
+    {
+      "name": "paired wire oracle/payload W040",
+      "passed": true,
+      "detail": "W040"
+    },
+    {
+      "name": "paired wire oracle/payload W041",
+      "passed": true,
+      "detail": "W041"
+    },
+    {
+      "name": "paired wire oracle/payload W042",
+      "passed": true,
+      "detail": "W042"
+    },
+    {
+      "name": "paired wire oracle/payload W043",
+      "passed": true,
+      "detail": "W043"
+    },
+    {
+      "name": "paired wire oracle/payload W044",
+      "passed": true,
+      "detail": "W044"
+    },
+    {
+      "name": "paired wire oracle/payload W045",
+      "passed": true,
+      "detail": "W045"
+    },
+    {
+      "name": "paired wire oracle/payload W046",
+      "passed": true,
+      "detail": "W046"
+    },
+    {
+      "name": "paired wire oracle/payload W047",
+      "passed": true,
+      "detail": "W047"
+    },
+    {
+      "name": "paired wire oracle/payload W048",
+      "passed": true,
+      "detail": "W048"
+    },
+    {
+      "name": "paired wire oracle/payload W049",
+      "passed": true,
+      "detail": "W049"
+    },
+    {
+      "name": "paired wire oracle/payload W050",
+      "passed": true,
+      "detail": "W050"
+    },
+    {
+      "name": "paired wire oracle/payload W051",
+      "passed": true,
+      "detail": "W051"
+    },
+    {
+      "name": "paired wire oracle/payload W052",
+      "passed": true,
+      "detail": "W052"
+    },
+    {
+      "name": "paired wire oracle/payload W053",
+      "passed": true,
+      "detail": "W053"
+    },
+    {
+      "name": "paired wire oracle/payload W054",
+      "passed": true,
+      "detail": "W054"
+    },
+    {
+      "name": "paired wire oracle/payload W055",
+      "passed": true,
+      "detail": "W055"
+    },
+    {
+      "name": "paired wire oracle/payload W056",
+      "passed": true,
+      "detail": "W056"
+    },
+    {
+      "name": "paired wire oracle/payload W057",
+      "passed": true,
+      "detail": "W057"
+    },
+    {
+      "name": "paired wire oracle/payload W058",
+      "passed": true,
+      "detail": "W058"
+    },
+    {
+      "name": "paired wire oracle/payload W059",
+      "passed": true,
+      "detail": "W059"
+    },
+    {
+      "name": "paired wire oracle/payload W060",
+      "passed": true,
+      "detail": "W060"
+    },
+    {
+      "name": "paired wire oracle/payload W061",
+      "passed": true,
+      "detail": "W061"
+    },
+    {
+      "name": "paired wire oracle/payload W062",
+      "passed": true,
+      "detail": "W062"
+    },
+    {
+      "name": "paired wire oracle/payload W063",
+      "passed": true,
+      "detail": "W063"
+    },
+    {
+      "name": "paired wire oracle/payload W064",
+      "passed": true,
+      "detail": "W064"
+    },
+    {
+      "name": "paired wire oracle/payload W065",
+      "passed": true,
+      "detail": "W065"
+    },
+    {
+      "name": "paired wire oracle/payload W066",
+      "passed": true,
+      "detail": "W066"
+    },
+    {
+      "name": "paired wire oracle/payload W067",
+      "passed": true,
+      "detail": "W067"
+    },
+    {
+      "name": "paired wire oracle/payload W068",
+      "passed": true,
+      "detail": "W068"
+    },
+    {
+      "name": "paired wire oracle/payload W069",
+      "passed": true,
+      "detail": "W069"
+    },
+    {
+      "name": "paired wire oracle/payload W070",
+      "passed": true,
+      "detail": "W070"
+    },
+    {
+      "name": "paired wire oracle/payload W071",
+      "passed": true,
+      "detail": "W071"
+    },
+    {
+      "name": "paired wire oracle/payload W072",
+      "passed": true,
+      "detail": "W072"
+    },
+    {
+      "name": "paired wire oracle/payload W073",
+      "passed": true,
+      "detail": "W073"
+    },
+    {
+      "name": "paired wire oracle/payload W074",
+      "passed": true,
+      "detail": "W074"
+    },
+    {
+      "name": "paired wire oracle/payload W075",
+      "passed": true,
+      "detail": "W075"
+    },
+    {
+      "name": "paired wire oracle/payload W076",
+      "passed": true,
+      "detail": "W076"
+    },
+    {
+      "name": "paired wire oracle/payload W077",
+      "passed": true,
+      "detail": "W077"
+    },
+    {
+      "name": "paired wire oracle/payload W078",
+      "passed": true,
+      "detail": "W078"
+    },
+    {
+      "name": "paired wire oracle/payload W079",
+      "passed": true,
+      "detail": "W079"
+    },
+    {
+      "name": "paired wire oracle/payload W080",
+      "passed": true,
+      "detail": "W080"
+    },
+    {
+      "name": "paired wire oracle/payload W081",
+      "passed": true,
+      "detail": "W081"
+    },
+    {
+      "name": "paired wire oracle/payload W082",
+      "passed": true,
+      "detail": "W082"
+    },
+    {
+      "name": "paired wire oracle/payload W083",
+      "passed": true,
+      "detail": "W083"
+    },
+    {
+      "name": "paired wire oracle/payload W084",
+      "passed": true,
+      "detail": "W084"
+    },
+    {
+      "name": "paired wire oracle/payload W085",
+      "passed": true,
+      "detail": "W085"
+    },
+    {
+      "name": "paired wire oracle/payload W086",
+      "passed": true,
+      "detail": "W086"
+    },
+    {
+      "name": "paired wire oracle/payload W087",
+      "passed": true,
+      "detail": "W087"
+    },
+    {
+      "name": "paired wire oracle/payload W088",
+      "passed": true,
+      "detail": "W088"
+    },
+    {
+      "name": "paired wire oracle/payload W089",
+      "passed": true,
+      "detail": "W089"
+    },
+    {
+      "name": "paired wire oracle/payload W090",
+      "passed": true,
+      "detail": "W090"
+    },
+    {
+      "name": "paired wire oracle/payload W091",
+      "passed": true,
+      "detail": "W091"
+    },
+    {
+      "name": "paired wire oracle/payload W092",
+      "passed": true,
+      "detail": "W092"
+    },
+    {
+      "name": "paired wire oracle/payload W093",
+      "passed": true,
+      "detail": "W093"
+    },
+    {
+      "name": "paired wire oracle/payload W094",
+      "passed": true,
+      "detail": "W094"
+    },
+    {
+      "name": "paired wire oracle/payload W095",
+      "passed": true,
+      "detail": "W095"
+    },
+    {
+      "name": "paired wire oracle/payload W096",
+      "passed": true,
+      "detail": "W096"
+    },
+    {
+      "name": "paired wire oracle/payload W097",
+      "passed": true,
+      "detail": "W097"
+    },
+    {
+      "name": "paired wire oracle/payload W098",
+      "passed": true,
+      "detail": "W098"
+    },
+    {
+      "name": "paired wire oracle/payload W099",
+      "passed": true,
+      "detail": "W099"
+    },
+    {
+      "name": "paired wire oracle/payload W100",
+      "passed": true,
+      "detail": "W100"
+    },
+    {
+      "name": "paired wire oracle/payload W101",
+      "passed": true,
+      "detail": "W101"
+    },
+    {
+      "name": "paired wire oracle/payload W102",
+      "passed": true,
+      "detail": "W102"
+    },
+    {
+      "name": "paired wire oracle/payload W103",
+      "passed": true,
+      "detail": "W103"
+    },
+    {
+      "name": "paired wire oracle/payload W104",
+      "passed": true,
+      "detail": "W104"
+    },
+    {
+      "name": "paired wire oracle/payload W105",
+      "passed": true,
+      "detail": "W105"
+    },
+    {
+      "name": "paired wire oracle/payload W106",
+      "passed": true,
+      "detail": "W106"
+    },
+    {
+      "name": "paired wire oracle/payload W107",
+      "passed": true,
+      "detail": "W107"
+    },
+    {
+      "name": "paired wire oracle/payload W108",
+      "passed": true,
+      "detail": "W108"
+    },
+    {
+      "name": "paired wire oracle/payload W109",
+      "passed": true,
+      "detail": "W109"
+    },
+    {
+      "name": "paired wire oracle/payload W110",
+      "passed": true,
+      "detail": "W110"
+    },
+    {
+      "name": "paired wire oracle/payload W111",
+      "passed": true,
+      "detail": "W111"
+    },
+    {
+      "name": "paired wire oracle/payload W112",
+      "passed": true,
+      "detail": "W112"
+    },
+    {
+      "name": "paired wire oracle/payload W113",
+      "passed": true,
+      "detail": "W113"
+    },
+    {
+      "name": "paired wire oracle/payload W114",
+      "passed": true,
+      "detail": "W114"
+    },
+    {
+      "name": "paired wire oracle/payload W115",
+      "passed": true,
+      "detail": "W115"
+    },
+    {
+      "name": "paired wire oracle/payload W116",
+      "passed": true,
+      "detail": "W116"
+    },
+    {
+      "name": "paired wire oracle/payload W117",
+      "passed": true,
+      "detail": "W117"
+    },
+    {
+      "name": "paired wire oracle/payload W118",
+      "passed": true,
+      "detail": "W118"
+    },
+    {
+      "name": "paired wire oracle/payload W119",
+      "passed": true,
+      "detail": "W119"
+    },
+    {
+      "name": "paired wire oracle/payload W120",
+      "passed": true,
+      "detail": "W120"
+    },
+    {
+      "name": "paired wire oracle/payload W121",
+      "passed": true,
+      "detail": "W121"
+    },
+    {
+      "name": "paired wire oracle/payload W122",
+      "passed": true,
+      "detail": "W122"
+    },
+    {
+      "name": "paired wire oracle/payload W123",
+      "passed": true,
+      "detail": "W123"
+    },
+    {
+      "name": "paired wire oracle/payload W124",
+      "passed": true,
+      "detail": "W124"
+    },
+    {
+      "name": "paired wire oracle/payload W125",
+      "passed": true,
+      "detail": "W125"
+    },
+    {
+      "name": "paired wire oracle/payload W126",
+      "passed": true,
+      "detail": "W126"
+    },
+    {
+      "name": "paired wire oracle/payload W127",
+      "passed": true,
+      "detail": "W127"
+    },
+    {
+      "name": "paired wire oracle/payload W128",
+      "passed": true,
+      "detail": "W128"
+    },
+    {
+      "name": "paired wire oracle/payload W129",
+      "passed": true,
+      "detail": "W129"
+    },
+    {
+      "name": "paired wire oracle/payload W130",
+      "passed": true,
+      "detail": "W130"
+    },
+    {
+      "name": "paired wire oracle/payload W131",
+      "passed": true,
+      "detail": "W131"
+    },
+    {
+      "name": "paired wire oracle/payload W132",
+      "passed": true,
+      "detail": "W132"
+    },
+    {
+      "name": "paired wire oracle/payload W133",
+      "passed": true,
+      "detail": "W133"
+    },
+    {
+      "name": "paired wire oracle/payload W134",
+      "passed": true,
+      "detail": "W134"
+    },
+    {
+      "name": "paired wire oracle/payload W135",
+      "passed": true,
+      "detail": "W135"
+    },
+    {
+      "name": "paired wire oracle/payload W136",
+      "passed": true,
+      "detail": "W136"
+    },
+    {
+      "name": "paired wire oracle/payload W137",
+      "passed": true,
+      "detail": "W137"
+    },
+    {
+      "name": "paired wire oracle/payload W138",
+      "passed": true,
+      "detail": "W138"
+    },
+    {
+      "name": "paired wire oracle/payload W139",
+      "passed": true,
+      "detail": "W139"
+    },
+    {
+      "name": "paired wire oracle/payload W140",
+      "passed": true,
+      "detail": "W140"
+    },
+    {
+      "name": "paired wire oracle/payload W141",
+      "passed": true,
+      "detail": "W141"
+    },
+    {
+      "name": "paired wire oracle/payload W142",
+      "passed": true,
+      "detail": "W142"
+    },
+    {
+      "name": "paired wire oracle/payload W143",
+      "passed": true,
+      "detail": "W143"
+    },
+    {
+      "name": "paired wire oracle/payload W144",
+      "passed": true,
+      "detail": "W144"
+    },
+    {
+      "name": "paired wire oracle/payload W145",
+      "passed": true,
+      "detail": "W145"
+    },
+    {
+      "name": "paired wire oracle/payload W146",
+      "passed": true,
+      "detail": "W146"
+    },
+    {
+      "name": "paired wire oracle/payload W147",
+      "passed": true,
+      "detail": "W147"
+    },
+    {
+      "name": "paired wire oracle/payload W148",
+      "passed": true,
+      "detail": "W148"
+    },
+    {
+      "name": "paired wire oracle/payload W149",
+      "passed": true,
+      "detail": "W149"
+    },
+    {
+      "name": "paired wire oracle/payload W150",
+      "passed": true,
+      "detail": "W150"
+    },
+    {
+      "name": "paired wire oracle/payload W151",
+      "passed": true,
+      "detail": "W151"
+    },
+    {
+      "name": "paired wire oracle/payload W152",
+      "passed": true,
+      "detail": "W152"
+    },
+    {
+      "name": "paired wire oracle/payload W153",
+      "passed": true,
+      "detail": "W153"
+    },
+    {
+      "name": "paired wire oracle/payload W154",
+      "passed": true,
+      "detail": "W154"
+    },
+    {
+      "name": "paired wire oracle/payload W155",
+      "passed": true,
+      "detail": "W155"
+    },
+    {
+      "name": "paired wire oracle/payload W156",
+      "passed": true,
+      "detail": "W156"
+    },
+    {
+      "name": "paired wire oracle/payload W157",
+      "passed": true,
+      "detail": "W157"
+    },
+    {
+      "name": "paired wire oracle/payload W158",
+      "passed": true,
+      "detail": "W158"
+    },
+    {
+      "name": "paired wire oracle/payload W159",
+      "passed": true,
+      "detail": "W159"
+    },
+    {
+      "name": "paired wire oracle/payload W160",
+      "passed": true,
+      "detail": "W160"
+    },
+    {
+      "name": "paired wire oracle/payload W161",
+      "passed": true,
+      "detail": "W161"
+    },
+    {
+      "name": "paired wire oracle/payload W162",
+      "passed": true,
+      "detail": "W162"
+    },
+    {
+      "name": "paired wire oracle/payload W163",
+      "passed": true,
+      "detail": "W163"
+    },
+    {
+      "name": "paired wire oracle/payload W164",
+      "passed": true,
+      "detail": "W164"
+    },
+    {
+      "name": "paired wire oracle/payload W165",
+      "passed": true,
+      "detail": "W165"
+    },
+    {
+      "name": "paired wire oracle/payload W166",
+      "passed": true,
+      "detail": "W166"
+    },
+    {
+      "name": "paired wire oracle/payload W167",
+      "passed": true,
+      "detail": "W167"
+    },
+    {
+      "name": "paired wire oracle/payload W168",
+      "passed": true,
+      "detail": "W168"
+    },
+    {
+      "name": "paired wire oracle/payload W169",
+      "passed": true,
+      "detail": "W169"
+    },
+    {
+      "name": "paired wire oracle/payload W170",
+      "passed": true,
+      "detail": "W170"
+    },
+    {
+      "name": "paired wire oracle/payload W171",
+      "passed": true,
+      "detail": "W171"
+    },
+    {
+      "name": "paired wire oracle/payload W172",
+      "passed": true,
+      "detail": "W172"
+    },
+    {
+      "name": "paired wire oracle/payload W173",
+      "passed": true,
+      "detail": "W173"
+    },
+    {
+      "name": "paired wire oracle/payload W174",
+      "passed": true,
+      "detail": "W174"
+    },
+    {
+      "name": "paired wire oracle/payload W175",
+      "passed": true,
+      "detail": "W175"
+    },
+    {
+      "name": "paired wire oracle/payload W176",
+      "passed": true,
+      "detail": "W176"
+    },
+    {
+      "name": "paired wire oracle/payload W177",
+      "passed": true,
+      "detail": "W177"
+    },
+    {
+      "name": "178 wire controls, 356 component decisions",
+      "passed": true,
+      "detail": {
+        "fixtures": 178,
+        "decisions": 356
+      }
+    },
+    {
+      "name": "40 integration records",
+      "passed": true,
+      "detail": 40
+    },
+    {
+      "name": "7 provenance records",
+      "passed": true,
+      "detail": 7
+    },
+    {
+      "name": "7 mutation operators",
+      "passed": true,
+      "detail": 7
+    },
+    {
+      "name": "SkinAgent_RQ1_V31_20261125T211514Z_792a8ddc.zip ZIP CRC",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "SkinAgent_RQ1_V3_20261125T195546Z_7a8378b2.zip ZIP CRC",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "SkinAgent_ISWA_CAS_DC_Overleaf_Project_FIXED_20261121_v2.zip ZIP CRC",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": 193,
+  "total": 193,
+  "behavioralSuitesRerun": 0,
+  "providerRequests": 0,
+  "databaseOperations": 0
+}

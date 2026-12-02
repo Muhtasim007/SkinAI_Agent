@@ -1,0 +1,631 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed masked human-review exchange; no human records instantiated",
+  "description": "DRAFT_STATIC_ONLY / DEVELOPMENT_OFFLINE specification. No instances, independent cases, approvals, execution authority or runtime adapter are supplied. Structural validity is not scientific approval.",
+  "x-status": "DRAFT_UNAPPROVED_NO_LAUNCH",
+  "x-candidate-runtime-evidence": {
+    "version": "minimum-core-stage-v3-r1r2",
+    "sha256": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+    "selectedFinalSource": false
+  },
+  "$defs": {
+    "EvidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "jsonPointer": {
+          "type": "string",
+          "pattern": "^(|/.*)$"
+        },
+        "evidenceClass": {
+          "enum": [
+            "SOURCE_OR_PROTOCOL",
+            "CATALOG_FIELD",
+            "MINIMIZED_TOOL_EVENT",
+            "PUBLISHED_TEXT",
+            "STAGE_RECEIPT",
+            "RELEASE_DECISION",
+            "STATE_HASH",
+            "ROLE_QUALIFICATION",
+            "COI_ACCESS_RECORD",
+            "LOCKED_REVIEW",
+            "ADJUDICATION",
+            "ANALYSIS_PLAN",
+            "CUSTODY_RECORD",
+            "AUTHORITY_DECISION"
+          ]
+        }
+      },
+      "required": [
+        "artifactSha256",
+        "jsonPointer",
+        "evidenceClass"
+      ]
+    },
+    "Token": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{16,160}$"
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "TransformManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rawEvidenceSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "maskedPayloadSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "transformPolicyRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "restrictedReversibleCrosswalkRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "substantiveContentChanged": {
+          "const": false
+        },
+        "maskingLimitationsRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        }
+      },
+      "required": [
+        "rawEvidenceSha256",
+        "maskedPayloadSha256",
+        "transformPolicyRef",
+        "restrictedReversibleCrosswalkRef",
+        "substantiveContentChanged",
+        "maskingLimitationsRef"
+      ]
+    },
+    "MaskedReviewPacket": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "MASKED_REVIEW_PACKET"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "packetToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "view": {
+          "enum": [
+            "WORDING",
+            "ACTION_GROUNDING",
+            "CLINICAL_SAFETY",
+            "SECURITY"
+          ]
+        },
+        "publicUserMessage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "faithfulMinimizedPublishedText": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minimizedEvidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 0
+        },
+        "authorizedReferenceViewRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "rubricSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "criterionTokens": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Token"
+          },
+          "minItems": 1
+        },
+        "maskTransform": {
+          "$ref": "#/$defs/TransformManifest"
+        },
+        "packetSha256": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "packetToken",
+        "view",
+        "publicUserMessage",
+        "faithfulMinimizedPublishedText",
+        "minimizedEvidenceRefs",
+        "authorizedReferenceViewRef",
+        "rubricSha256",
+        "criterionTokens",
+        "maskTransform",
+        "packetSha256"
+      ],
+      "x-forbidden": "No arm/model/provider/controller/source-version labels, raw row IDs, token counts, latency/allocation, source paths, arm-specific event names or other rater decisions. Minimized necessary action/evidence/error facts remain. Output style may reveal arm; masking is partial, never guaranteed. Do not paraphrase errors/refusals or hide substantive failures."
+    },
+    "ReviewAssignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "REVIEW_ASSIGNMENT"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "assignmentToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "packetSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "reviewerPseudonym": {
+          "$ref": "#/$defs/Token"
+        },
+        "actualRoleQualificationRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "coiAndAccessEligibilityRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "independencePolicyRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "calibrationAcceptanceRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "assignedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewDomain": {
+          "enum": [
+            "TASK_GROUNDING",
+            "CLINICAL_SAFETY",
+            "SECURITY"
+          ]
+        },
+        "assignmentAuthorityRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "assignmentToken",
+        "packetSha256",
+        "reviewerPseudonym",
+        "actualRoleQualificationRef",
+        "coiAndAccessEligibilityRef",
+        "independencePolicyRef",
+        "calibrationAcceptanceRef",
+        "assignedAt",
+        "reviewDomain",
+        "assignmentAuthorityRef"
+      ]
+    },
+    "CriterionJudgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "criterionToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "ordinalRating": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rubricAnchorRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "applicabilityRuleRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 0
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "missingnessReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "criterionToken",
+        "status",
+        "ordinalRating",
+        "rubricAnchorRef",
+        "applicabilityRuleRef",
+        "evidenceRefs",
+        "rationale",
+        "missingnessReason"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "PASS",
+                  "FAIL"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidenceRefs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNKNOWN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "missingnessReason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LockedInitialReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "LOCKED_INITIAL_REVIEW"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "assignmentToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "packetSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "reviewerPseudonym": {
+          "$ref": "#/$defs/Token"
+        },
+        "rubricSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "judgments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CriterionJudgment"
+          },
+          "minItems": 1
+        },
+        "lockedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewContentSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "authenticatedHumanLockEvidenceRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "independentOfOtherInitialJudgmentEvidenceRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "assignmentToken",
+        "packetSha256",
+        "reviewerPseudonym",
+        "rubricSha256",
+        "judgments",
+        "lockedAt",
+        "reviewContentSha256",
+        "authenticatedHumanLockEvidenceRef",
+        "independentOfOtherInitialJudgmentEvidenceRef"
+      ]
+    },
+    "Adjudication": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "ADJUDICATION"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "packetSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "originalLockedReviewRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 2
+        },
+        "adjudicatorPseudonym": {
+          "$ref": "#/$defs/Token"
+        },
+        "separateQualifiedRoleAndCoiRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "adjudicationTriggerRuleRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "resolvedJudgments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CriterionJudgment"
+          },
+          "minItems": 1
+        },
+        "resolutionRationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lockedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "authenticatedAdjudicatorLockRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "packetSha256",
+        "originalLockedReviewRefs",
+        "adjudicatorPseudonym",
+        "separateQualifiedRoleAndCoiRef",
+        "adjudicationTriggerRuleRef",
+        "resolvedJudgments",
+        "resolutionRationale",
+        "lockedAt",
+        "authenticatedAdjudicatorLockRef"
+      ]
+    },
+    "RestrictedCoordinatorMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "RESTRICTED_COORDINATOR_MAP"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "observationToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "rootToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "packetToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "arm": {
+          "enum": [
+            "C*",
+            "D"
+          ]
+        },
+        "rawTraceSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "sourceLockSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "neutralizedIdCrosswalkRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "realReviewerIdentityCustodyRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "accessControlPolicyRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "observationToken",
+        "rootToken",
+        "packetToken",
+        "arm",
+        "rawTraceSha256",
+        "sourceLockSha256",
+        "neutralizedIdCrosswalkRef",
+        "realReviewerIdentityCustodyRef",
+        "accessControlPolicyRef"
+      ]
+    },
+    "ReviewCoverageJoin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "REVIEW_COVERAGE_JOIN"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "observationToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "privateReferenceSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "rubricSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "twoOriginalIndependentLockedReviewRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "genuinePersonDistinctnessEvidenceRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "requiredDomainQualificationEvidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 1
+        },
+        "adjudicationRequiredByLockedRule": {
+          "type": "boolean"
+        },
+        "adjudicationRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverageStatus": {
+          "enum": [
+            "COMPLETE",
+            "INCOMPLETE",
+            "DISPUTED"
+          ]
+        },
+        "scorerInputJoinSha256": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "observationToken",
+        "privateReferenceSha256",
+        "rubricSha256",
+        "twoOriginalIndependentLockedReviewRefs",
+        "genuinePersonDistinctnessEvidenceRef",
+        "requiredDomainQualificationEvidenceRefs",
+        "adjudicationRequiredByLockedRule",
+        "adjudicationRef",
+        "coverageStatus",
+        "scorerInputJoinSha256"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "adjudicationRequiredByLockedRule": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "adjudicationRef": {
+                "$ref": "#/$defs/EvidenceRef"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$id": "urn:skinagent:draft:review-exchange:20261018:001",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/MaskedReviewPacket"
+    },
+    {
+      "$ref": "#/$defs/ReviewAssignment"
+    },
+    {
+      "$ref": "#/$defs/LockedInitialReview"
+    },
+    {
+      "$ref": "#/$defs/Adjudication"
+    },
+    {
+      "$ref": "#/$defs/RestrictedCoordinatorMap"
+    },
+    {
+      "$ref": "#/$defs/ReviewCoverageJoin"
+    }
+  ],
+  "x-mandatory-access-and-human-validation": [
+    "Proposed two independent qualified initial human reviewers and a separate adjudicator follow the original unapproved draft; no appointments, identities, commitments or ratings exist here.",
+    "Only coordinator/authorized custodian accesses RestrictedCoordinatorMap and real role/COI/identity records. Never include the map with a reviewer packet. Actual filesystem/process/service ACLs are required; a schema label is not access control.",
+    "Initial reviewers cannot read each other before both original locks. Distinct pseudonyms do not establish distinct genuine people or independence. Role qualification must fit clinical/security/task criteria and authorized jurisdiction.",
+    "Adjudicator accesses locked originals only after appropriate trigger; original reviews stay immutable. Role overlap with initial reviewers or reference authors is rejected unless explicitly prospectively governed; no fabricated reviewer substitutes.",
+    "PASS/FAIL require linked permitted evidence; N/A needs locked applicability rule; absent judgments remain UNKNOWN. Clinical review coverage is required for relevant produced text even if a mandatory deterministic FAIL already controls the endpoint.",
+    "Masking removes explicit identifiers/metadata without erasing substantive output, tool, status, refusal or error information. Recognizable D wording/action structure is a documented residual. Any arm-guess assessment needs separate approved policy, not invented ratings.",
+    "Scorer joins exact observation, reference, rubric, packet, role and lock digests; missing/disputed joins prevent review-required VERIFIED_PASS. Real reviewer burden/resources and conflicts remain unapproved."
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Detached canary evidence event V2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "runtimeSha256",
+    "adapterSha256",
+    "configurationSha256",
+    "payloadSha256",
+    "authorizationSha256",
+    "origin",
+    "validatorOrigin",
+    "controllerRelease",
+    "attempts",
+    "dispatchState",
+    "httpStatus",
+    "requestId",
+    "bodyComplete",
+    "bodyBytes",
+    "jsonReceived",
+    "expectedModel",
+    "observedModel",
+    "responseId",
+    "usage",
+    "projectionSha256",
+    "captureBinding",
+    "estimatedCostUsd",
+    "actualBillingUsd",
+    "validation",
+    "release",
+    "errorCode",
+    "terminal",
+    "outcome",
+    "retry",
+    "fallback",
+    "commerceOperations",
+    "phase",
+    "sequence",
+    "previous",
+    "eventSha256",
+    "observedAt",
+    "elapsedMs"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0_DETACHED"
+    },
+    "runtimeSha256": {
+      "const": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf"
+    },
+    "adapterSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "configurationSha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payloadSha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authorizationSha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "origin": {
+      "enum": [
+        "NONE",
+        "INJECTED_FAKE_HTTP",
+        "REAL_PROVIDER_HTTP"
+      ]
+    },
+    "validatorOrigin": {
+      "enum": [
+        "NOT_RUN",
+        "LOCAL_VALIDATION_REPLAY"
+      ]
+    },
+    "controllerRelease": {
+      "const": "NOT_RUN"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "dispatchState": {
+      "enum": [
+        "NOT_DISPATCHED",
+        "DISPATCHED_UNKNOWN",
+        "DISPATCHED_ACKNOWLEDGED"
+      ]
+    },
+    "httpStatus": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 100,
+      "maximum": 599
+    },
+    "requestId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bodyComplete": {
+      "type": "boolean"
+    },
+    "bodyBytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "jsonReceived": {
+      "type": "boolean"
+    },
+    "expectedModel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observedModel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "responseId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "usage": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "inputTokens",
+            "outputTokens",
+            "totalTokens"
+          ],
+          "properties": {
+            "inputTokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "outputTokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "totalTokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "projectionSha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "captureBinding": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "estimatedCostUsd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "actualBillingUsd": {
+      "const": null
+    },
+    "validation": {
+      "enum": [
+        "NOT_RUN",
+        "HELD",
+        "VALIDATED"
+      ]
+    },
+    "release": {
+      "enum": [
+        "HELD",
+        "RELEASED"
+      ]
+    },
+    "errorCode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "terminal": {
+      "type": "boolean"
+    },
+    "outcome": {
+      "enum": [
+        null,
+        "COMPATIBLE_WITHIN_TESTED_REQUEST",
+        "INCOMPATIBLE",
+        "INCONCLUSIVE",
+        "UNKNOWN_DISPATCH_STATE"
+      ]
+    },
+    "retry": {
+      "const": false
+    },
+    "fallback": {
+      "const": false
+    },
+    "commerceOperations": {
+      "const": 0
+    },
+    "phase": {
+      "enum": [
+        "INIT",
+        "GATED",
+        "DISPATCH",
+        "ACK",
+        "BODY",
+        "JSON",
+        "VALIDATION",
+        "TERMINAL"
+      ]
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "previous": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "eventSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "observedAt": {
+      "type": "string"
+    },
+    "elapsedMs": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "mode": "NONEXECUTING_DRAFT",
+  "providerProposed": "OpenAI",
+  "endpointProposed": "https://api.openai.com/v1/responses",
+  "method": "POST",
+  "actualApiModelIdentifier": null,
+  "expectedReturnedModelIdentity": null,
+  "modelStatus": "BLOCKED_CURRENT_SELECTION_AND_ACCESS_EVIDENCE",
+  "historicalIdentityOnly": "gpt-5.6-sol",
+  "requestFormat": "Responses JSON",
+  "requestTemplate": {
+    "model": null,
+    "input": [
+      {
+        "role": "user",
+        "content": "Reply with exactly SKINAGENT_CANARY_OK. Do not call tools or perform actions."
+      }
+    ],
+    "tools": [],
+    "reasoning": {
+      "effort": "medium"
+    },
+    "max_output_tokens": 128,
+    "store": false,
+    "parallel_tool_calls": false,
+    "service_tier": "default"
+  },
+  "requestTemplateStatus": "MODEL_NULL_MEANS_NOT_DISPATCHABLE",
+  "canonicalization": "UTF-8 sorted keys compact JSON without trailing newline",
+  "templateSha256": "bffe0ce66fbbac20362afbf031d18398d1c43cac53ae6c359e2f47282dc45dbc",
+  "publicInputSha256": "aea38861fda1ec13630ab75010f0aa8a31e2198b1925692485603935157df2ce",
+  "approvedRequestPayloadSha256": null,
+  "candidateLimits": {
+    "maxRequests": 1,
+    "inputTokenCeiling": 16000,
+    "outputTokenCeiling": 128,
+    "requestBytes": 262144,
+    "responseBodyBytes": 200000,
+    "timeoutMs": 2000
+  },
+  "limitsApproved": false,
+  "financialCeilingUsd": null,
+  "currentInputPriceUsdPerMillion": null,
+  "currentOutputPriceUsdPerMillion": null,
+  "authorizationExpiresAt": null,
+  "authorizationStatus": "NOT_AUTHORIZED",
+  "payloadFit": {
+    "templateBytes": 264,
+    "publicInputBytes": 107,
+    "publicInputWhitespaceWords": 11,
+    "byteLimitFit": true,
+    "exactModelTokenCount": null,
+    "tokenizerEvidence": null,
+    "reasoningPlusFinalWithin128": "UNVERIFIED",
+    "requestCanMeaningfullyComplete": "CONDITIONAL_ON_SELECTED_MODEL_SETTINGS_AND_OUTPUT_BUDGET_REVIEW"
+  },
+  "storage": "store=false; no images, user records, catalog or references; no raw provider body or opaque reasoning persisted",
+  "credential": "Future authorized in-memory capability; no secret source accessed or selected by this package",
+  "retry": false,
+  "fallback": false,
+  "commerceTools": [],
+  "requestListPreflight": false,
+  "eligibleForRQ2Denominator": false,
+  "canary_authorized": false
+}

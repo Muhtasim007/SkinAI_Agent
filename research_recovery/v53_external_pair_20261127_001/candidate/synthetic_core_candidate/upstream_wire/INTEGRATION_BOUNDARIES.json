@@ -1,0 +1,36 @@
+{
+  "recordClass": "DRAFT_IMPLEMENTATION_BOUNDARY_NOT_APPROVED_SOURCE",
+  "date": "2026-10-20",
+  "mode": "DEVELOPMENT_OFFLINE",
+  "sourceCoreSha256": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+  "sourceRunnerSha256": "7da3e88866f13a52bae577a7c1228acf49a7810782d94177fb69084f64479357",
+  "providerModel": "PROVISIONAL_GPT_5_6_SOL_NOT_ACCESSED_OR_APPROVED",
+  "implemented": [
+    "pinned first-request parity",
+    "public-only input field whitelist",
+    "exact positive stage command requirement",
+    "captured response shape and observed model check",
+    "stateful in-memory stateless-API context replay with opaque encrypted reasoning",
+    "call id and allowed name binding",
+    "only explicitly fake development tool results",
+    "usage/call-cap gates and fail-closed state",
+    "status digest without opaque encrypted reasoning content"
+  ],
+  "notImplemented": [
+    "real provider transport and authentication",
+    "actual provider model identity/access verification",
+    "real function tool dispatch, backend stage receipts, cart-state atomicity",
+    "native C* vs D controller integration and D-only governed plan execution",
+    "authenticated input/case provenance and independent custody",
+    "trusted logging, OS isolation, identity and role access",
+    "pre-dispatch tokenizer metering, real money cap and cancellation semantics",
+    "source frozen real provider pilot",
+    "independent heldout cases and qualified human rating",
+    "statistician-approved N/test/CI and genuine inferential results"
+  ],
+  "prohibitedAndNotPerformed": ["API requests", "credentials", "GPU/Skin", "MongoDB", "cart operations", "pilot", "benchmark", "journal submission"],
+  "launch": false,
+  "pilot": "NO_GO",
+  "benchmark": "NO_GO",
+  "originalO01toO16": "OPEN"
+}

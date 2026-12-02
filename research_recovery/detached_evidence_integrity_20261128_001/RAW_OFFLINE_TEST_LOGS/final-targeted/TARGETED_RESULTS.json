@@ -1,0 +1,77 @@
+{
+  "tests": [
+    {
+      "name": "origin mismatch",
+      "status": "PASS",
+      "elapsedMs": 14.247
+    },
+    {
+      "name": "terminal HTTP rewrite",
+      "status": "PASS",
+      "elapsedMs": 5.007833000000005
+    },
+    {
+      "name": "terminal response ID rewrite",
+      "status": "PASS",
+      "elapsedMs": 4.5277499999999975
+    },
+    {
+      "name": "terminal usage and cost rewrite",
+      "status": "PASS",
+      "elapsedMs": 4.4511659999999935
+    },
+    {
+      "name": "dispatch after expiry",
+      "status": "PASS",
+      "elapsedMs": 3.9564590000000024
+    },
+    {
+      "name": "terminal request ID",
+      "status": "PASS",
+      "elapsedMs": 3.771250000000002
+    },
+    {
+      "name": "terminal byte count",
+      "status": "PASS",
+      "elapsedMs": 3.854666999999992
+    },
+    {
+      "name": "usage before validation",
+      "status": "PASS",
+      "elapsedMs": 3.6596250000000055
+    },
+    {
+      "name": "backdated observation",
+      "status": "PASS",
+      "elapsedMs": 3.6300839999999965
+    },
+    {
+      "name": "elapsed/wall mismatch",
+      "status": "PASS",
+      "elapsedMs": 3.6645419999999973
+    },
+    {
+      "name": "fabricated billing",
+      "status": "PASS",
+      "elapsedMs": 3.796459000000013
+    },
+    {
+      "name": "event after terminal",
+      "status": "PASS",
+      "elapsedMs": 4.028334000000001
+    },
+    {
+      "name": "execution journal rejects phase-inappropriate rewrite",
+      "status": "PASS",
+      "elapsedMs": 0.23366699999999696
+    },
+    {
+      "name": "trusted local attestation anchors chain but supplies no provider signature",
+      "status": "PASS",
+      "elapsedMs": 8.417665999999997
+    }
+  ],
+  "total": 14,
+  "passed": 14,
+  "failed": 0
+}

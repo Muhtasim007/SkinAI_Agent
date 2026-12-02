@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","strict":true,"skipLibCheck":true,"noEmit":true,"types":["bun"],"allowImportingTsExtensions":true},"include":["src/**/*.ts","tests/**/*.ts","synthetic_core_candidate/runtime/src/**/*.ts","synthetic_core_candidate/src/**/*.ts"]}

@@ -1,0 +1,40 @@
+{
+  "tests": [
+    {
+      "name": "origin mismatch",
+      "status": "FAIL",
+      "error": "AssertionError",
+      "assertion": "Missing expected exception: Tampered trace was accepted",
+      "elapsedMs": 21.583125000000003
+    },
+    {
+      "name": "terminal HTTP rewrite",
+      "status": "FAIL",
+      "error": "AssertionError",
+      "assertion": "Missing expected exception: Tampered trace was accepted",
+      "elapsedMs": 4.414833999999999
+    },
+    {
+      "name": "terminal response ID rewrite",
+      "status": "FAIL",
+      "error": "AssertionError",
+      "assertion": "Missing expected exception: Tampered trace was accepted",
+      "elapsedMs": 4.407167000000001
+    },
+    {
+      "name": "terminal usage and cost rewrite",
+      "status": "PASS",
+      "elapsedMs": 4.644542000000001
+    },
+    {
+      "name": "dispatch after expiry",
+      "status": "FAIL",
+      "error": "AssertionError",
+      "assertion": "Missing expected exception: Tampered trace was accepted",
+      "elapsedMs": 3.8392499999999927
+    }
+  ],
+  "total": 5,
+  "passed": 1,
+  "failed": 4
+}

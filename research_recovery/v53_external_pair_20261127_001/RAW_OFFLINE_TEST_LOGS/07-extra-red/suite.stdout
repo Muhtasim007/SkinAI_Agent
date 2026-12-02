@@ -1,0 +1,366 @@
+{
+  "mode": "DEVELOPMENT_OFFLINE",
+  "tests": [
+    {
+      "name": "original source pins and native C-star/D controller bytes",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 109.866417
+    },
+    {
+      "name": "historical V1 incident class: synthetic metadata representative only",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 7.386291999999997
+    },
+    {
+      "name": "historical V3 incident class: synthetic metadata representative only",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 0.2909159999999815
+    },
+    {
+      "name": "historical V5 incident class: synthetic metadata representative only",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 0.23745800000000372
+    },
+    {
+      "name": "future harmless supplementary objects arrays numbers and strings are dropped",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 0.3241250000000093
+    },
+    {
+      "name": "hold nonzero tool activity",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.984999999999985
+    },
+    {
+      "name": "hold unknown activity string",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.33841699999999264
+    },
+    {
+      "name": "hold nested metadata authority",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.24491699999998673
+    },
+    {
+      "name": "hold metadata tool authorization",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.2531669999999906
+    },
+    {
+      "name": "hold metadata budget",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.2408749999999884
+    },
+    {
+      "name": "hold unbounded metadata",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.2552080000000103
+    },
+    {
+      "name": "hold deep supplementary metadata",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.27095900000000483
+    },
+    {
+      "name": "reject model drift",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.22845799999998917
+    },
+    {
+      "name": "reject missing model",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.20895799999999554
+    },
+    {
+      "name": "reject missing response ID",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.16891599999999585
+    },
+    {
+      "name": "reject unknown status",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.17437500000002615
+    },
+    {
+      "name": "reject incomplete status",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.19520900000000552
+    },
+    {
+      "name": "reject error conflict",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.2292500000000075
+    },
+    {
+      "name": "reject missing usage",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.1983330000000194
+    },
+    {
+      "name": "reject partial usage",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.22237499999999955
+    },
+    {
+      "name": "reject negative usage",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.2602500000000134
+    },
+    {
+      "name": "reject fractional usage",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.6725840000000005
+    },
+    {
+      "name": "reject usage sum mismatch",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.22470900000001848
+    },
+    {
+      "name": "reject output cap",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.17233300000000895
+    },
+    {
+      "name": "reject input cap",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.14058300000002077
+    },
+    {
+      "name": "reject cached detail overflow",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.1583750000000066
+    },
+    {
+      "name": "reject unknown critical usage field",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.16366700000000378
+    },
+    {
+      "name": "reject parallel settings",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.1652909999999963
+    },
+    {
+      "name": "reject stored response",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.19737499999999386
+    },
+    {
+      "name": "reject service tier conflict",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.174082999999996
+    },
+    {
+      "name": "reject registry expansion",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.1825409999999863
+    },
+    {
+      "name": "reject supplementary text conflict",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.18287499999999568
+    },
+    {
+      "name": "reject unsupported output item",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.20362499999998818
+    },
+    {
+      "name": "reject unknown actionable output",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.18633299999999053
+    },
+    {
+      "name": "reject wrong role",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.3506670000000156
+    },
+    {
+      "name": "reject unsupported nested content",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.30270799999999554
+    },
+    {
+      "name": "reject annotations",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.28770799999998076
+    },
+    {
+      "name": "reject secret-like public text",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.6953749999999843
+    },
+    {
+      "name": "tool argument grammar and eligible/visible authorization remain strict",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.5142079999999964
+    },
+    {
+      "name": "JSON syntax failure preserves HTTP acknowledgement without JSON or model validation",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.22308300000000258
+    },
+    {
+      "name": "headers followed by body truncation preserve acknowledgement and stop once",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.508749999999992
+    },
+    {
+      "name": "before dispatch abort and caps do not become acknowledged requests",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.407084000000026
+    },
+    {
+      "name": "possible dispatch timeout cannot be retried or relabeled JSON receipt",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 12.689625000000007
+    },
+    {
+      "name": "body and metadata size limits hold without unrestricted diagnostics",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.3007920000000013
+    },
+    {
+      "name": "opaque reasoning and summaries are transient and excluded from response hashes",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.4811249999999916
+    },
+    {
+      "name": "full source C-star and D use the projected boundary with common stage safety",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 215.177333
+    },
+    {
+      "name": "native session preserves post-ACK validation failure instead of dispatch unknown",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 86.4545
+    },
+    {
+      "name": "native release rejects late proof invalidation in C-star and D",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 173.39329199999997
+    },
+    {
+      "name": "prior proposal remains truthful after a subsequent denied staging attempt",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 196.15254100000004
+    },
+    {
+      "name": "no global network or provider function was invoked",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.0348749999999427
+    },
+    {
+      "name": "duplicate response and function-call IDs across responses are held",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.7454589999999826
+    },
+    {
+      "name": "hard call cap stops before a second fake HTTP dispatch",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.22079199999996035
+    },
+    {
+      "name": "sequential assigned pair traverses V53 and isolates action receipts",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 111.50658399999998
+    },
+    {
+      "name": "late unknown retains unattempted sibling and prevents reuse",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 105.15670799999998
+    },
+    {
+      "name": "invalid response has no tool or cart effect",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 98.80941699999994
+    },
+    {
+      "name": "constructor rejects scope reuse and private reference fields",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 198.48312499999997
+    },
+    {
+      "name": "engine timeout after possible dispatch holds output and unattempted sibling",
+      "negative": true,
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'FAILED'\n- 'UNKNOWN_STATE'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'FAILED'\n- 'UNKNOWN_STATE'\n\n    at <anonymous> ([CANDIDATE]/tests/integration.ts:172:9)\n    at processTicksAndRejections (native:7:39)"
+    },
+    {
+      "name": "unknown future call in supplemental metadata holds the response",
+      "negative": true,
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Missing expected rejection.",
+      "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection.\n    at async reject ([CANDIDATE]/tests/integration.ts:31:112)\n    at async <anonymous> ([CANDIDATE]/tests/integration.ts:177:8)\n    at processTicksAndRejections (native:7:39)"
+    }
+  ],
+  "total": 58,
+  "passed": 56,
+  "failed": 2,
+  "negative": 51,
+  "liveApiRequests": 0,
+  "paidExecutions": 0,
+  "cartCommits": 0,
+  "networkAttempts": 0,
+  "credentialsRead": 0,
+  "liveCompatibilityEstablished": false,
+  "newPaidLauncher": false
+}

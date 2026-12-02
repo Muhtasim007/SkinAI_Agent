@@ -1,0 +1,9 @@
+# Live transport readiness
+
+Status is CONTRACT_READY_FOR_OWNER_REVIEW; implementation acceptance remains BLOCKED.
+
+research_recovery/cstar_d_native_provider_pilot_candidate_20261020_001/native_pilot_candidate/src/http_transport_candidate.ts:1–34 defines ReviewOnlyHttpTransportCandidate. Its header expressly declares no HTTP implementation/credential loader and no review acceptance. The wrapper tracks correlation IDs and possible dispatch, but accepts an arbitrary injected capability with only a relative path. It returns a parsed body as the same acknowledgment and therefore supplies no independently observable header-versus-complete-body receipt. It has no exact scheme/host/port/redirect/content-length enforcement, bounded streaming decoder or accepted live V5.3 bridge. It cannot be reused unchanged as an accepted real transport.
+
+The frozen synthetic_core_candidate/src/external_injection_candidate.ts accepts domain INJECTED_FAKE_HTTP. src/response_boundary.ts produces IMMUTABLE_OFFLINE_CONTROL envelope evidence. Its diagnostic states are useful local validation records. Renaming either origin to real-provider execution would invalidate provenance. No reviewed current live adapter was found in this source lineage. Historical complete responses show that earlier authorized requests were acknowledged; missing original paid HTTP ledgers prevent reconstructing a complete original launcher/lock chain.
+
+A separately versioned real adapter can reuse the timeout/state concepts and feed a capture into the frozen validator through the detached bridge described in PROPOSED_TRANSPORT_CONTRACT.md. It must retain its own actual provider ledger and must never send a second request during validator replay. It can be developed outside the frozen controller source. This package specifies the boundary only.

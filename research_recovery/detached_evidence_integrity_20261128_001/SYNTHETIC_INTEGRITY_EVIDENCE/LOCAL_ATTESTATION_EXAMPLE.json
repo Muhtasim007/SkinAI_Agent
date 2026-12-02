@@ -1,0 +1,15 @@
+{
+  "anchor": {
+    "version": "LOCAL_CAPTURE_ATTESTATION_V1",
+    "origin": "TRUSTED_LOCAL_RECORDER",
+    "providerAuthenticated": false,
+    "challenge": "2bc1103860c3c8b16361e4b48d3d9efda1dd9dbd99bd30c0e09d17ae20a65319",
+    "chainHead": "1c1e94928e4c7a29c8b1d5d95a89fce4b37253be29b3dc3564fe16fc9ec05a65",
+    "eventCount": 8,
+    "contextSha256": "3a140c8c16539c7a84eb247a1537468ed89232aaf2c4e992f0f99b58b8c792a3",
+    "captureClaim": "PROJECTION_AND_CAPTURE_METADATA_ONLY_NO_RESPONSE_BYTE_COMMITMENT",
+    "signature": "4FsQsfk338Bi1RFfri+juO4CkMp10Ie9R+3kI9QRjfQ9/YTxwMi9L9Ot62LElq+PsmQU9R45jPH3D5rO15ZtAA=="
+  },
+  "recorderPublicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA5WGyF2EUwDDCVe+dVy7Y8m8SGWv6Ds9kjmT0lMxNgao=\n-----END PUBLIC KEY-----\n",
+  "scope": "SYNTHETIC_RECORDER_KEY_NOT_HUMAN_ACCEPTANCE"
+}

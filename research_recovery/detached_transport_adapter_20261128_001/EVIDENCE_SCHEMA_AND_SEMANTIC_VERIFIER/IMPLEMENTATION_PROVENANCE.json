@@ -1,0 +1,19 @@
+{
+  "adapterSha256": "954b0a0a4bb41c23be29190cc1b985aff8cda4c9ea3b3703d59c70e31f6c1100",
+  "schemaFile": "CANARY_EVENT_V2.schema.json",
+  "verifierFile": "adapter/src/evidence.ts",
+  "verifierSha256": "798eb74b1459645e49642c2d1feba9ad4de606ef25fa771811397090ae228e42",
+  "schemaChanges": [
+    "NONE origin and null expectedModel before gate",
+    "separate local replay and transport origins",
+    "billing null until independent reconciliation",
+    "authorization signature and payload verification separate from shape validation"
+  ],
+  "dependencies": {
+    "bun": "1.3.14",
+    "typescript": "5.9.2",
+    "bunTypes": "1.4.0"
+  },
+  "genuineHumanApprovalsGenerated": 0,
+  "applicationRuntimeModified": false
+}

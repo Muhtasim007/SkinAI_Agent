@@ -1,0 +1,131 @@
+--- baseline/synthetic_core_candidate/src/external_injection_candidate.ts
++++ corrective/synthetic_core_candidate/src/external_injection_candidate.ts
+@@ -14,12 +14,14 @@
+ type PairInput = {
+   capability: {domain:'INJECTED_FAKE_HTTP', execute:FakeHttp},
+   publicTask:Task, shared:Conf, provisionalModel:string,
+-  stagePorts:Record<Arm,Port>
++  order:readonly [Arm,Arm], stagePorts:Record<Arm,Port>
+ };
+ 
+ /** Only the injected offline HTTP interface is implemented in this candidate. */
+ export function buildExternallyInjectedPairCandidate(input:PairInput) {
+   verifySources();
++  if (!Array.isArray(input.order) || input.order.length!==2 || new Set(input.order).size!==2 || !input.order.every(x=>x==='C_STAR'||x==='D')) throw Error('PAIR_ORDER_REQUIRED');
++  const order=[...input.order];
+   const {C_STAR:c,D:d}=input.stagePorts;
+   const task=PublicTask.parse(input.publicTask);
+   const config=Config.parse(input.shared);
+@@ -57,6 +59,7 @@
+   let running=false;
+   async function runArm(arm:Arm,testHooks?:Hooks) {
+     if(stopped||running||started.has(arm))throw Error('PAIR_STOPPED_OR_ALREADY_STARTED');
++    if (arm!==order[started.size]) throw Error('PAIR_ORDER_VIOLATION');
+     running=true;
+     started.add(arm);
+     dispositions[arm]='IN_FLIGHT';
+@@ -74,7 +77,9 @@
+       throw error;
+     } finally {running=false;}
+   }
+-  return {C_STAR:arms.C_STAR.session,D:arms.D.session,runArm,
++  return {runArm,
++    sessionStatus:(arm:Arm)=>arms[arm].session.status(),
++    sessionKind:(arm:Arm)=>arms[arm].session.constructor.name,
+     schedule:()=>({...dispositions}),
+     evidence:(arm:Arm)=>arms[arm].boundary.diagnostics(),
+     reservation:(arm:Arm)=>arms[arm].meter.checkpoint(),
+--- baseline/tests/integration.ts
++++ corrective/tests/integration.ts
+@@ -36,19 +36,19 @@
+  const config=sharedConfig(catalog()),backend=new IsolatedNativeMappedStagePort(join(dir,'state'),row,catalog(),task(),'NONE',new FixtureClock());
+  return backend;
+ }
+-function pairFor(bodies:any[], http:FakeHttp=fake(bodies)){
++function pairFor(bodies:any[], http:FakeHttp=fake(bodies), first: 'C_STAR'|'D'='C_STAR'){
+  const c=makePort('C*'),d=makePort('D');
+  const build=(stagePorts:{C_STAR:typeof c,D:typeof d},publicTask=task())=>buildExternallyInjectedPairCandidate({
+-   stagePorts,publicTask,shared:sharedConfig(catalog()),provisionalModel:policy.expectedModel,
++   stagePorts,publicTask,shared:sharedConfig(catalog()),provisionalModel:policy.expectedModel, order:first==='D'?['D','C_STAR']:['C_STAR','D'],
+    capability:{domain:'INJECTED_FAKE_HTTP',execute:http}
+  });
+  return {pair:build({C_STAR:c,D:d}),c,d,build};
+ }
+ function unit(arm:'C*'|'D',bodies:any[]){
+- const {pair,c,d}=pairFor(bodies);
++ const {pair,c,d}=pairFor(bodies, fake(bodies), arm==='D'?'D':'C_STAR');
+  const key:'C_STAR'|'D'=arm==='D'?'D':'C_STAR';
+- assert(pair[key] instanceof ResponsesSessionCandidate);
+- return {pair,key,backend:arm==='D'?d:c,adapter:pair[key],
++ assert.equal(pair.sessionKind(key),'ResponsesSessionCandidate');
++ return {pair,key,backend:arm==='D'?d:c,adapter:{lastEvidence:()=>pair.sessionStatus(key).lastDispatchEvidence},
+    boundary:{snapshot:()=>pair.evidence(key).last,diagnostics:()=>pair.evidence(key)}};
+ }
+ async function core(u:ReturnType<typeof unit>,hooks?:any){
+@@ -136,13 +136,13 @@
+   const o=await pair.runArm(arm);
+   assert.equal(o.status,'COMPLETED');assert.equal(pair.evidence(arm).fakeHttpAttempts,3);
+   assert.equal(o.persistedProposalCount,1); assert.equal(o.cartBeforeHash,o.cartAfterHash);
+-  assert.equal(pair[arm].realExecutionEnabled,false);
++  assert.equal(pair.sessionStatus(arm).realProviderRequests,0);
+   observations.push(o);
+   const trace={arm,origin:'INJECTED_FAKE_HTTP',session:'controller_session_v5_3',source:o.sourceHash,
+     status:o.status,events:o.events.map((event:any)=>event.kind),boundary:pair.evidence(arm),
+     eligible:o.eligible,attempted:o.attempted.map((x:any)=>x.name),blocked:o.blocked.map((x:any)=>x.reason),
+-    sessionEvents:pair[arm].status().audit.map((x:any)=>x.event),
+-    settings:pair[arm].status().audit.filter((x:any)=>x.requestSettings).map((x:any)=>x.requestSettings),
++    sessionEvents:pair.sessionStatus(arm).audit.map((x:any)=>x.event),
++    settings:pair.sessionStatus(arm).audit.filter((x:any)=>x.requestSettings).map((x:any)=>x.requestSettings),
+     reservation:pair.reservation(arm),releaseBinding:o.releaseDecision.binding,
+     cartBefore:o.cartBeforeHash,cartAfter:o.cartAfterHash,receiptCount:o.receipts.length,
+     providerUsage:o.actualProviderUsage,billing:o.actualProviderBilling};
+@@ -192,10 +192,16 @@
+   if(++count===2)sawReplay=request.input.some((item:any)=>item.encrypted_content===marker)
+     &&request.input.some((item:any)=>item.type==='function_call_output'&&item.call_id==='search');
+   return reply(request,signal);
+- });
++ },'D');
+  const o=await pair.runArm('D');
+  assert.equal(o.status,'COMPLETED');assert(sawReplay);
+- assert(!JSON.stringify([o,pair.D.status(),pair.evidence('D'),pair.reservation('D')]).includes(marker));
++ assert(!JSON.stringify([o,pair.sessionStatus('D'),pair.evidence('D'),pair.reservation('D')]).includes(marker));
++});
++test('pair session cannot be accessed or started outside assigned order',true,async()=>{
++ const {pair}=pairFor(sequence());
++ assert.equal((pair as any).C_STAR,undefined);assert.equal((pair as any).D,undefined);
++ await assert.rejects(pair.runArm('D'),/PAIR_ORDER_VIOLATION/);
++ assert.deepEqual(pair.schedule(),{C_STAR:'UNATTEMPTED',D:'UNATTEMPTED'});
+ });
+ const results=[];
+ for(const t of tests){const start=performance.now();try{await t.run();results.push({name:t.name,negative:t.negative,status:'PASS',elapsedMs:performance.now()-start});}
+--- baseline/tests/connection.ts
++++ corrective/tests/connection.ts
+@@ -16,6 +16,6 @@
+  return new IsolatedNativeMappedStagePort(join(dir,'state'),row,[],task,'NONE',new FixtureClock());
+ }
+ const capability={domain:'INJECTED_FAKE_HTTP' as const,capabilityClass:'EXTERNALLY_PROVISIONED_NOT_FROM_JSON' as const,execute:async():Promise<never>=>{throw Error('unused during constructor check')}};
+-const pair=buildExternallyInjectedPairCandidate({capability,publicTask:task,shared,provisionalModel:'gpt-fixture',stagePorts:{C_STAR:port('C*'),D:port('D')}});
+-for(const adapter of [pair.C_STAR,pair.D])assert.ok(adapter instanceof ResponsesSessionCandidate,'External pair selected a session outside V5.3');
++const pair=buildExternallyInjectedPairCandidate({capability,publicTask:task,shared,provisionalModel:'gpt-fixture',order:['C_STAR','D'],stagePorts:{C_STAR:port('C*'),D:port('D')}});
++for(const arm of ['C_STAR','D'] as const)assert.equal(pair.sessionKind(arm),'ResponsesSessionCandidate');
+ console.log('Both external pair sessions resolve to the pinned V5.3 class');
+--- baseline/RUNNER_SOURCE_BINDING.json
++++ corrective/RUNNER_SOURCE_BINDING.json
+@@ -1,7 +1,7 @@
+ {
+   "mode": "DEVELOPMENT_OFFLINE",
+   "originalCoreSha256": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+-  "runnerSourceSha256": "5247badf19bd4b8777318c6bf238e129675b32095cdba5b5d5b9a2fbb43cc7cc",
++  "runnerSourceSha256": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf",
+   "entries": [
+     {
+       "path": "src/controller_session_v5_3.ts",
+@@ -2497,7 +2497,7 @@
+     },
+     {
+       "path": "synthetic_core_candidate/src/external_injection_candidate.ts",
+-      "sha256": "986768320ee3c16b90de7368686dc6dc608567540f5687894d84768cb4c00bf7"
++      "sha256": "59c2c38ac4ae84fc85f2d77cfc90eb1707d8007e447b16daebdaade90643baf5"
+     },
+     {
+       "path": "synthetic_core_candidate/src/isolation-probe.ts",

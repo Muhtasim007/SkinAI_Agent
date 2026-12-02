@@ -1,0 +1,7 @@
+# Final deadline evidence · 28 November 2026
+
+Both requested late-completion scenarios were demonstrated through actual C*/D runArm execution in both assigned orders. The fake HTTP operation resolves after stop, or an acknowledged response's pending body read resolves after stop. Six immediate/after snapshots match exactly, including observation, authoritative boundary/release evidence, session, reservations, schedule and persistent file hashes. A pending proposal remains present in both pending-before-timeout cases. Late actionable responses execute no extra tool, create no duplicate proposal, issue no extra dispatch and cannot run the sibling arm.
+
+Final focused controls pass12/12. Existing corrective regression suite passes60/60, with53 negative controls. Strict typecheck passes. Initial harness reporting and typing failures are retained. No application correction was required. Exact runtime digest remains 26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf.
+
+Technical recommendation is PASS within the documented trusted offline filesystem scope. The deadline is cooperative. Synchronous validation can cross the nominal2000ms limit and complete; the slow-tool control fails at the next loop check. A hard complete-row wall-clock guarantee is NOT ESTABLISHED. Source and security acceptance require attributable owners. PILOT_READY=false, confirmatory_authorized=false and canary_authorized=false. The highest-priority next action is accountable source/security review of this exact digest and its explicitly bounded deadline semantics.

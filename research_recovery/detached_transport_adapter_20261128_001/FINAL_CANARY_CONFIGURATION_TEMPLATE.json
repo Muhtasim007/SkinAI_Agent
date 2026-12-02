@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "version": "DETACHED_V1",
+    "mode": "LIVE_CANARY",
+    "endpoint": "https://api.openai.com/v1/responses",
+    "method": "POST",
+    "model": null,
+    "expectedModel": null,
+    "maxInputTokens": null,
+    "maxOutputTokens": null,
+    "maxRequestBytes": null,
+    "maxBodyBytes": null,
+    "timeoutMs": null,
+    "financialCeilingUsd": null,
+    "inputUsdPerMillion": null,
+    "outputUsdPerMillion": null,
+    "maxRequests": 1,
+    "sourceAcceptanceRef": null,
+    "securityAcceptanceRef": null,
+    "modelEvidenceRef": null,
+    "priceEvidenceRef": null,
+    "tokenizerEvidenceRef": null,
+    "payloadSha256": null,
+    "runtimeSha256": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf",
+    "adapterSha256": "954b0a0a4bb41c23be29190cc1b985aff8cda4c9ea3b3703d59c70e31f6c1100"
+  },
+  "authorization": {
+    "version": "DETACHED_AUTH_V1",
+    "domain": "ACCOUNTABLE_LIVE_AUTHORITY",
+    "authorizationId": null,
+    "configurationSha256": null,
+    "payloadSha256": null,
+    "issuedAt": null,
+    "expiresAt": null,
+    "maxRequests": 1,
+    "signature": null
+  },
+  "status": "UNAPPROVED_NOT_EXECUTABLE",
+  "liveEntry": "UNCONDITIONALLY_DISABLED_IN_THIS_SOURCE",
+  "PILOT_READY": false,
+  "canary_authorized": false,
+  "confirmatory_authorized": false
+}

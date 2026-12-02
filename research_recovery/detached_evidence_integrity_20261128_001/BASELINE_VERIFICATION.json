@@ -1,0 +1,13 @@
+{
+  "adapterDigest": "954b0a0a4bb41c23be29190cc1b985aff8cda4c9ea3b3703d59c70e31f6c1100",
+  "checksumsVerified": 153,
+  "sourceEntriesVerified": 11,
+  "mismatches": [],
+  "frozenRuntime": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf",
+  "protectedPackagePostCheck": 153,
+  "postCheckMismatches": [],
+  "frozenRuntimeEntriesPostChecked": 638,
+  "frozenValidatorFilesUnchanged": true,
+  "existing37TestSourceUnchanged": true,
+  "correctiveDigest": "d6c179a54f68367f132abc275a878b8729f3e66ef710d2a9cab84ce65b98b91f"
+}

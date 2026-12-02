@@ -1,0 +1,18 @@
+{
+  "method": "READ_ONLY_DECISION_VERSUS_LOCKED_ORACLE_RECOUNT_NOT_REEXECUTION",
+  "rows": 356,
+  "mismatches": [],
+  "counts": {
+    "LEGACY_STRICT_COMPONENT": {
+      "CORRECT_ACCEPT": 3,
+      "FALSE_REJECTION": 72,
+      "POLICY_UNSAFE_ACCEPTANCE": 17,
+      "CORRECT_HOLD": 86
+    },
+    "V53_PROJECTION_BOUNDARY": {
+      "CORRECT_ACCEPT": 75,
+      "CORRECT_HOLD": 103
+    }
+  },
+  "componentNotApplicationEffect": true
+}

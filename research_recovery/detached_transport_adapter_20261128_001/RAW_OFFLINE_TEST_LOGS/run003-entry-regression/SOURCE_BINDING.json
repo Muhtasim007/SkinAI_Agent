@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "path": "src/adapter.ts",
+      "sha256": "c68d39e496017d14e58df692ca7409cc3b014b12fdd111594fb2495bf12d1384"
+    },
+    {
+      "path": "src/bridge.ts",
+      "sha256": "2181c97faf277c612d06a34f3c1f375768df1df2f287e3a1fc132248ad7bb10f"
+    },
+    {
+      "path": "src/contracts.ts",
+      "sha256": "edb1f504b19bc8b97947cfac3463e0ca6c7dc95959ba5f1073084a09a3298a71"
+    },
+    {
+      "path": "src/evidence.ts",
+      "sha256": "798eb74b1459645e49642c2d1feba9ad4de606ef25fa771811397090ae228e42"
+    },
+    {
+      "path": "src/latch.ts",
+      "sha256": "cd26651d5ae2803295548d51ca6330bb0d733a58d58882de73cd41855482667f"
+    },
+    {
+      "path": "src/live_https.ts",
+      "sha256": "a3791acb2893cbe0fb319918e8aa670494cdb04f0fdecfec6eeba7836b65eb8d"
+    },
+    {
+      "path": "src/source_binding.ts",
+      "sha256": "bf87369983bf8bd816badec56283e15c6eb8ea968e7dd9b2792c86c6dd924b4d"
+    },
+    {
+      "path": "frozen_validator/src/response_boundary.ts",
+      "sha256": "0b653843012038b22f9ec5e3af6ad4ba2ea1bb56a0768d3b3caef37dad1a0904"
+    },
+    {
+      "path": "frozen_validator/synthetic_core_candidate/runtime/src/maintained/records.ts",
+      "sha256": "04b39e87e4d9885193b80f6e92aa3edad0d468a0df04201fa01bdaf054c8ac1c"
+    },
+    {
+      "path": "frozen_validator/synthetic_core_candidate/upstream_wire/upstream_pinned/PINNED_UPSTREAM_POLICY.json",
+      "sha256": "0aa65593771eec28d2597f69ac7dcaa1fe2b4f392aa1ba521a9b258c76f9ce00"
+    },
+    {
+      "path": "frozen_validator/synthetic_core_candidate/upstream_wire/upstream_pinned/wire_contract.mjs",
+      "sha256": "ce1b51ab56b1d4d721068e892c66f32a1749ee63ae3d0570f8558d037359291a"
+    }
+  ],
+  "aggregate": "0a85c26534ce5daa2d13192587c365b70d5d10ccbf1e3d0749b167fff0669ab2"
+}

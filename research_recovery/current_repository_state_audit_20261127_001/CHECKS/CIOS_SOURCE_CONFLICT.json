@@ -1,0 +1,41 @@
+{
+  "status": "BLOCKED_SELECTED_VERSION_BINDING",
+  "notebook": "Downloads/Thesis/Skin papers/Acne New papers/Acne code/ENSEMBLE_84_59.ipynb",
+  "sha256": "ca828914a8aa9093a56d143adf63db4da74d096032485b9d70f3ca2632fb898e",
+  "anchors": [
+    {
+      "cellIndex": 1,
+      "sourceLines": [
+        565,
+        571
+      ]
+    },
+    {
+      "cellIndex": 2,
+      "sourceLines": [
+        77,
+        86
+      ]
+    }
+  ],
+  "observedSourceBands": [
+    "<=5",
+    "6-20",
+    "21-50",
+    ">50"
+  ],
+  "latestManuscriptBands": [
+    "0-4",
+    "5-19",
+    "20-49",
+    ">=50"
+  ],
+  "boundaryCountsWithDisagreement": [
+    5,
+    20,
+    50
+  ],
+  "notebookExecuted": false,
+  "selectionNotChanged": true,
+  "CGHAFSubstituted": false
+}

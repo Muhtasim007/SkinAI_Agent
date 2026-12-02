@@ -1,0 +1,21 @@
+{
+  "offlineTechnicalRecommendation": "PASS_BOUNDED_COOPERATIVE_DEADLINE",
+  "sourceDigest": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf",
+  "sourceOwnerAccepted": false,
+  "securityOwnerAccepted": false,
+  "PILOT_READY": false,
+  "confirmatory_authorized": false,
+  "canary_authorized": false,
+  "providerCandidate": "OpenAI historical evidence",
+  "selectedModel": null,
+  "financialCeilingUsd": null,
+  "requirements": [
+    "accountable source/security acceptance of exact digest and scope",
+    "separately reviewed real transport and execution isolation",
+    "explicit provider/model/settings and identity policy",
+    "approved current price evidence and financial/call/token caps",
+    "explicit dated scoped authorization before any request",
+    "artifact/ledger and no-retry uncertain-dispatch stop conditions"
+  ],
+  "historicalPaidLedgerRecovered": false
+}

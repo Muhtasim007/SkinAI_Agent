@@ -1,0 +1,6 @@
+tests/deadline.ts(76,54): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Arm'.
+tests/deadline.ts(78,31): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Arm'.
+tests/deadline.ts(78,97): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Arm'.
+tests/deadline.ts(79,34): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Arm'.
+tests/deadline.ts(80,84): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Arm'.
+tests/deadline.ts(80,118): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Arm'.

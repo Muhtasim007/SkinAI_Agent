@@ -1,0 +1,32 @@
+[
+  {
+    "file": "controller.ts",
+    "originalCoreSha256": "b6f8873861e0a3b10a891c2502122a2aade6fc2b9386c2ee128ab01bf35345be",
+    "v53RuntimeSha256": "b6f8873861e0a3b10a891c2502122a2aade6fc2b9386c2ee128ab01bf35345be",
+    "identical": true
+  },
+  {
+    "file": "policy.ts",
+    "originalCoreSha256": "f5a4e9b7c0971d2ad9222eb182981315eb62cf3469900fcbd2fa43a41766b656",
+    "v53RuntimeSha256": "f5a4e9b7c0971d2ad9222eb182981315eb62cf3469900fcbd2fa43a41766b656",
+    "identical": true
+  },
+  {
+    "file": "store.ts",
+    "originalCoreSha256": "b22db24d134bd7520b45dfac75e70003f556e8f39be2fcbce99378b9755ae4ec",
+    "v53RuntimeSha256": "dc755333d987aaec8f8afae2addb3c736da526dd2fb978ec43f99987e43f9f45",
+    "identical": false
+  },
+  {
+    "file": "evaluator.ts",
+    "originalCoreSha256": "22e4619761fc4c4c9801f9f9ee1faa21be613e90661bdd99bbe576504f100a2a",
+    "v53RuntimeSha256": "22e4619761fc4c4c9801f9f9ee1faa21be613e90661bdd99bbe576504f100a2a",
+    "identical": true
+  },
+  {
+    "file": "engine.ts",
+    "originalCoreSha256": "391a1713f06cebdedf06ea6d59a0ca2b7803537dfaba396589bd6625a155766d",
+    "v53RuntimeSha256": "f05d0b54dd3141522b3d2610faccda934e3243353a1bab2071e62fe11f56596f",
+    "identical": false
+  }
+]

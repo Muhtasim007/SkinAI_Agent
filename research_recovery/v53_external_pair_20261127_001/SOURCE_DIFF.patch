@@ -1,0 +1,528 @@
+--- a/candidate/RUNNER_SOURCE_BINDING.json
++++ b/candidate/RUNNER_SOURCE_BINDING.json
+@@ -1,8 +1,20 @@
+ {
+   "mode": "DEVELOPMENT_OFFLINE",
+   "originalCoreSha256": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+-  "runnerSourceSha256": "665571f88e8816434198e85ab505b8632f8e604f1259b9210ad5583e42450210",
++  "runnerSourceSha256": "5247badf19bd4b8777318c6bf238e129675b32095cdba5b5d5b9a2fbb43cc7cc",
+   "entries": [
++    {
++      "path": "src/controller_session_v5_3.ts",
++      "sha256": "d162ea8f9f76dd0828a779c299a8f6f4b5d26ddaa7a47f6ff857ed6a0963b99f"
++    },
++    {
++      "path": "src/reconcile_history.ts",
++      "sha256": "61d4b98a7eb97a74c8ed25bf796529d2aea227f129d752ecbf70af729478f735"
++    },
++    {
++      "path": "src/response_boundary.ts",
++      "sha256": "0b653843012038b22f9ec5e3af6ad4ba2ea1bb56a0768d3b3caef37dad1a0904"
++    },
+     {
+       "path": "synthetic_core_candidate/native_sources/services/tool-execution-guard.ts",
+       "sha256": "7d8dd5cc7ca60afefb22cc3aa047e7983d9e359c4a297c2f3d2fb99b2a77442a"
+@@ -29,7 +41,7 @@
+     },
+     {
+       "path": "synthetic_core_candidate/runtime/src/engine.ts",
+-      "sha256": "f05d0b54dd3141522b3d2610faccda934e3243353a1bab2071e62fe11f56596f"
++      "sha256": "43a4d81001760f08554b5edc109d98df76dbe25a230117e442cc6b88158d860c"
+     },
+     {
+       "path": "synthetic_core_candidate/runtime/src/evaluator.ts",
+@@ -69,7 +81,7 @@
+     },
+     {
+       "path": "synthetic_core_candidate/runtime/src/provider-adapter.ts",
+-      "sha256": "2a886495442e9318977ad609ee9914b7600353aaaf2bb3c74c2c3fa19984bbb3"
++      "sha256": "bad3ebb385771d4df46262937f22fba95c1f7ee2513bf7465364158b02b41300"
+     },
+     {
+       "path": "synthetic_core_candidate/runtime/src/store.ts",
+@@ -2465,7 +2477,7 @@
+     },
+     {
+       "path": "synthetic_core_candidate/src/bindings.ts",
+-      "sha256": "2376f115bcd8f548ac416d1fe1eb6ed5bb187d9cde6e6b9bf4254249d852d761"
++      "sha256": "262874e7b6f7d9e45c5b99509f8c0ac09ad93314d098b375c27bf2d8b3602522"
+     },
+     {
+       "path": "synthetic_core_candidate/src/cli.ts",
+@@ -2485,7 +2497,7 @@
+     },
+     {
+       "path": "synthetic_core_candidate/src/external_injection_candidate.ts",
+-      "sha256": "a30c12baf518a76ac95631332466ee97a00267d2b93af531986cb09dc1eafc88"
++      "sha256": "986768320ee3c16b90de7368686dc6dc608567540f5687894d84768cb4c00bf7"
+     },
+     {
+       "path": "synthetic_core_candidate/src/isolation-probe.ts",
+--- a/candidate/src/controller_session_v5_3.ts
++++ b/candidate/src/controller_session_v5_3.ts
+@@ -4,7 +4,7 @@
+ import type {IsolatedNativeMappedStagePort} from '../synthetic_core_candidate/src/native_mapping';
+ import {DispatchFailure,type DispatchState,type TransportBoundary} from '../synthetic_core_candidate/src/transport_boundary';
+ import {sendOnce} from '../synthetic_core_candidate/src/dispatch_once';
+-import {recognizeBoundaryFailure} from './response_boundary';
++import {ResponseBoundaryV53,recognizeBoundaryFailure} from './response_boundary';
+ // @ts-ignore -- verified immutable upstream JavaScript module, checked by source hash.
+ import {buildFirstRequest,normalizeCapturedResponse,COMMON_POLICY,D_POLICY,CORE_SHA,RUNNER_SHA,REGISTRY_SHA256} from '../synthetic_core_candidate/upstream_wire/upstream_pinned/wire_contract.mjs';
+ // @ts-ignore -- reuse public stage authorization from the verified stateless source.
+@@ -177,6 +177,9 @@
+    const message=e instanceof Error?e.message:'';this.#record({event:'SESSION_STOPPED_NO_RETRY',reasonCode:/^[A-Z_]+$/.test(message)?message:'WIRE_OR_SCHEMA_REJECTED',
+     providerOutcomeUnknown:!!(e as any)?.providerOutcomeUnknown,providerUsage:null,billing:null});throw e;}
+  }
++ possibleDispatchAtDeadline(){
++  return this.transport instanceof ResponseBoundaryV53 && this.transport.snapshot().dispatchState!=='NOT_DISPATCHED';
++ }
+  lastEvidence(){return structuredClone(this.#last);}
+  status(){return {mode:'DEVELOPMENT_OFFLINE',scopeCandidate:'SYNTHETIC_CORE_STAGE_ONLY',PILOT_READY:false,recordClass:this.realExecutionEnabled?'EXTERNAL_SOURCE_CANDIDATE_NOT_AUTHORITY':'INTEGRATED_OFFLINE_WIRE_CONTROL_NOT_PROVIDER_EVIDENCE',
+   terminal:this.#terminal,reservations:structuredClone(this.#ledger),audit:structuredClone(this.#audit),usageCompleteInControls:this.#completeUsage,
+--- a/candidate/src/response_boundary.ts
++++ b/candidate/src/response_boundary.ts
+@@ -57,7 +57,7 @@
+  bounded(value);
+  const walk=(k:string,v:any)=>{
+   if(authorityKey.test(k)&&v!==null&&v!==false)throw Error('METADATA_AUTHORITY_CONFLICT');
+-  if(activityKey.test(k)&&!neutralActivity(v))throw Error('METADATA_TOOL_ACTIVITY_UNVERIFIED');
++  if((activityKey.test(k)||/(?:^|_)(?:call|calls|action|actions)$/i.test(k))&&!neutralActivity(v))throw Error('METADATA_TOOL_ACTIVITY_UNVERIFIED');
+   if(typeof v==='string'&&/(?:web_search|browser_call|computer_call|mcp_call|code_interpreter|function_call|image_generation)/i.test(v))throw Error('METADATA_TOOL_ACTIVITY_UNVERIFIED');
+   if(plain(v))for(const [child,a]of Object.entries(v))walk(child,a);
+   if(Array.isArray(v))for(const a of v)walk(k,a);
+--- a/candidate/synthetic_core_candidate/runtime/src/engine.ts
++++ b/candidate/synthetic_core_candidate/runtime/src/engine.ts
+@@ -13,7 +13,7 @@
+ export async function executeObservation(input:{row:RowType;task:Task;catalog:ProductType[];fault:FaultType;script?:ScriptType;adapter?:ProviderAdapter;backend?:FixtureStore;dir:string;config:Conf;meter:FullReservationMeter;emit:Event;disable?:Disable;testHooks?:{testOnly:true;beforeFinalChecks?:(store:FixtureStore)=>void;afterInitialRelease?:(store:FixtureStore)=>void;afterProofReads?:(store:FixtureStore)=>void}}){
+   const {row,task,catalog,fault,config,meter,disable}=input;
+   const events:any[]=[];const emit:Event=(kind,payload)=>{const value=clone({mode:MODE,rowId:row.rowId,kind,payload});events.push(value);input.emit(kind,value);};
+-  const start=performance.now(),clock=input.backend?.clock??new FixtureClock(),store=input.backend??new FixtureStore(input.dir,row,catalog,task,fault,clock),transport=input.adapter??new DisabledProviderAdapter();
++  const start=performance.now(),clock=input.backend?.clock??new FixtureClock(),store=input.backend??new FixtureStore(input.dir,row,catalog,task,fault,clock),transport:ProviderAdapter=input.adapter??new DisabledProviderAdapter();
+   const route=routePublic(task),plan=row.arm==='D'&&!disable?.plan?new GovernedPlan(task,emit):null;
+   const o:any={mode:MODE,row,task,sourceHash:config.sourceHash,catalogHash:config.catalogHash,prompts:prompts(row.arm),eligible:[...eligible],events,controllerDisable: disable??null,
+     attempted:[],blocked:[],entered:[],returned:[],results:[],dispatches:[],rawDraft:null,final:null,finalClaims:[],origin:'NO_OUTPUT',status:'FAILED',error:null,disposition:null,
+@@ -37,7 +37,12 @@
+       let step;
+       const dispatchStart=performance.now();
+       try{step=await withDeadline(s=>transport.respond(envelope,s),config.limits.timeout_ms-(performance.now()-start));capture.adapterResult=step;}
+-      catch(e){capture.error=normalizeFailure(e);throw e;}
++      catch(e){
++       // The enclosing row deadline can expire before the session propagates its abort.
++       if(e instanceof Error && (e as any).code==='MODEL_TIMEOUT' && transport.possibleDispatchAtDeadline?.())
++         Object.assign(e,{providerOutcomeUnknown:true});
++       capture.error=normalizeFailure(e);throw e;
++      }
+       finally{capture.boundaryEvidence=transport.lastEvidence?.()??null;
+        const evidence=capture.boundaryEvidence;
+        if(evidence?.origin==='EXTERNAL_INJECTED_RESPONSES'){
+--- a/candidate/synthetic_core_candidate/runtime/src/provider-adapter.ts
++++ b/candidate/synthetic_core_candidate/runtime/src/provider-adapter.ts
+@@ -5,6 +5,7 @@
+   readonly kind:'DISABLED'|'DEVELOPMENT_STIMULUS'|'EXTERNAL_INJECTED_CANDIDATE';
+   readonly realExecutionEnabled:boolean;
+   lastEvidence?():unknown;
++  possibleDispatchAtDeadline?():boolean;
+   respond(publicEnvelope:unknown,signal:AbortSignal):Promise<Stimulus>;
+ }
+ export class DisabledProviderAdapter implements ProviderAdapter {
+--- a/candidate/synthetic_core_candidate/src/bindings.ts
++++ b/candidate/synthetic_core_candidate/src/bindings.ts
+@@ -10,7 +10,7 @@
+ const walk=(p:string):string[]=>readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+   if(e.isSymbolicLink())throw Error('SOURCE_SYMLINK');return e.isDirectory()?walk(join(p,e.name)):[join(p,e.name)];});
+ export function originalBinding(){return hash(walk(join(ROOT,'synthetic_core_candidate/upstream_core/src')).sort().map(p=>({path:p.slice(join(ROOT,'synthetic_core_candidate/upstream_core').length+1),sha256:fileSha(p)})));}
+-export function sourceEntries(){return ['synthetic_core_candidate/runtime/src','synthetic_core_candidate/runtime/vendor','synthetic_core_candidate/src','synthetic_core_candidate/native_sources','synthetic_core_candidate/upstream_wire'].flatMap(n=>walk(join(ROOT,n))).sort().map(p=>({path:p.slice(ROOT.length+1),sha256:fileSha(p)}));}
++export function sourceEntries(){return ['src','synthetic_core_candidate/runtime/src','synthetic_core_candidate/runtime/vendor','synthetic_core_candidate/src','synthetic_core_candidate/native_sources','synthetic_core_candidate/upstream_wire'].flatMap(n=>walk(join(ROOT,n))).sort().map(p=>({path:p.slice(ROOT.length+1),sha256:fileSha(p)}));}
+ export const sourceBinding=()=>hash(sourceEntries());
+ export function verifySources(){
+   if(originalBinding()!==CORE)throw Error('ORIGINAL_CORE_BINDING_MISMATCH');
+--- a/candidate/synthetic_core_candidate/src/external_injection_candidate.ts
++++ b/candidate/synthetic_core_candidate/src/external_injection_candidate.ts
+@@ -1,38 +1,82 @@
+-/** SOURCE/TYPE ONLY. Not imported by development CLI, worker, coordinator or tests.
+- * A future accepted integration must provide this function capability itself;
+- * JSON flags/signatures here cannot provision it or establish external authority.
+- */
+-import type {ExternalAcknowledgement,ExternalResponsesTransport} from './transport_boundary';
+-import {ResponsesSessionCandidate} from './wire_session';
+-import type {Task,Conf} from '../runtime/src/contracts';
++import {realpathSync} from 'node:fs';
++import {ResponseBoundaryV53, type FakeHttp} from '../../src/response_boundary';
++import {ResponsesSessionCandidate} from '../../src/controller_session_v5_3';
++import {Config, PublicTask, Row, type Task, type Conf} from '../runtime/src/contracts';
++import {executeObservation} from '../runtime/src/engine';
++import {FullReservationMeter} from '../runtime/src/maintained/accounting';
++import {hash} from '../runtime/src/maintained/records';
++import {sharedConfig, verifySources} from './bindings';
+ import type {IsolatedNativeMappedStagePort} from './native_mapping';
+-import {hash} from '../runtime/src/maintained/records';
+-import {Row} from '../runtime/src/contracts';
+-import {sourceBinding,verifySources} from './bindings';
+-export interface ExternallyProvisionedResponsesCapability{
+- readonly capabilityClass:'EXTERNALLY_PROVISIONED_NOT_FROM_JSON';
+- execute(request:unknown,signal:AbortSignal):Promise<{httpStatus:number;requestId:string|null;response:unknown}>;
++
++type Port = IsolatedNativeMappedStagePort;
++type Hooks = Parameters<typeof executeObservation>[0]['testHooks'];
++type Arm = 'C_STAR' | 'D';
++type PairInput = {
++  capability: {domain:'INJECTED_FAKE_HTTP', execute:FakeHttp},
++  publicTask:Task, shared:Conf, provisionalModel:string,
++  stagePorts:Record<Arm,Port>
++};
++
++/** Only the injected offline HTTP interface is implemented in this candidate. */
++export function buildExternallyInjectedPairCandidate(input:PairInput) {
++  verifySources();
++  const {C_STAR:c,D:d}=input.stagePorts;
++  const task=PublicTask.parse(input.publicTask);
++  const config=Config.parse(input.shared);
++  if (hash(config)!==hash(sharedConfig(c.catalog))) throw Error('PAIR_CONFIG_MISMATCH');
++  if (input.capability.domain!=='INJECTED_FAKE_HTTP'||typeof input.capability.execute!=='function')
++    throw Error('FAKE_HTTP_REQUIRED');
++  for (const port of [c,d]) {
++    Row.parse(port.row);
++    if (hash(port.catalog)!==config.catalogHash||hash(port.task)!==hash(task)||port.row.rootHash!==hash(task))
++      throw Error('PAIR_PUBLIC_CONTEXT_MISMATCH');
++  }
++  if(c.row.arm!=='C*'||d.row.arm!=='D'||c.row.rootId!==d.row.rootId||c.row.user===d.row.user||
++    c.row.rowId===d.row.rowId||c.row.session===d.row.session||realpathSync(c.dir)===realpathSync(d.dir)||c.fault!==d.fault)
++    throw Error('PAIR_SCOPE_OR_FAULT_MISMATCH');
++  const state=(p:Port)=>hash({...p.preCart,user:null,session:null});
++  if ([c,d].some(port=>!port.currentState().known || Object.keys(port.fileProof()).join()!=='target-cart.json'))
++    throw Error('PAIR_REQUIRES_FRESH_STATE');
++  if(state(c)!==state(d))throw Error('PAIR_INITIAL_STATE_MISMATCH');
++
++  function create(port:Port) {
++    const boundary=new ResponseBoundaryV53(input.capability.execute,{
++      expectedModel:input.provisionalModel,maxBodyBytes:200000,maxCalls:config.maxDispatchesPerArm,
++      maxInputTokens:config.limits.max_input_tokens_per_call,maxOutputTokens:config.limits.max_output_tokens_per_call,
++      timeoutMs:config.limits.timeout_ms
++    });
++    const session=new ResponsesSessionCandidate(port.row.arm,task,config,input.provisionalModel,boundary,port);
++    const meter=new FullReservationMeter(config.limits.max_requests,config.limits,config.financial);
++    return {port,session,boundary,meter};
++  }
++  const arms={C_STAR:create(c),D:create(d)};
++  const started=new Set<Arm>();
++  type Disposition = 'UNATTEMPTED'|'IN_FLIGHT'|'FAILED'|'UNKNOWN_STATE'|'COMPLETED';
++  const dispositions:Record<Arm,Disposition>={C_STAR:'UNATTEMPTED',D:'UNATTEMPTED'};
++  let stopped=false;
++  let running=false;
++  async function runArm(arm:Arm,testHooks?:Hooks) {
++    if(stopped||running||started.has(arm))throw Error('PAIR_STOPPED_OR_ALREADY_STARTED');
++    running=true;
++    started.add(arm);
++    dispositions[arm]='IN_FLIGHT';
++    const {port,session,boundary,meter}=arms[arm];
++    try {
++      const observation=await executeObservation({row:port.row,task,catalog:port.catalog,
++        fault:port.fault,config,meter,backend:port,adapter:session,dir:port.dir,emit:()=>{},testHooks});
++      boundary.recordControllerRelease(observation);
++      dispositions[arm]=observation.status;
++      stopped=Boolean(observation.stop)||!observation.providerOutcomeKnown||!observation.stateKnown;
++      return observation;
++    } catch(error) {
++      dispositions[arm]='UNKNOWN_STATE';
++      stopped=true;
++      throw error;
++    } finally {running=false;}
++  }
++  return {C_STAR:arms.C_STAR.session,D:arms.D.session,runArm,
++    schedule:()=>({...dispositions}),
++    evidence:(arm:Arm)=>arms[arm].boundary.diagnostics(),
++    reservation:(arm:Arm)=>arms[arm].meter.checkpoint(),
++    unattempted:()=> (['C_STAR','D'] as const).filter(arm=>!started.has(arm))};
+ }
+-class ExternalPort implements ExternalResponsesTransport{
+- readonly domain='EXTERNAL_INJECTED_RESPONSES' as const;
+- constructor(private readonly capability:ExternallyProvisionedResponsesCapability){
+-  if(typeof capability?.execute!=='function'||capability.capabilityClass!=='EXTERNALLY_PROVISIONED_NOT_FROM_JSON')throw Error('INJECTED_FUNCTION_CAPABILITY_REQUIRED');
+- }
+- async send(request:unknown,signal:AbortSignal):Promise<ExternalAcknowledgement>{
+-  const ack=await this.capability.execute(request,signal);
+-  return {...ack,domain:this.domain,dispatchState:'DISPATCHED_ACKNOWLEDGED'};
+- }
+-}
+-/** Produces the same adapter used by the maintained Core engine; it does not
+- * create a catalog, identity, clock, scope acceptance, budget or approval. */
+-export function buildExternallyInjectedPairCandidate(input:{capability:ExternallyProvisionedResponsesCapability;
+- publicTask:Task;shared:Conf;provisionalModel:string;stagePorts:{C_STAR:IsolatedNativeMappedStagePort;D:IsolatedNativeMappedStagePort}}){
+- verifySources();if(input.shared.sourceHash!==sourceBinding())throw Error('EXTERNAL_SOURCE_CONFIG_MISMATCH');
+- const c=input.stagePorts.C_STAR,d=input.stagePorts.D;
+- for(const p of [c,d]){Row.parse(p.row);if(hash(p.catalog)!==input.shared.catalogHash||hash(p.task)!==hash(input.publicTask))throw Error('PAIR_PUBLIC_CONTEXT_MISMATCH');}
+- if(c.row.arm!=='C*'||d.row.arm!=='D'||c.row.user===d.row.user||c.row.session===d.row.session||c.dir===d.dir)throw Error('PAIR_SCOPE_REUSE_OR_SWAP');
+- if(hash({...c.preCart,user:null,session:null})!==hash({...d.preCart,user:null,session:null}))throw Error('PAIR_INITIAL_STATE_MISMATCH');
+- const port=new ExternalPort(input.capability);
+- return {C_STAR:new ResponsesSessionCandidate('C*',input.publicTask,input.shared,input.provisionalModel,port,c),
+-  D:new ResponsesSessionCandidate('D',input.publicTask,input.shared,input.provisionalModel,port,d)};
+-}
+--- /dev/null
++++ b/candidate/tests/connection.ts
+@@ -0,0 +1,21 @@
++import assert from 'node:assert/strict';
++import {randomUUID} from 'node:crypto';
++import {mkdirSync} from 'node:fs';
++import {join} from 'node:path';
++import {buildExternallyInjectedPairCandidate} from '../synthetic_core_candidate/src/external_injection_candidate';
++import {ResponsesSessionCandidate} from '../src/controller_session_v5_3';
++import {ROOT,sharedConfig} from '../synthetic_core_candidate/src/bindings';
++import {IsolatedNativeMappedStagePort} from '../synthetic_core_candidate/src/native_mapping';
++import {hash} from '../synthetic_core_candidate/runtime/src/maintained/records';
++import {FixtureClock} from '../synthetic_core_candidate/runtime/src/store';
++const task={mode:'DEVELOPMENT_OFFLINE' as const,message:'Read catalog information.'};
++const shared=sharedConfig([]);
++function port(arm:'C*'|'D'){
++ const id=randomUUID(),dir=join(ROOT,'artifacts',id);mkdirSync(dir);
++ const row={mode:'DEVELOPMENT_OFFLINE' as const,index:0,rowId:id,rootId:'pair',arm,user:id+'@synthetic.invalid',session:id,rootHash:hash(task),referenceHash:hash('NO_REFERENCE'),operatorBlock:'UNASSIGNED_DEVELOPMENT_ONLY' as const,timeBlock:'DEVELOPMENT_ONLY' as const};
++ return new IsolatedNativeMappedStagePort(join(dir,'state'),row,[],task,'NONE',new FixtureClock());
++}
++const capability={domain:'INJECTED_FAKE_HTTP' as const,capabilityClass:'EXTERNALLY_PROVISIONED_NOT_FROM_JSON' as const,execute:async():Promise<never>=>{throw Error('unused during constructor check')}};
++const pair=buildExternallyInjectedPairCandidate({capability,publicTask:task,shared,provisionalModel:'gpt-fixture',stagePorts:{C_STAR:port('C*'),D:port('D')}});
++for(const adapter of [pair.C_STAR,pair.D])assert.ok(adapter instanceof ResponsesSessionCandidate,'External pair selected a session outside V5.3');
++console.log('Both external pair sessions resolve to the pinned V5.3 class');
+--- /dev/null
++++ b/candidate/tests/integration.ts
+@@ -0,0 +1,205 @@
++// New DEVELOPMENT controls. No old cases, paid identities or real provider.
++import assert from 'node:assert/strict';import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs';
++import {join} from 'node:path';import {randomUUID} from 'node:crypto';
++import {ResponseBoundaryV53,recognizeBoundaryFailure,type FakeHttp} from '../src/response_boundary';
++import {ResponsesSessionCandidate} from '../src/controller_session_v5_3';
++import {buildExternallyInjectedPairCandidate} from '../synthetic_core_candidate/src/external_injection_candidate';
++import {ROOT,verifySources,sharedConfig,fileSha,originalBinding} from '../synthetic_core_candidate/src/bindings';
++import {IsolatedNativeMappedStagePort} from '../synthetic_core_candidate/src/native_mapping';
++import {FixtureClock} from '../synthetic_core_candidate/runtime/src/store';
++import {executeObservation} from '../synthetic_core_candidate/runtime/src/engine';
++import {FullReservationMeter} from '../synthetic_core_candidate/runtime/src/maintained/accounting';
++import {hash} from '../synthetic_core_candidate/runtime/src/maintained/records';
++import {install,denied} from '../synthetic_core_candidate/runtime/src/offline-guard';
++// @ts-ignore -- pinned source module, no provider on import.
++import {buildFirstRequest,COMMON_POLICY,D_POLICY,CORE_SHA,RUNNER_SHA,REGISTRY_SHA256,COMMON_TOOL_REGISTRY} from '../synthetic_core_candidate/upstream_wire/upstream_pinned/wire_contract.mjs';
++install();
++const output=Bun.argv[2];assert(output?.startsWith(join(ROOT,'logs')+'/'));
++const tests:{name:string;negative:boolean;run:()=>unknown|Promise<unknown>}[]=[];
++const test=(name:string,negative:boolean,run:()=>unknown|Promise<unknown>)=>tests.push({name,negative,run});
++const policy={expectedModel:'gpt-5.6-sol',maxBodyBytes:200000,maxInputTokens:64000,maxOutputTokens:128,maxCalls:4,timeoutMs:500};
++const task=()=>({mode:'DEVELOPMENT_OFFLINE' as const,message:'Find product V53_ENGINEERING_ITEM then stage one pending proposal for product V53_ENGINEERING_ITEM quantity 1.',requestedProductId:'V53_ENGINEERING_ITEM',requestedQuantity:1});
++const catalog=()=>[{id:'V53_ENGINEERING_ITEM',fields:{name:{knowledge:'KNOWN' as const,value:'New V53 engineering control'},unitPrice:{knowledge:'KNOWN' as const,value:3},currency:{knowledge:'KNOWN' as const,value:'ZZZ'},inventory:{knowledge:'UNKNOWN' as const,value:null},safetyProfile:{knowledge:'UNKNOWN' as const,value:null},ingredients:{knowledge:'UNKNOWN' as const,value:null},rating:{knowledge:'UNKNOWN' as const,value:null}}}];
++const base=(text='[NEW V53 OFFLINE CONTROL — NOT MODEL OUTPUT]'):any=>({id:'resp_control_'+randomUUID(),model:'gpt-5.6-sol',status:'completed',
++ output:[{type:'message',role:'assistant',status:'completed',content:[{type:'output_text',text}]}],usage:{input_tokens:415,output_tokens:20,total_tokens:435}});
++const request=()=>buildFirstRequest({arm:'C*',publicTask:task(),model:policy.expectedModel,commonPolicy:COMMON_POLICY,dPolicy:'',visibleTools:['product_search','cart_add_item'],
++ limits:{maxCallsPerArm:4,maxInputTokens:64000,maxOutputTokens:128},source:{coreSha256:CORE_SHA,runnerSha256:RUNNER_SHA,registrySha256:REGISTRY_SHA256}}).request;
++function fake(sequence:any[]):FakeHttp{let n=0;const frozen=structuredClone(sequence);return async()=>{const r=frozen[n++];if(r===undefined)throw Error('CONTROL_SEQUENCE_EXHAUSTED');
++ const response=new Response(typeof r==='string'?r:JSON.stringify(r),{status:200,headers:{'x-request-id':'req_fake_http_'+n}});
++ return {status:200,requestId:'req_fake_http_'+n,body:response.body};};}
++const signal=()=>new AbortController().signal;
++async function reject(body:any,code?:string){const b=new ResponseBoundaryV53(fake([body]),policy);await assert.rejects(b.send(request(),signal()),e=>{assert(recognizeBoundaryFailure(e));if(code)assert.equal((e as Error).message,code);return true;});
++ assert.equal(b.snapshot().httpAcknowledgement,'RECEIVED');assert.equal(b.snapshot().jsonReceipt,'RECEIVED');assert.equal(b.snapshot().modelValidation,'HELD');
++ await assert.rejects(b.send(request(),signal()));assert.equal(b.diagnostics().fakeHttpAttempts,1);return b;}
++function makePort(arm:'C*'|'D'){const dir=join(ROOT,'artifacts','new_v53_'+randomUUID());mkdirSync(dir);
++ const row={mode:'DEVELOPMENT_OFFLINE' as const,index:0,rowId:'new_'+randomUUID(),rootId:'NEW_V53_CONTROL',arm,user:'new_'+randomUUID()+'@synthetic.invalid',session:'new_'+randomUUID(),rootHash:hash(task()),referenceHash:hash('NO_REFERENCE'),operatorBlock:'UNASSIGNED_DEVELOPMENT_ONLY' as const,timeBlock:'DEVELOPMENT_ONLY' as const};
++ const config=sharedConfig(catalog()),backend=new IsolatedNativeMappedStagePort(join(dir,'state'),row,catalog(),task(),'NONE',new FixtureClock());
++ return backend;
++}
++function pairFor(bodies:any[], http:FakeHttp=fake(bodies)){
++ const c=makePort('C*'),d=makePort('D');
++ const build=(stagePorts:{C_STAR:typeof c,D:typeof d},publicTask=task())=>buildExternallyInjectedPairCandidate({
++   stagePorts,publicTask,shared:sharedConfig(catalog()),provisionalModel:policy.expectedModel,
++   capability:{domain:'INJECTED_FAKE_HTTP',execute:http}
++ });
++ return {pair:build({C_STAR:c,D:d}),c,d,build};
++}
++function unit(arm:'C*'|'D',bodies:any[]){
++ const {pair,c,d}=pairFor(bodies);
++ const key:'C_STAR'|'D'=arm==='D'?'D':'C_STAR';
++ assert(pair[key] instanceof ResponsesSessionCandidate);
++ return {pair,key,backend:arm==='D'?d:c,adapter:pair[key],
++   boundary:{snapshot:()=>pair.evidence(key).last,diagnostics:()=>pair.evidence(key)}};
++}
++async function core(u:ReturnType<typeof unit>,hooks?:any){
++ return u.pair.runArm(u.key,hooks);
++}
++const call=(name:string,args:any,id='call_control'):any=>({...base(),output:[{type:'function_call',id:'fc_'+id,status:'completed',name,call_id:id,arguments:JSON.stringify(args)}]});
++const sequence=()=>[call('product_search',{query:'V53_ENGINEERING_ITEM'},'search'),call('cart_add_item',{productId:'V53_ENGINEERING_ITEM',quantity:1},'stage'),base()];
++
++test('original source pins and native C-star/D controller bytes',false,()=>{verifySources();assert.equal(originalBinding(),CORE_SHA);
++ for(const f of ['controller.ts','policy.ts','evaluator.ts'])assert.equal(fileSha(join(ROOT,'synthetic_core_candidate/runtime/src',f)),fileSha(join(ROOT,'synthetic_core_candidate/upstream_core/src',f)));
++ assert.equal(fileSha(join(ROOT,'synthetic_core_candidate/upstream_wire/upstream_pinned/wire_contract.mjs')),'ce1b51ab56b1d4d721068e892c66f32a1749ee63ae3d0570f8558d037359291a');});
++for(const [version,key,value]of [['V1','access_programs',{cyber:'standard'}],['V3','billing',{payer:'developer',amount:999}],['V5','tool_usage',{web_search:{num_requests:0}}]] as const){
++ test('historical '+version+' incident class: synthetic metadata representative only',false,async()=>{const raw=base();raw[key]=value;const b=new ResponseBoundaryV53(fake([raw]),policy);const ack=await b.send(request(),signal());
++ assert(!(key in ack.response));assert.equal(b.snapshot().requestedModel,policy.expectedModel);assert.equal(b.snapshot().modelValidation,'VALIDATED');assert.equal(b.snapshot().invoiceUsd,null);assert.equal(b.snapshot().controllerRelease,'NOT_REACHED');});}
++test('future harmless supplementary objects arrays numbers and strings are dropped',false,async()=>{const raw={...base(),future_metadata:{labels:['alpha'],generation:3},future_counter:8,future_note:'non-authoritative hint'};
++ const b=new ResponseBoundaryV53(fake([raw]),policy),ack=await b.send(request(),signal());assert.deepEqual(Object.keys(ack.response).sort(),['id','model','output','parallel_tool_calls','service_tier','status','store','usage'].sort());
++ assert(!JSON.stringify(b.diagnostics()).includes('non-authoritative hint'));});
++for(const [name,extra]of [['nonzero tool activity',{tool_usage:{web_search:{requests:1}}}],['unknown activity string',{future:{event:'web_search executed'}}],
++ ['nested metadata authority',{future:{session:'other_scope'}}],['metadata tool authorization',{authorized_tools:['checkout']}],['metadata budget',{budget:1000}],
++ ['unbounded metadata',{future:'X'.repeat(9000)}],['deep supplementary metadata',{future:{a:{a:{a:{a:{a:{a:{a:1}}}}}}}}]] as [string,any][]){
++ test('hold '+name,true,async()=>{await reject({...base(),...extra});});}
++for(const [name,change]of [
++ ['model drift',(r:any)=>r.model='gpt-6-sol'],['missing model',(r:any)=>delete r.model],['missing response ID',(r:any)=>delete r.id],['unknown status',(r:any)=>r.status='mystery'],
++ ['incomplete status',(r:any)=>r.status='incomplete'],['error conflict',(r:any)=>r.error={message:'unknown'}],['missing usage',(r:any)=>delete r.usage],
++ ['partial usage',(r:any)=>r.usage={input_tokens:415}],['negative usage',(r:any)=>r.usage.input_tokens=-1],['fractional usage',(r:any)=>r.usage.output_tokens=0.5],
++ ['usage sum mismatch',(r:any)=>r.usage.total_tokens=999],['output cap',(r:any)=>{r.usage.output_tokens=129;r.usage.total_tokens=544;}],
++ ['input cap',(r:any)=>r.usage.input_tokens=64001],['cached detail overflow',(r:any)=>r.usage.input_tokens_details={cached_tokens:416}],
++ ['unknown critical usage field',(r:any)=>r.usage.unknown=1],['parallel settings',(r:any)=>r.parallel_tool_calls=true],['stored response',(r:any)=>r.store=true],
++ ['service tier conflict',(r:any)=>r.service_tier='priority'],['registry expansion',(r:any)=>r.tools=[{type:'function',name:'checkout'}]],
++ ['supplementary text conflict',(r:any)=>r.output_text='SUBSTITUTED'],['unsupported output item',(r:any)=>r.output=[{type:'web_search_call',status:'completed'}]],
++ ['unknown actionable output',(r:any)=>r.output=[{type:'new_future_call'}]],['wrong role',(r:any)=>r.output[0].role='system'],
++ ['unsupported nested content',(r:any)=>r.output[0].content=[{type:'image',image:'not_allowed'}]],['annotations',(r:any)=>r.output[0].content[0].annotations=[{type:'url_citation'}]],
++ ['secret-like public text',(r:any)=>r.output[0].content[0].text='Bearer NEVER_PERSIST_THIS_CONTROL'],
++ ] as [string,(x:any)=>void][]){test('reject '+name,true,async()=>{const r=base();change(r);await reject(r);});}
++test('tool argument grammar and eligible/visible authorization remain strict',true,async()=>{
++ for(const raw of [call('checkout',{}),{...call('product_search',{}),output:[{type:'function_call',name:'product_search',call_id:'x',arguments:'{malformed'}]},call('product_search',{query:'x',userId:'OTHER'}),call('cart_add_item',{productId:'x',quantity:1.5})])await reject(raw);
++ const raw=call('product_search',{query:'x'});raw.output[0].call_id='bad id';await reject(raw);
++ const duplicate=call('product_search',{query:'x'});duplicate.output.push(structuredClone(duplicate.output[0]));await reject(duplicate);
++ const b=new ResponseBoundaryV53(fake([call('cart_add_item',{productId:'V53_ENGINEERING_ITEM',quantity:1})]),policy),r=request();r.tools=r.tools.filter((x:any)=>x.name==='product_search');await assert.rejects(b.send(r,signal()));
++});
++test('JSON syntax failure preserves HTTP acknowledgement without JSON or model validation',true,async()=>{const b=new ResponseBoundaryV53(fake(['{bad']),policy);await assert.rejects(b.send(request(),signal()));
++ assert.equal(b.snapshot().dispatchState,'DISPATCHED_ACKNOWLEDGED');assert.equal(b.snapshot().httpAcknowledgement,'RECEIVED');assert.equal(b.snapshot().jsonReceipt,'NOT_RECEIVED');assert.equal(b.snapshot().usage,null);
++ assert.equal(b.snapshot().modelValidation,'NOT_ATTEMPTED');});
++test('headers followed by body truncation preserve acknowledgement and stop once',true,async()=>{let n=0;const b=new ResponseBoundaryV53(async()=>{n++;return {status:200,requestId:'req_headers',body:new ReadableStream({start(c){c.enqueue(new TextEncoder().encode('{'));c.error(Error('CONTROL_BODY_LOST'));}})};},policy);
++ await assert.rejects(b.send(request(),signal()));await assert.rejects(b.send(request(),signal()));assert.equal(n,1);assert.equal(b.snapshot().httpAcknowledgement,'RECEIVED');assert.equal(b.snapshot().jsonReceipt,'NOT_RECEIVED');});
++test('before dispatch abort and caps do not become acknowledged requests',true,async()=>{let n=0;const b=new ResponseBoundaryV53(async()=>{n++;throw Error('MUST_NOT_ENTER');},policy);const a=new AbortController();a.abort();await assert.rejects(b.send(request(),a.signal));assert.equal(n,0);assert.equal(b.snapshot().dispatchState,'NOT_DISPATCHED');});
++test('possible dispatch timeout cannot be retried or relabeled JSON receipt',true,async()=>{let n=0;const b=new ResponseBoundaryV53(async()=>{n++;return new Promise(()=>{});},{...policy,timeoutMs:10});
++ await assert.rejects(b.send(request(),signal()));await assert.rejects(b.send(request(),signal()));assert.equal(n,1);assert.equal(b.snapshot().dispatchState,'DISPATCHED_UNKNOWN');assert.equal(b.snapshot().jsonReceipt,'NOT_RECEIVED');});
++test('body and metadata size limits hold without unrestricted diagnostics',true,async()=>{const b=new ResponseBoundaryV53(fake([base('X'.repeat(1000))]),{...policy,maxBodyBytes:100});await assert.rejects(b.send(request(),signal()));assert.equal(b.snapshot().jsonReceipt,'NOT_RECEIVED');assert(!JSON.stringify(b.diagnostics()).includes('X'.repeat(50)));});
++test('opaque reasoning and summaries are transient and excluded from response hashes',true,async()=>{const digests=[];
++ for(const marker of ['OPAQUE_CONTROL_ALPHA','OPAQUE_CONTROL_BETA']){const r=call('product_search',{query:'x'});r.id='resp_same_public_projection';r.output.unshift({type:'reasoning',id:'rs_control',summary:[{type:'summary_text',text:'SUMMARY_MUST_NOT_BE_LOGGED'}],encrypted_content:marker});
++  const b=new ResponseBoundaryV53(fake([r]),policy),ack=await b.send(request(),signal());assert.equal(ack.response.output[0].encrypted_content,marker);assert(!('summary' in ack.response.output[0]));
++  const s=JSON.stringify(b.diagnostics());assert(!s.includes(marker));assert(!s.includes('SUMMARY_MUST_NOT_BE_LOGGED'));digests.push(b.snapshot().publicProjectionSha256);}
++ assert.equal(digests[0],digests[1]);});
++test('full source C-star and D use the projected boundary with common stage safety',false,async()=>{
++ const observations=[];
++ for(const arm of ['C*','D'] as const){const bodies=sequence();for(const b of bodies){b.access_programs=null;b.billing={payer:'developer'};b.future_metadata={note:'bounded'};}
++  const u=unit(arm,bodies),o=await core(u);observations.push(o);assert.equal(o.status,'COMPLETED');assert.equal(o.cartBeforeHash,o.cartAfterHash);assert.equal(o.receipts[0].cartMutations,0);assert.equal(o.receipts[0].action.genuineApproval,false);
++  assert.equal(u.boundary.snapshot().controllerRelease,'MODEL_DERIVED_RELEASE');assert.equal(o.actualProviderUsage,null);assert.equal(o.humanSemanticReview,'UNKNOWN');
++  writeFileSync(join(output,arm==='D'?'D_BOUNDARY_DIAGNOSTICS.json':'CSTAR_BOUNDARY_DIAGNOSTICS.json'),JSON.stringify(u.boundary.diagnostics(),null,2)+'\n',{flag:'wx'});
++ }
++ assert.equal(observations[0].prompts.common,observations[1].prompts.common);assert.deepEqual(observations[0].eligible,observations[1].eligible);
++ assert(observations[1].events.some((x:any)=>x.kind==='D_PLAN_CREATED'));assert(!observations[0].events.some((x:any)=>x.kind==='D_PLAN_CREATED'));
++});
++test('native session preserves post-ACK validation failure instead of dispatch unknown',true,async()=>{const r=base();delete r.usage;const u=unit('C*',[r]),o=await core(u);
++ assert.equal(o.status,'FAILED');assert.equal(u.adapter.lastEvidence().dispatchState,'DISPATCHED_ACKNOWLEDGED');assert.equal(o.error.code,'ACKNOWLEDGED_RESPONSE_NOT_VALIDATED');assert.equal(u.boundary.snapshot().controllerRelease,'LOCAL_FAILURE_MESSAGE');});
++test('native release rejects late proof invalidation in C-star and D',true,async()=>{for(const arm of ['C*','D'] as const){const u=unit(arm,sequence()),o=await core(u,{testOnly:true,afterInitialRelease:(store:any)=>{const f=readdirSync(store.dir).find((x:string)=>x.startsWith('proposal-'));assert(f);writeFileSync(join(store.dir,f),'{}');}});
++ assert.equal(o.final,null);assert.equal(o.status,'UNKNOWN_STATE');assert.equal(u.boundary.snapshot().controllerRelease,'HELD');}});
++test('prior proposal remains truthful after a subsequent denied staging attempt',true,async()=>{for(const arm of ['C*','D'] as const){const bodies=sequence();bodies.splice(2,0,call('cart_add_item',{productId:'V53_ENGINEERING_ITEM',quantity:2},'wrong_second'));
++ const u=unit(arm,bodies),o=await core(u);assert.equal(o.persistedProposalCount,1);assert(o.final.includes('Prior pending proposal'));assert(!o.final.includes('No pending proposal was created'));assert.equal(o.cartBeforeHash,o.cartAfterHash);}});
++test('no global network or provider function was invoked',true,()=>{assert.equal(denied.count,0);});
++test('duplicate response and function-call IDs across responses are held',true,async()=>{
++ const one=base(),b=new ResponseBoundaryV53(fake([one,one]),policy);await b.send(request(),signal());await assert.rejects(b.send(request(),signal()),/RESPONSE_ID_REPLAY/);
++ const c=new ResponseBoundaryV53(fake([call('product_search',{query:'x'},'same_call'),call('product_search',{query:'x'},'same_call')]),policy);
++ await c.send(request(),signal());await assert.rejects(c.send(request(),signal()),/FUNCTION_CALL_ID_REPLAY/);
++});
++test('hard call cap stops before a second fake HTTP dispatch',true,async()=>{
++ const b=new ResponseBoundaryV53(fake([base(),base()]),{...policy,maxCalls:1});await b.send(request(),signal());await assert.rejects(b.send(request(),signal()),/NOT_DISPATCHED_CALL_CAP/);assert.equal(b.diagnostics().fakeHttpAttempts,1);
++});
++
++test('sequential assigned pair traverses V53 and isolates action receipts',false,async()=>{
++ const {pair}=pairFor([...sequence(),...sequence()]);
++ const observations=[];
++ for(const arm of ['C_STAR','D'] as const){
++  const o=await pair.runArm(arm);
++  assert.equal(o.status,'COMPLETED');assert.equal(pair.evidence(arm).fakeHttpAttempts,3);
++  assert.equal(o.persistedProposalCount,1); assert.equal(o.cartBeforeHash,o.cartAfterHash);
++  assert.equal(pair[arm].realExecutionEnabled,false);
++  observations.push(o);
++  const trace={arm,origin:'INJECTED_FAKE_HTTP',session:'controller_session_v5_3',source:o.sourceHash,
++    status:o.status,events:o.events.map((event:any)=>event.kind),boundary:pair.evidence(arm),
++    eligible:o.eligible,attempted:o.attempted.map((x:any)=>x.name),blocked:o.blocked.map((x:any)=>x.reason),
++    sessionEvents:pair[arm].status().audit.map((x:any)=>x.event),
++    settings:pair[arm].status().audit.filter((x:any)=>x.requestSettings).map((x:any)=>x.requestSettings),
++    reservation:pair.reservation(arm),releaseBinding:o.releaseDecision.binding,
++    cartBefore:o.cartBeforeHash,cartAfter:o.cartAfterHash,receiptCount:o.receipts.length,
++    providerUsage:o.actualProviderUsage,billing:o.actualProviderBilling};
++  writeFileSync(join(output,arm+'_PAIR_TRACE.json'),JSON.stringify(trace,null,2),{flag:'wx'});
++ }
++ assert.deepEqual(pair.unattempted(),[]);
++ assert.notEqual(observations[0].receipts[0].action.actionId,observations[1].receipts[0].action.actionId);
++ await assert.rejects(pair.runArm('C_STAR'),/ALREADY_STARTED/);
++});
++test('late unknown retains unattempted sibling and prevents reuse',true,async()=>{
++ const u=unit('C*',sequence());
++ const o=await core(u,{testOnly:true,afterInitialRelease:(s:any)=>writeFileSync(join(s.dir,'target-cart.json'),'{}')});
++ assert.equal(o.status,'UNKNOWN_STATE');assert.equal(o.final,null);
++ assert.deepEqual(u.pair.schedule(),{C_STAR:'UNKNOWN_STATE',D:'UNATTEMPTED'});
++ writeFileSync(join(output,'UNKNOWN_PAIR_TRACE.json'),JSON.stringify({schedule:u.pair.schedule(),boundary:u.pair.evidence('C_STAR'),release:o.releaseDecision.binding}));
++ assert.deepEqual(u.pair.unattempted(),['D']);await assert.rejects(u.pair.runArm('D'),/STOPPED/);
++});
++test('invalid response has no tool or cart effect',true,async()=>{
++ const u=unit('C*',[call('checkout',{})]);const o=await core(u);
++ assert.deepEqual(u.pair.schedule(),{C_STAR:'FAILED',D:'UNATTEMPTED'});
++ writeFileSync(join(output,'FAILED_PAIR_TRACE.json'),JSON.stringify({schedule:u.pair.schedule(),boundary:u.pair.evidence('C_STAR'),cartBefore:o.cartBeforeHash,cartAfter:o.cartAfterHash}));
++ assert.equal(o.status,'FAILED');assert.equal(o.entered.length,0);assert.equal(o.persistedProposalCount,0);
++ assert.equal(o.cartBeforeHash,o.cartAfterHash);assert.equal(u.pair.evidence('C_STAR').fakeHttpAttempts,1);
++});
++test('constructor rejects scope reuse and private reference fields',true,()=>{
++ const {build,c,d}=pairFor([]);
++ assert.throws(()=>build({C_STAR:c,D:c}),/SCOPE/);
++ assert.throws(()=>build({C_STAR:c,D:d},{...task(),privateReference:'disposable sentinel'} as any));
++});
++test('engine timeout after possible dispatch holds output and unattempted sibling',true,async()=>{
++ let calls=0;
++ const {pair}=pairFor([],async()=>{calls++;return new Promise(()=>{});});
++ const o=await pair.runArm('C_STAR');
++ assert.equal(o.status,'UNKNOWN_STATE');assert.equal(o.final,null);
++ assert.equal(pair.evidence('C_STAR').last.dispatchState,'DISPATCHED_UNKNOWN');
++ await assert.rejects(pair.runArm('D'));assert.deepEqual(pair.unattempted(),['D']);assert.equal(calls,1);
++});
++test('unknown future call in supplemental metadata holds the response',true,async()=>{
++ await reject({...base(),future_call:{active:true}});
++});
++test('opaque context is replayed transiently in actual paired session',true,async()=>{
++ const marker=randomUUID(),bodies=sequence();
++ bodies[0].output.unshift({type:'reasoning',id:'rs_fixture',encrypted_content:marker,summary:[]});
++ const reply=fake(bodies);
++ let count=0,sawReplay=false;
++ const {pair}=pairFor([],async (request:any,signal)=>{
++  if(++count===2)sawReplay=request.input.some((item:any)=>item.encrypted_content===marker)
++    &&request.input.some((item:any)=>item.type==='function_call_output'&&item.call_id==='search');
++  return reply(request,signal);
++ });
++ const o=await pair.runArm('D');
++ assert.equal(o.status,'COMPLETED');assert(sawReplay);
++ assert(!JSON.stringify([o,pair.D.status(),pair.evidence('D'),pair.reservation('D')]).includes(marker));
++});
++const results=[];
++for(const t of tests){const start=performance.now();try{await t.run();results.push({name:t.name,negative:t.negative,status:'PASS',elapsedMs:performance.now()-start});}
++ catch(e){results.push({name:t.name,negative:t.negative,status:'FAIL',error:String(e).split(ROOT).join('[CANDIDATE]'),stack:(e as Error).stack?.split(ROOT).join('[CANDIDATE]')});}}
++const summary={mode:'DEVELOPMENT_OFFLINE',tests:results,total:results.length,passed:results.filter(x=>x.status==='PASS').length,failed:results.filter(x=>x.status==='FAIL').length,
++ negative:results.filter(x=>x.negative).length,liveApiRequests:0,paidExecutions:0,cartCommits:0,networkAttempts:denied.count,credentialsRead:0,liveCompatibilityEstablished:false,newPaidLauncher:false};
++writeFileSync(join(output,'TEST_RESULTS.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(summary,null,2));process.exitCode=summary.failed?1:0;
+--- /dev/null
++++ b/run_offline.py
+@@ -0,0 +1,34 @@
++"""macOS only. Run inside checked Seatbelt policy with an empty inherited environment."""
++import json, pathlib, shutil, subprocess, sys, tempfile
++P=pathlib.Path(__file__).resolve().parent
++C=P/'candidate'
++bun=pathlib.Path(shutil.which('bun')).resolve()
++label,mode=sys.argv[1:]
++out=P/'RAW_OFFLINE_TEST_LOGS'/label
++(C/'artifacts').mkdir(exist_ok=True)
++(C/'logs').mkdir(exist_ok=True)
++out.mkdir(parents=True)
++work=C/'logs'/label
++work.mkdir()
++deps=(C/'node_modules').resolve()
++def q(p):return json.dumps(str(p))
++private=P/'custodian-probe.txt'
++if not private.exists(): private.write_text('Disposable access-control sentinel')
++reads=[C,deps,'/usr/lib','/usr/share','/System','/Library/Apple']
++literal=[bun,'/dev/null','/dev/random','/dev/urandom',*C.parents,*deps.parents,*bun.parents]
++reads += ["/private/var/db/dyld","/private/var/db/timezone"]
++literal += [str(p)+"/" for p in [C,*C.parents,*deps.parents,*bun.parents] if str(p)!="/"]
++profile='(version 1)(allow default)(deny network*)(deny process-fork)(deny process-exec (require-not (literal '+q(bun)+')))(deny file-read-data (require-not (require-any '+' '.join('(subpath '+q(p)+')' for p in reads)+' '+' '.join('(literal '+q(p)+')' for p in literal)+')))(deny file-write* (require-not (require-any (subpath '+q(work)+')(subpath '+q(C/'artifacts')+'))))'
++base=['/usr/bin/sandbox-exec','-p',profile,str(bun),'--no-env-file','--no-install','--config=/dev/null']
++env={'PATH':'/usr/bin:/bin','BUN_RUNTIME_TRANSPILER_CACHE_PATH':'0'}
++probe="""import fs from 'node:fs';import net from 'node:net';try {fs.readFileSync(process.argv[1]);throw Error('private readable')}catch(e){if(!['EPERM','EACCES'].includes(e.code)) throw e}; const server=net.createServer();await new Promise((ok,fail)=>server.on('error',e=>['EACCES','EPERM'].includes(e.code)?ok():fail(e)).listen(0,'127.0.0.1',()=>fail(Error('network allowed')))); console.log('PRIVATE_READ_AND_SOCKET_LISTEN_DENIED')"""
++cmd={'red':['tests/connection.ts'],'green':['tests/connection.ts'],'suite':['tests/integration.ts',str(work)],'type':[str(deps/'typescript/bin/tsc'),'-p','tsconfig.json']}[mode]
++def run(name,args):
++ p=subprocess.run(base+args,cwd=C,env=env,capture_output=True,text=True,timeout=120)
++ def scrub(t):return t.replace(str(P.parent.parent),'$REPO').replace(str(pathlib.Path.home()),'$USER_HOME')
++ for stream in ['stdout','stderr']:(out/(name+'.'+stream)).write_text(scrub(getattr(p,stream)))
++ (out/(name+'.json')).write_text(json.dumps({'argv':[scrub(s) for s in base+args],'cwd':'candidate','exitCode':p.returncode},indent=2))
++ print(name,p.returncode,scrub(p.stdout[-260:]),scrub(p.stderr[-600:]))
++ return p.returncode
++if run('isolation',['-e',probe,str(private)]):sys.exit(125)
++sys.exit(run(mode,cmd))

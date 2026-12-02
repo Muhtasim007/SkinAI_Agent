@@ -1,0 +1,2 @@
+synthetic_core_candidate/runtime/src/engine.ts(42,80): error TS2339: Property 'possibleDispatchAtDeadline' does not exist on type 'ProviderAdapter | DisabledProviderAdapter'.
+  Property 'possibleDispatchAtDeadline' does not exist on type 'DisabledProviderAdapter'.

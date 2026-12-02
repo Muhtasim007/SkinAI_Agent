@@ -1,0 +1,8 @@
+{
+  "baselinePackageMembers": 780,
+  "baselineMismatches": [],
+  "baselineAggregate": "5247badf19bd4b8777318c6bf238e129675b32095cdba5b5d5b9a2fbb43cc7cc",
+  "originalCoreAggregate": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+  "correctiveAggregate": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf",
+  "correctiveBoundEntries": 638
+}

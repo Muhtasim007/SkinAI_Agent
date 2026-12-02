@@ -1,0 +1,47 @@
+{
+  "recordClass": "OFFLINE_SOURCE_AND_EXECUTED_TEST_EVIDENCE_NOT_SCIENTIFIC_APPROVAL",
+  "date": "2026-10-20",
+  "coreDigest": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+  "runnerDigest": "7da3e88866f13a52bae577a7c1228acf49a7810782d94177fb69084f64479357",
+  "runnerManifestEntriesChecked": 623,
+  "runnerManifestHashMatches": 623,
+  "originalCorePolicySourceHash": "f5a4e9b7c0971d2ad9222eb182981315eb62cf3469900fcbd2fa43a41766b656",
+  "bridgePinnedBytesMatchOriginal": true,
+  "pinnedPolicyBytesMatchOriginal": true,
+  "newTargetedTests": {
+    "run001": {
+      "passed": 41,
+      "failed": 1,
+      "failure": "test helper default applied usage when undefined was meant to be absent"
+    },
+    "run002": {
+      "passed": 42,
+      "failed": 0
+    }
+  },
+  "upstreamPinnedBridgeTests": {
+    "passed": 25,
+    "failed": 0
+  },
+  "realProviderRequests": 0,
+  "realToolExecutions": 0,
+  "genuineCasesOrReviews": 0,
+  "scientificStatus": "PRE_RESULTS_O01_O16_OPEN_NO_LAUNCH",
+  "files": {
+    "INTEGRATION_BOUNDARIES.json": "790fe3396ea01790bee5122bf6e73703f6e99f0923f210b30bfb27445e36b422",
+    "DEVELOPMENT_ONLY_DEMO_STATUS.json": "349ac50bc46639897e57e9a5fc83842b3e215bc9dd5a1ab3ee22ed1b3988a3d0",
+    "offline_tool_loop.mjs": "9e259ff0e69ad5c08a58b2c8178348fef0da5043e2df4b19ca66f44112e6777d",
+    "UPSTREAM_PINNED_25_TESTS.txt": "fd2497c68542b19afc6f790767ba4e5bf6354c80a1307eb9390f132bb16618a7",
+    "00_START_HERE.md": "8e3a52c36dc40c14c1255a27f105dfc63c9e4fb17c27c40e5f302a1d54e20af2",
+    "demo_offline.mjs": "1297f113fefae87c26e6917d78531f65306f5a4030234139fd892d36047d911d",
+    "NEXT_REAL_PILOT_GATES.md": "ae5f6fe573f4ec7e7b8a26f01947ffd87516818ebc3c5a4209195b452b9fd96a",
+    "TARGETED_TEST_RESULTS.txt": "5d0574232f7000d45c7bb3744b2bbdebad3a6d606ccdccb5e3bbba83621fce83",
+    "offline_tool_loop.test.mjs": "b2b2e7f1a4d1a82895a22ca4b735b682ea104ff004bc740effabf9ea5229b0e8",
+    "README.md": "4e937126e299b0423901319d6701da5b9af498c5dd50c3172c75aeaa3504d18f",
+    "upstream_pinned/wire_contract.mjs": "ce1b51ab56b1d4d721068e892c66f32a1749ee63ae3d0570f8558d037359291a",
+    "upstream_pinned/PINNED_UPSTREAM_POLICY.json": "0aa65593771eec28d2597f69ac7dcaa1fe2b4f392aa1ba521a9b258c76f9ce00",
+    "upstream_pinned/wire_contract.test.mjs": "fe9d939fa473d534bae681bd0680d151e3c8f862a82f5b8fe90b71790a69c873",
+    "logs/run002/RESULTS.txt": "58de23b310ce4d0a808f2fab5eb25d6c8767c1b795a1b7ee686c7c174d53b676",
+    "logs/run001/RESULTS.txt": "e0f10edcc65d40ae5a5fad5fbee3d2f103a118fc747e713422a4d6cb8894da97"
+  }
+}

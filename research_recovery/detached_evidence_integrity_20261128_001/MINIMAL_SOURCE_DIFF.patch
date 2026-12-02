@@ -1,0 +1,147 @@
+--- /dev/null
++++ corrective/src/attestation.ts
+@@ -0,0 +1,24 @@
++import {sign,verify,type KeyObject} from 'node:crypto';
++import {canonical,digest,requireValue,hashString,type Permit,type Trust} from './contracts';
++import {verifySignedEvidence,type Event,type VerificationContext} from './evidence';
++type Authority={permit?:Permit;payload:Uint8Array;trust:Trust};
++/** An externally provisioned recorder key anchors locally captured safe evidence.
++ * This is neither a provider signature nor proof against a compromised recorder host. */
++function statement(events:Event[],context:VerificationContext,challenge:string){
++ requireValue(hashString(challenge),'CUSTODIAN_CHALLENGE_REQUIRED');
++ return {version:'LOCAL_CAPTURE_ATTESTATION_V1',origin:'TRUSTED_LOCAL_RECORDER',providerAuthenticated:false,
++  challenge,chainHead:events.at(-1)!.eventSha256,eventCount:events.length,contextSha256:digest(context),
++  captureClaim:'PROJECTION_AND_CAPTURE_METADATA_ONLY_NO_RESPONSE_BYTE_COMMITMENT'};
++}
++export function attestLocalCapture(events:Event[],context:VerificationContext,authority:Authority,challenge:string,recorderPrivateKey:KeyObject){
++ verifySignedEvidence(events,context,authority);
++ const body=statement(events,context,challenge);
++ return {...body,signature:sign(null,Buffer.from(canonical(body)),recorderPrivateKey).toString('base64')};
++}
++export function verifyLocalCaptureAttestation(attestation:ReturnType<typeof attestLocalCapture>,events:Event[],context:VerificationContext,authority:Authority,expectedChallenge:string,trustedRecorderPublicKey:KeyObject){
++ verifySignedEvidence(events,context,authority);
++ const {signature,...body}=attestation;
++ requireValue(digest(body)===digest(statement(events,context,expectedChallenge)),'ATTESTATION_BINDING');
++ requireValue(verify(null,Buffer.from(canonical(body)),trustedRecorderPublicKey,Buffer.from(signature,'base64')),'ATTESTATION_SIGNATURE');
++ return {locallyAttested:true,providerAuthenticated:false,responseBytesCommitted:false};
++}
+--- baseline/src/bridge.ts
++++ corrective/src/bridge.ts
+@@ -1,7 +1,8 @@
+ import {ResponseBoundaryV53,recognizeBoundaryFailure} from '../frozen_validator/src/response_boundary';
+ import {requireValue,digest,RUNTIME,type Configuration} from './contracts';
+ const safeId=(v:unknown)=>typeof v==='string'&&/^[A-Za-z0-9_.:-]{1,256}$/.test(v)&&!/^sk-/i.test(v)?v:null;
+-/** One in-memory replay into the unchanged validator. No network or controller is imported. */
++/** captureBinding covers safe projection and capture metadata only, never exact response bytes.
++ * One in-memory replay into the unchanged validator. No network or controller is imported. */
+ export async function validateCapture(text:string,status:number,requestId:string|null,payload:Uint8Array,c:Configuration,capturedBytes:number){
+  const request=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(payload));
+  const boundary=new ResponseBoundaryV53(async()=>({status,requestId,body:new Response(text).body}),{
+--- baseline/src/evidence.ts
++++ corrective/src/evidence.ts
+@@ -3,7 +3,7 @@
+ export type Outcome='COMPATIBLE_WITHIN_TESTED_REQUEST'|'INCOMPATIBLE'|'INCONCLUSIVE'|'UNKNOWN_DISPATCH_STATE';
+ export type Phase='INIT'|'GATED'|'DISPATCH'|'ACK'|'BODY'|'JSON'|'VALIDATION'|'TERMINAL';
+ export interface State {
+- schemaVersion:'2.0_DETACHED';runtimeSha256:string;adapterSha256:string;configurationSha256:string|null;payloadSha256:string|null;authorizationSha256:string|null;
++ schemaVersion:'3.0_DETACHED_INTEGRITY';runtimeSha256:string;adapterSha256:string;configurationSha256:string|null;payloadSha256:string|null;authorizationSha256:string|null;
+  origin:'NONE'|Origin;validatorOrigin:'NOT_RUN'|'LOCAL_VALIDATION_REPLAY';controllerRelease:'NOT_RUN';
+  attempts:number;dispatchState:'NOT_DISPATCHED'|'DISPATCHED_UNKNOWN'|'DISPATCHED_ACKNOWLEDGED';httpStatus:number|null;requestId:string|null;
+  bodyComplete:boolean;bodyBytes:number|null;jsonReceived:boolean;expectedModel:string|null;observedModel:string|null;responseId:string|null;
+@@ -13,7 +13,7 @@
+ }
+ export type Event=State&{phase:Phase;sequence:number;previous:string|null;eventSha256:string;observedAt:string;elapsedMs:number};
+ const nullableString={type:['string','null']};
+-const stateProperties:any={schemaVersion:{const:'2.0_DETACHED'},runtimeSha256:{const:RUNTIME},adapterSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},
++const stateProperties:any={schemaVersion:{const:'3.0_DETACHED_INTEGRITY'},runtimeSha256:{const:RUNTIME},adapterSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},
+  configurationSha256:nullableString,payloadSha256:nullableString,authorizationSha256:nullableString,origin:{enum:['NONE','INJECTED_FAKE_HTTP','REAL_PROVIDER_HTTP']},
+  validatorOrigin:{enum:['NOT_RUN','LOCAL_VALIDATION_REPLAY']},controllerRelease:{const:'NOT_RUN'},attempts:{type:'integer',minimum:0,maximum:1},
+  dispatchState:{enum:['NOT_DISPATCHED','DISPATCHED_UNKNOWN','DISPATCHED_ACKNOWLEDGED']},httpStatus:{type:['integer','null'],minimum:100,maximum:599},requestId:nullableString,
+@@ -22,7 +22,7 @@
+  projectionSha256:nullableString,captureBinding:nullableString,estimatedCostUsd:{type:['number','null'],minimum:0},actualBillingUsd:{const:null},validation:{enum:['NOT_RUN','HELD','VALIDATED']},release:{enum:['HELD','RELEASED']},errorCode:nullableString,
+  terminal:{type:'boolean'},outcome:{enum:[null,'COMPATIBLE_WITHIN_TESTED_REQUEST','INCOMPATIBLE','INCONCLUSIVE','UNKNOWN_DISPATCH_STATE']},retry:{const:false},fallback:{const:false},commerceOperations:{const:0},
+  phase:{enum:['INIT','GATED','DISPATCH','ACK','BODY','JSON','VALIDATION','TERMINAL']},sequence:{type:'integer',minimum:1},previous:nullableString,eventSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},observedAt:{type:'string'},elapsedMs:{type:'number',minimum:0}};
+-export const eventSchema={$schema:'https://json-schema.org/draft/2020-12/schema',title:'Detached canary evidence event V2',type:'object',additionalProperties:false,required:Object.keys(stateProperties),properties:stateProperties};
++export const eventSchema={$schema:'https://json-schema.org/draft/2020-12/schema',title:'Detached canary evidence event V3',type:'object',additionalProperties:false,required:Object.keys(stateProperties),properties:stateProperties};
+ /** Validator for the deliberately limited JSON Schema vocabulary used by eventSchema. */
+ export function validateShape(value:any,s:any=eventSchema):void {
+  if(s.anyOf){requireValue(s.anyOf.some((part:any)=>{try{validateShape(value,part);return true;}catch{return false;}}),'SCHEMA_ANY_OF');return;}
+@@ -33,16 +33,36 @@
+  if(typeof value==='string'&&s.pattern)requireValue(new RegExp(s.pattern).test(value),'SCHEMA_PATTERN');
+  if(s.properties){requireValue(s.required.every((k:string)=>Object.hasOwn(value,k))&&Object.keys(value).every(k=>k in s.properties),'SCHEMA_FIELDS');for(const [k,v] of Object.entries(value))validateShape(v,s.properties[k]);}
+ }
++const phaseChanges:Record<Phase,readonly (keyof State)[]>={
++ INIT:[],
++ GATED:['configurationSha256','payloadSha256','authorizationSha256','expectedModel'],
++ DISPATCH:['origin','attempts','dispatchState'],
++ ACK:['httpStatus','requestId','dispatchState'],
++ BODY:['bodyComplete','bodyBytes'],
++ JSON:['jsonReceived'],
++ VALIDATION:['validatorOrigin','validation','observedModel','responseId','usage','projectionSha256','captureBinding','estimatedCostUsd'],
++ TERMINAL:['terminal','outcome','errorCode','release']
++};
++function validateFactTransition(before:State,after:State,phase:Phase){
++ for(const field of Object.keys(stateProperties).filter(k=>!['phase','sequence','previous','eventSha256','observedAt','elapsedMs'].includes(k)) as (keyof State)[]){
++  if(!phaseChanges[phase].includes(field))requireValue(digest(before[field])===digest(after[field]),'AUTHORITATIVE_FACT_CHANGED');
++ }
++}
++function eventState(e:Event):State{
++ const {phase,sequence,previous,eventSha256,observedAt,elapsedMs,...state}=e;return state;
++}
+ export class Journal {
+- private events:Event[]=[];private state:State;private start=performance.now();directory:string|null=null;
+- constructor(adapterSha256:string){this.state={schemaVersion:'2.0_DETACHED',runtimeSha256:RUNTIME,adapterSha256,configurationSha256:null,payloadSha256:null,authorizationSha256:null,origin:'NONE',validatorOrigin:'NOT_RUN',controllerRelease:'NOT_RUN',attempts:0,dispatchState:'NOT_DISPATCHED',httpStatus:null,requestId:null,bodyComplete:false,bodyBytes:null,jsonReceived:false,expectedModel:null,observedModel:null,responseId:null,usage:null,projectionSha256:null,captureBinding:null,estimatedCostUsd:null,actualBillingUsd:null,validation:'NOT_RUN',release:'HELD',errorCode:null,terminal:false,outcome:null,retry:false,fallback:false,commerceOperations:0};this.add('INIT');}
++ #events:Event[]=[];#state:State;#start=performance.now();directory:string|null=null;
++ constructor(adapterSha256:string){this.#state={schemaVersion:'3.0_DETACHED_INTEGRITY',runtimeSha256:RUNTIME,adapterSha256,configurationSha256:null,payloadSha256:null,authorizationSha256:null,origin:'NONE',validatorOrigin:'NOT_RUN',controllerRelease:'NOT_RUN',attempts:0,dispatchState:'NOT_DISPATCHED',httpStatus:null,requestId:null,bodyComplete:false,bodyBytes:null,jsonReceived:false,expectedModel:null,observedModel:null,responseId:null,usage:null,projectionSha256:null,captureBinding:null,estimatedCostUsd:null,actualBillingUsd:null,validation:'NOT_RUN',release:'HELD',errorCode:null,terminal:false,outcome:null,retry:false,fallback:false,commerceOperations:0};this.add('INIT');}
+  add(phase:Phase,patch:Partial<State>={}){
+-  requireValue(!this.state.terminal,'TERMINAL_IMMUTABLE');Object.assign(this.state,structuredClone(patch));
+-  const body={...this.state,phase,sequence:this.events.length+1,previous:this.events.at(-1)?.eventSha256??null,observedAt:new Date().toISOString(),elapsedMs:performance.now()-this.start};
+-  const event={...body,eventSha256:digest(body)};validateShape(event);if(this.directory)persistEvent(this.directory,event.sequence,event);this.events.push(event);
++  requireValue(!this.#state.terminal,'TERMINAL_IMMUTABLE');
++  const next={...this.#state,...structuredClone(patch)};validateFactTransition(this.#state,next,phase);
++  this.#state=next;
++  const body={...this.#state,phase,sequence:this.#events.length+1,previous:this.#events.at(-1)?.eventSha256??null,observedAt:new Date().toISOString(),elapsedMs:performance.now()-this.#start};
++  const event={...body,eventSha256:digest(body)};validateShape(event);if(this.directory)persistEvent(this.directory,event.sequence,event);this.#events.push(event);
+  }
+- export(){return structuredClone(this.events);}
+- last(){return structuredClone(this.events.at(-1)!);}
++ export(){return structuredClone(this.#events);}
++ last(){return structuredClone(this.#events.at(-1)!);}
+ }
+ export interface VerificationContext {configuration:Configuration|null;authorizationSha256:string|null;payloadSha256:string|null;adapterSha256:string;origin:'NONE'|Origin;}
+ export function verifyEvents(events:Event[],context:VerificationContext){
+@@ -53,9 +73,22 @@
+   requireValue(Number.isFinite(Date.parse(e.observedAt))&&(i===0||e.elapsedMs>=events[i-1].elapsedMs),'EVENT_TIME');
+   requireValue(e.sequence===i+1&&e.previous===previous&&eventSha256===digest(rest),'CHAIN_BINDING');previous=eventSha256;
+   requireValue(i===0?e.phase==='INIT':allowed[previousPhase!]?.includes(e.phase),'PHASE_ORDER');previousPhase=e.phase;
++  if(i>0){
++   validateFactTransition(eventState(events[i-1]),eventState(e),e.phase);
++   const wallDelta=Date.parse(e.observedAt)-Date.parse(events[0].observedAt);
++   const elapsedDelta=e.elapsedMs-events[0].elapsedMs;
++   requireValue(Date.parse(e.observedAt)>=Date.parse(events[i-1].observedAt)&&Math.abs(wallDelta-elapsedDelta)<=100,'CHRONOLOGY_OR_ELAPSED_INCONSISTENT');
++  }else{
++   const baseline=new Journal(context.adapterSha256).last();
++   requireValue(digest(eventState(e))===digest(eventState(baseline)),'INITIAL_FACTS_INVALID');
++  }
+   requireValue(e.adapterSha256===context.adapterSha256&&e.runtimeSha256===RUNTIME,'SOURCE_BINDING');
+   if(e.phase!=='INIT'&&context.configuration){requireValue(e.configurationSha256===digest(context.configuration)&&e.payloadSha256===context.payloadSha256&&e.authorizationSha256===context.authorizationSha256&&e.expectedModel===context.configuration.expectedModel,'AUTHORITY_BINDING');}
+-  if(e.phase==='DISPATCH'){requireValue(!dispatched&&context.configuration,'DISPATCH_PRECONDITIONS');dispatched=true;}
++  if(e.phase==='DISPATCH'){
++   requireValue(!dispatched&&context.configuration,'DISPATCH_PRECONDITIONS');
++   requireValue(context.configuration.mode==='DEVELOPMENT_OFFLINE'&&context.origin==='INJECTED_FAKE_HTTP','OFFLINE_ORIGIN_POLICY');
++   dispatched=true;
++  }
+   if(e.phase==='ACK'){requireValue(dispatched&&e.httpStatus!==null,'ACK_PRECONDITIONS');ack=true;}
+   if(e.phase==='BODY'){requireValue(ack&&e.bodyComplete,'BODY_PRECONDITIONS');body=true;}
+   if(e.phase==='JSON'){requireValue(body&&e.jsonReceived,'JSON_PRECONDITIONS');json=true;}
+@@ -86,6 +119,10 @@
+  if(context.configuration){
+   const gateTime=Date.parse(events.find(e=>e.phase==='GATED')?.observedAt??'');
+   const config=validateGate(context.configuration,authority.permit,authority.payload,authority.trust,gateTime);
++  for(const event of events.filter(e=>e.phase==='DISPATCH')){
++   requireValue(config.mode==='DEVELOPMENT_OFFLINE'&&authority.permit?.domain==='SYNTHETIC_TEST_AUTHORITY'&&context.origin==='INJECTED_FAKE_HTTP','OFFLINE_SIGNED_ORIGIN_POLICY');
++   validateGate(context.configuration,authority.permit,authority.payload,authority.trust,Date.parse(event.observedAt));
++  }
+   requireValue(digest(config)===digest(context.configuration)&&digest(authority.permit)===context.authorizationSha256&&bytesHash(authority.payload)===context.payloadSha256,'SIGNED_AUTHORITY_BINDING');
+  }else requireValue(events.every(e=>e.attempts===0&&e.expectedModel===null&&e.configurationSha256===null&&e.origin==='NONE'),'BLOCKED_PROVENANCE');
+  return verifyEvents(events,context);

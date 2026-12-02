@@ -1,0 +1,13 @@
+# Evidence integrity rules
+
+Source adapter/src/evidence.ts defines schema3.0_DETACHED_INTEGRITY, phaseChanges, validateFactTransition, verifyEvents and verifySignedEvidence. The exported JSON schema checks shape; these functions enforce cross-record semantics. Historical V2 artifacts remain unchanged. No old evidence is silently re-labelled V3.
+
+INIT fixes null/not-observed defaults, source identity and disabled-controller/billing/commerce fields. GATED may introduce configuration, payload, authorization hashes and expected model. DISPATCH alone introduces injected origin, attempt1 and possible-dispatch state. ACK alone introduces status/request ID and acknowledgment state. BODY alone introduces byte count and complete receipt. JSON alone introduces parsed receipt. VALIDATION alone introduces returned identity, usage, projection/metadata binding, validation result and estimated cost. TERMINAL alone introduces terminal outcome, release and error. Any other changed cumulative field is rejected even if its event chain is rehashed. Source fields remain immutable throughout.
+
+The Journal enforces permitted changes before changing its private state. Its events/state/start use ECMAScript private fields. Retrospective verification compares every cumulative observation to its preceding event. It validates the same fact acquisition rules, source/context binding, usage arithmetic, resource limits, null actual billing and terminal prerequisites.
+
+A dispatch requires signed DEVELOPMENT_OFFLINE mode, SYNTHETIC_TEST_AUTHORITY and INJECTED_FAKE_HTTP origin in this candidate. A signed offline fixture cannot authenticate REAL_PROVIDER_HTTP evidence. Future accountable-live evidence is rejected here until a separately reviewed activation/source change explicitly defines that policy.
+
+verifySignedEvidence validates the permit at GATED and at every recorded DISPATCH timestamp. Timestamps must parse, wall time cannot move backward, elapsed time cannot move backward, and wall versus monotonic deltas from INIT must agree within100ms. Clock discontinuity fails closed. This is consistency checking of locally captured timestamps, not authentication of real-world time or a hard execution deadline. Rewriting all timestamps/facts into a consistent fiction may still pass structural/semantic checks; use the separately trusted local attestation and external anchor to detect later changes.
+
+Actual billing remains null. Token estimates are computed from accepted usage and configured rates; they are not invoices. A valid hash chain establishes internal binding, not factual authenticity. Legitimate V3 synthetic traces pass the unchanged37-control suite and targeted signed-baseline checks.

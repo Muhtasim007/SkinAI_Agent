@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-27T02:39:08.423122+06:00",
+  "requiredDeliverables": 13,
+  "csvRows": {
+    "EXPERIMENTAL_READINESS_MATRIX.csv": 19,
+    "MANUSCRIPT_CLAIM_EVIDENCE_MATRIX.csv": 18
+  },
+  "sourcePreservation": {
+    "checked": 1779,
+    "mismatches": [],
+    "trackedWorktreeClean": true
+  },
+  "externalArchivePreservation": {
+    "checked": 3,
+    "mismatches": []
+  },
+  "notebookUnchanged": true,
+  "citedFiles": 55,
+  "citationRangesResolve": true,
+  "wireDecisionOracleChecks": 356,
+  "wireMismatches": [],
+  "originalApplicationAndHistoricalArtifactWrites": 0,
+  "applicationSuitesRerun": 0,
+  "providerSkinGpuDatabaseCartCredentialOperations": 0,
+  "export": "ALLOWLIST_DERIVED_REPORTS_AGGREGATES_AND_AUDIT_TOOLS_ONLY",
+  "secretPatternScan": "NO_MATCH_IN_EXPORT",
+  "limitation": "Pattern scan is supplementary;allowlist exclusion is the primary privacy control. Full private raw evidence and repository inventory intentionally excluded.",
+  "reportGenerationInitialFailure": "Retained CHECKS/REPORT_GENERATION_INITIAL_FAILURE.txt;corrected citation only"
+}

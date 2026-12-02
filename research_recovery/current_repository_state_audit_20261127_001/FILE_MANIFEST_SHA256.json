@@ -1,0 +1,146 @@
+{
+  "entries": [
+    {
+      "path": "CHECKS/AUDIT_CHECKS.json",
+      "sha256": "5ba3b2ba813fb40bfc1d0463c3f2f7a7b20e2833330d4992bfc8b0a40a08b1d2",
+      "bytes": 21332
+    },
+    {
+      "path": "CHECKS/CIOS_SOURCE_CONFLICT.json",
+      "sha256": "e26053f2525e4e309caa4b667dfedb063aeb422ea1afc395b2e604900db8707a",
+      "bytes": 736
+    },
+    {
+      "path": "CHECKS/CORE_DERIVATION_COMPARISON.json",
+      "sha256": "986fb25f6598ff30f744d1b3683dd73ac1f455511680dd1698afed8aaf4c822e",
+      "bytes": 1221
+    },
+    {
+      "path": "CHECKS/EXTERNAL_NEWER_ARTIFACTS.json",
+      "sha256": "0ccce970b128b1ec7e8490e895ec1d837fd9f3fad528c8cc46e2a02222b56e3c",
+      "bytes": 41324
+    },
+    {
+      "path": "CHECKS/FINAL_AUDIT_VALIDATION.json",
+      "sha256": "728e7335036f6d479db4ffd896778c18b8bce0407a60e6c1d503f7156db7532f",
+      "bytes": 1071
+    },
+    {
+      "path": "CHECKS/PRESERVATION_BEFORE.json",
+      "sha256": "3ba39bbf0ca4f249450f9180b1ee653aeb4ecdb967eeb80c075244ad5e43cd58",
+      "bytes": 375859
+    },
+    {
+      "path": "CHECKS/REPORT_GENERATION_INITIAL_FAILURE.txt",
+      "sha256": "e1b0b994ae3a7e7a0000afdbc5cf6bbb2fdc40e4ace3a4b6de7dcb4e0006a2a0",
+      "bytes": 303
+    },
+    {
+      "path": "CHECKS/RQ1_ARCHIVE_MEMBER_HASHES.json",
+      "sha256": "beaaf7acac9b1df59eedbcb68eea0b42145c94c0083f7f7134ff29a010ce4ba9",
+      "bytes": 288
+    },
+    {
+      "path": "CHECKS/RUN004_RECOUNT.json",
+      "sha256": "610703578ed523fce74b03d8e8f0bcbea2115ce60f2da72241e20d40e6f3aae3",
+      "bytes": 8133
+    },
+    {
+      "path": "CHECKS/RUN004_STATE_RECOUNT.json",
+      "sha256": "4a0f51a38f91806526e41c8535752c1b01f4e956c440a09cfd84327c8ae411ed",
+      "bytes": 434
+    },
+    {
+      "path": "CHECKS/SOURCE_PIN_RECHECK.json",
+      "sha256": "cfa74c749e1934f4f434118e0c2a7f43fd0117f8ad704bdb4521ce5a0d485129",
+      "bytes": 1122
+    },
+    {
+      "path": "CHECKS/WIRE_ORACLE_RECOUNT.json",
+      "sha256": "63c1053670b956e3d589f4f61924c0c1324e782448240c6b9b7fa97b667b9707",
+      "bytes": 429
+    },
+    {
+      "path": "CRITICAL_BLOCKERS.md",
+      "sha256": "5602bfa12702c2379c4aa4ad774138bb031e024c5d1f91473f3ce4f7a79b38c9",
+      "bytes": 4379
+    },
+    {
+      "path": "EXECUTIVE_SUMMARY.md",
+      "sha256": "0d3dd1a1eb6ec63a7839893610a8123320f5ce299f5cfde7a0954852faba9e52",
+      "bytes": 6548
+    },
+    {
+      "path": "EXPERIMENTAL_READINESS_MATRIX.csv",
+      "sha256": "494adf19f2e57d93c83c80042a048c5aff28b50dd75246ef5f0c47e3c73a409c",
+      "bytes": 5461
+    },
+    {
+      "path": "HISTORICAL_AUDIT_RECOVERY.md",
+      "sha256": "4e5e90b0e18f469656a0e3dce9932bbc006d4d1f5cd0b7c43c137797fa82a53a",
+      "bytes": 6094
+    },
+    {
+      "path": "MANUSCRIPT_CLAIM_EVIDENCE_MATRIX.csv",
+      "sha256": "ba202da0cfce8271a5d6e28d26f02679dbd93d402c8aa70d2390fa6e43ec1460",
+      "bytes": 6662
+    },
+    {
+      "path": "OFFLINE_TEST_RESULTS.txt",
+      "sha256": "0fd2cab734222e8d83397f96be28838f41054fafe321469a14a11f57dcb2da80",
+      "bytes": 2831
+    },
+    {
+      "path": "PROVIDER_COMPATIBILITY_AUDIT.md",
+      "sha256": "d9bb8bccdea67edca3299369ca82ceefbb78ebbf4e4f6d06014edb93acc77feb",
+      "bytes": 6030
+    },
+    {
+      "path": "RECOMMENDED_NEXT_ACTIONS.md",
+      "sha256": "1ab6cd967d107dfd66a23f0183414a904cfe1108ce041b888b175017c9941cbe",
+      "bytes": 3422
+    },
+    {
+      "path": "REPOSITORY_INVENTORY.md",
+      "sha256": "e24379aecfc51a3c8301f9fbf48f03cf34f6fc134a323662fcc565bd36f928ff",
+      "bytes": 4463
+    },
+    {
+      "path": "RQ2_CONTROLLER_AUDIT.md",
+      "sha256": "b0901b4254def3ecac0423aff5d733a3909629adbff2b72a739691c9044d07e5",
+      "bytes": 9021
+    },
+    {
+      "path": "RQ3_INTEGRATION_AUDIT.md",
+      "sha256": "f578b4695cfa6bcfb7f6cd4659d0b2b51dc9050088a939fe7043eddb36ce0201",
+      "bytes": 4003
+    },
+    {
+      "path": "SOURCE_COMMIT_AND_HASH_MANIFEST.json",
+      "sha256": "021c36da4284c4cc07f0a992d9dfbd2a1684d48e98c432952796d7f7f20bd763",
+      "bytes": 419735
+    },
+    {
+      "path": "VISUAL_MODULE_AUDIT.md",
+      "sha256": "c41cc87595afe0afaec4f28640c17856fc5715739ae649891f9789116cf5903f",
+      "bytes": 6143
+    },
+    {
+      "path": "audit_tools/finalize.py",
+      "sha256": "4b0b9684aa5412ca7e4c52867f2346a5bf67b1762bebc8982c5cab10f4cc98d7",
+      "bytes": 5377
+    },
+    {
+      "path": "audit_tools/recount.py",
+      "sha256": "5e51aca67c4e7db2768673a34d01eb080de40593046bdf8b12c73e7d0c4c7c3b",
+      "bytes": 7247
+    },
+    {
+      "path": "audit_tools/write_reports.py",
+      "sha256": "fcf6549f72c3d687bb5f3a3b413e22d6791cfed889c6952379416e63a740c2da",
+      "bytes": 57583
+    }
+  ],
+  "selfExcluded": true,
+  "zipHashReportedSeparately": true
+}

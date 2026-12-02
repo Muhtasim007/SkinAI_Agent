@@ -1,0 +1,17 @@
+15 |  const row={mode:'DEVELOPMENT_OFFLINE' as const,index:0,rowId:id,rootId:'pair',arm,user:id+'@synthetic.invalid',session:id,rootHash:hash(task),referenceHash:hash('NO_REFERENCE'),operatorBlock:'UNASSIGNED_DEVELOPMENT_ONLY' as const,timeBlock:'DEVELOPMENT_ONLY' as const};
+16 |  return new IsolatedNativeMappedStagePort(join(dir,'state'),row,[],task,'NONE',new FixtureClock());
+17 | }
+18 | const capability={capabilityClass:'EXTERNALLY_PROVISIONED_NOT_FROM_JSON' as const,execute:async():Promise<never>=>{throw Error('unused during constructor check')}};
+19 | const pair=buildExternallyInjectedPairCandidate({capability,publicTask:task,shared,provisionalModel:'gpt-fixture',stagePorts:{C_STAR:port('C*'),D:port('D')}});
+20 | for(const adapter of [pair.C_STAR,pair.D])assert.ok(adapter instanceof ResponsesSessionCandidate,'External pair selected a session outside V5.3');
+                                                      ^
+AssertionError: External pair selected a session outside V5.3
+ generatedMessage: false,
+     actual: false,
+   expected: true,
+   operator: "==",
+       code: "ERR_ASSERTION"
+
+      at $REPO/research_recovery/v53_external_pair_20261127_001/candidate/tests/connection.ts:20:50
+
+Bun v1.3.14 (macOS arm64)

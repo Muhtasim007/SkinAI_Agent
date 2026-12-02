@@ -1,0 +1,47 @@
+{
+  "baseline": "research_recovery/v53_security_acceptance_20261127_001",
+  "candidate": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf",
+  "originalCore": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+  "previousBaseline": "5247badf19bd4b8777318c6bf238e129675b32095cdba5b5d5b9a2fbb43cc7cc",
+  "packageChecksumsVerified": 720,
+  "boundEntriesVerified": 638,
+  "baselineChanged": false,
+  "postRunPackageChecksumsVerified": 720,
+  "postRunBoundEntriesVerified": 638,
+  "mismatches": [],
+  "runtimeSourceChanged": false,
+  "testsAddedOutsideRuntimeBinding": true,
+  "baselineZipSha256": "4d5edae20932bf2e50fd5e8b7242a68306f7a84ead6bbec1265071c92fa47799",
+  "sourceFiles": [
+    {
+      "path": "src/controller_session_v5_3.ts",
+      "sha256": "d162ea8f9f76dd0828a779c299a8f6f4b5d26ddaa7a47f6ff857ed6a0963b99f",
+      "lines": 187
+    },
+    {
+      "path": "src/response_boundary.ts",
+      "sha256": "0b653843012038b22f9ec5e3af6ad4ba2ea1bb56a0768d3b3caef37dad1a0904",
+      "lines": 235
+    },
+    {
+      "path": "synthetic_core_candidate/runtime/src/engine.ts",
+      "sha256": "43a4d81001760f08554b5edc109d98df76dbe25a230117e442cc6b88158d860c",
+      "lines": 156
+    },
+    {
+      "path": "synthetic_core_candidate/runtime/src/transport.ts",
+      "sha256": "bd77bdc715b28196016979041c1ae86c3f5e853dfea19a3550c3d2cfbff7bfc8",
+      "lines": 19
+    },
+    {
+      "path": "synthetic_core_candidate/src/dispatch_once.ts",
+      "sha256": "e9429338ec89441385a91032c480885048ef73b1dc8a12ff251ba8ce4f7a051d",
+      "lines": 16
+    },
+    {
+      "path": "synthetic_core_candidate/src/external_injection_candidate.ts",
+      "sha256": "59c2c38ac4ae84fc85f2d77cfc90eb1707d8007e447b16daebdaade90643baf5",
+      "lines": 87
+    }
+  ]
+}

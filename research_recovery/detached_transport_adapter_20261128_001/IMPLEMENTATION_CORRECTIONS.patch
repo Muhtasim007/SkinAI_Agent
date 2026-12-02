@@ -1,0 +1,102 @@
+--- run003-entry-regression/adapter.ts
++++ adapter/src/adapter.ts
+@@ -41,14 +41,14 @@
+    requireValue(reply.status<300||reply.status>=400,'REDIRECT_DENIED');
+    requireValue(reply.contentEncoding===null||reply.contentEncoding.trim().toLowerCase()==='identity','ENCODING_DENIED');
+    requireValue(reply.contentType?.split(';')[0].trim().toLowerCase()==='application/json','CONTENT_TYPE_DENIED');
+-   const decoder=new TextDecoder('utf-8',{fatal:true});let text='',size=0;
++   const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});let text='',size=0;
+    for await(const chunk of reply.body){requireValue(active,'LATE_COMPLETION');requireValue(chunk instanceof Uint8Array,'BODY_CHUNK_INVALID');size+=chunk.byteLength;requireValue(size<=c!.maxBodyBytes,'BODY_LIMIT');text+=decoder.decode(chunk,{stream:true});}
+-   text+=decoder.decode();requireValue(active,'LATE_COMPLETION');
++   text+=decoder.decode();if(text.charCodeAt(0)===0xfeff)text=text.slice(1);requireValue(active,'LATE_COMPLETION');
+    j.add('BODY',{bodyComplete:true,bodyBytes:size});
+    try{JSON.parse(text);}catch{return {outcome:'INCONCLUSIVE' as const,code:'MALFORMED_JSON',diagnostic:null};}
+    j.add('JSON',{jsonReceived:true});
+    if(reply.status<200||reply.status>=300)return {outcome:'INCONCLUSIVE' as const,code:'HTTP_NON_SUCCESS',diagnostic:null};
+-   const validation=await validateCapture(text,reply.status,requestId,payload,c!);requireValue(active,'LATE_COMPLETION');
++   const validation=await validateCapture(text,reply.status,requestId,payload,c!,size);requireValue(active,'LATE_COMPLETION');
+    const estimatedCostUsd=validation.usage?(validation.usage.inputTokens*c!.inputUsdPerMillion+validation.usage.outputTokens*c!.outputUsdPerMillion)/1e6:null;
+    j.add('VALIDATION',{validatorOrigin:'LOCAL_VALIDATION_REPLAY',validation:validation.accepted?'VALIDATED':'HELD',observedModel:validation.observedModel,responseId:validation.responseId,usage:validation.usage,projectionSha256:validation.projectionSha256,captureBinding:validation.captureBinding,estimatedCostUsd});
+    return {outcome:validation.accepted?'COMPATIBLE_WITHIN_TESTED_REQUEST' as const:validation.inconclusive?'INCONCLUSIVE' as const:'INCOMPATIBLE' as const,code:validation.code,diagnostic:validation.diagnostic};
+--- run003-entry-regression/bridge.ts
++++ adapter/src/bridge.ts
+@@ -2,7 +2,7 @@
+ import {requireValue,digest,RUNTIME,type Configuration} from './contracts';
+ const safeId=(v:unknown)=>typeof v==='string'&&/^[A-Za-z0-9_.:-]{1,256}$/.test(v)&&!/^sk-/i.test(v)?v:null;
+ /** One in-memory replay into the unchanged validator. No network or controller is imported. */
+-export async function validateCapture(text:string,status:number,requestId:string|null,payload:Uint8Array,c:Configuration){
++export async function validateCapture(text:string,status:number,requestId:string|null,payload:Uint8Array,c:Configuration,capturedBytes:number){
+  const request=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(payload));
+  const boundary=new ResponseBoundaryV53(async()=>({status,requestId,body:new Response(text).body}),{
+   expectedModel:c.expectedModel,maxBodyBytes:c.maxBodyBytes,maxInputTokens:c.maxInputTokens,maxOutputTokens:c.maxOutputTokens,maxCalls:1,timeoutMs:c.timeoutMs});
+@@ -17,7 +17,7 @@
+  const usage=accepted?{inputTokens:raw.usage.input_tokens,outputTokens:raw.usage.output_tokens,totalTokens:raw.usage.total_tokens??null}:null;
+  const projectionSha256=accepted?evidence.publicProjectionSha256:null;
+  return {accepted,inconclusive:missingUsage||raw.status==='incomplete'||requestId===null,observedModel:safeId(raw.model),responseId:safeId(raw.id),usage,projectionSha256,
+-  captureBinding:accepted?digest({payloadSha256:c.payloadSha256,projectionSha256,runtimeSha256:RUNTIME,bodyBytes:Buffer.byteLength(text),requestId}):null,
++  captureBinding:accepted?digest({payloadSha256:c.payloadSha256,projectionSha256,runtimeSha256:RUNTIME,bodyBytes:capturedBytes,requestId}):null,
+   // Export only the frozen validator's bounded diagnostic states, never its response DTO or opaque items.
+   diagnostic:{origin:'LOCAL_VALIDATION_REPLAY',validatorOrigin:'INJECTED_FAKE_HTTP',envelopeOrigin:'IMMUTABLE_OFFLINE_CONTROL',httpAcknowledgement:evidence.httpAcknowledgement,jsonReceipt:evidence.jsonReceipt,modelValidation:evidence.modelValidation,shapeSha256:evidence.shapeSha256,reasonCode:code},code:accepted?null:'RESPONSE_CONTRACT_HELD'};
+ }
+--- run003-entry-regression/contracts.ts
++++ adapter/src/contracts.ts
+@@ -27,7 +27,7 @@
+  requireValue(Object.keys(c).length===fields.length&&Object.keys(c).every(k=>fields.includes(k)),'CONFIGURATION_FIELDS');
+  requireValue(c.endpoint===ENDPOINT&&c.method==='POST','ENDPOINT_NOT_ALLOWED');
+  requireValue(c.version==='DETACHED_V1'&&c.runtimeSha256===RUNTIME&&['DEVELOPMENT_OFFLINE','LIVE_CANARY'].includes(c.mode),'CONFIGURATION_BINDING');
+- requireValue(typeof c.model==='string'&&/^gpt-[a-zA-Z0-9_.-]{1,80}$/.test(c.model)&&c.model===c.expectedModel,'MODEL_REQUIRED');
++ requireValue(typeof c.model==='string'&&/^[A-Za-z0-9_.:-]{1,256}$/.test(c.model)&&!/^sk-/i.test(c.model)&&c.model===c.expectedModel,'MODEL_REQUIRED');
+  for(const key of ['maxInputTokens','maxOutputTokens','maxRequestBytes','maxBodyBytes','timeoutMs'] as const)requireValue(Number.isSafeInteger(c[key])&&c[key]>0,'POSITIVE_LIMIT_REQUIRED');
+  requireValue(c.maxBodyBytes<=200000&&c.maxRequestBytes<=262144&&c.maxRequests===1,'RESOURCE_POLICY');
+  requireValue(Number.isFinite(c.financialCeilingUsd)&&c.financialCeilingUsd>0,'FINANCIAL_CEILING_REQUIRED');
+--- run003-entry-regression/live_https.ts
++++ adapter/src/live_https.ts
+@@ -6,7 +6,7 @@
+  constructor(private readonly credential:()=>Promise<string>){}
+  async send(_bytes:Uint8Array,_signal:AbortSignal):Promise<Reply>{throw Error('LIVE_DISPATCH_DISABLED');}
+  /** Reviewable HTTPS implementation. Unreachable from public send in this source version. */
+- private async requestOnce(bytes:Uint8Array,signal:AbortSignal):Promise<Reply>{
++ async #requestOnce(bytes:Uint8Array,signal:AbortSignal):Promise<Reply>{
+   requireValue(!signal.aborted,'ABORTED_BEFORE_DISPATCH');
+   const credential=await this.credential();
+   requireValue(!signal.aborted,'ABORTED_BEFORE_DISPATCH');
+--- run009-utf8-diagnostic/adapter.ts
++++ adapter/src/adapter.ts
+@@ -41,14 +41,14 @@
+    requireValue(reply.status<300||reply.status>=400,'REDIRECT_DENIED');
+    requireValue(reply.contentEncoding===null||reply.contentEncoding.trim().toLowerCase()==='identity','ENCODING_DENIED');
+    requireValue(reply.contentType?.split(';')[0].trim().toLowerCase()==='application/json','CONTENT_TYPE_DENIED');
+-   const decoder=new TextDecoder('utf-8',{fatal:true});let text='',size=0;
++   const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});let text='',size=0;
+    for await(const chunk of reply.body){requireValue(active,'LATE_COMPLETION');requireValue(chunk instanceof Uint8Array,'BODY_CHUNK_INVALID');size+=chunk.byteLength;requireValue(size<=c!.maxBodyBytes,'BODY_LIMIT');text+=decoder.decode(chunk,{stream:true});}
+-   text+=decoder.decode();requireValue(active,'LATE_COMPLETION');
++   text+=decoder.decode();if(text.charCodeAt(0)===0xfeff)text=text.slice(1);requireValue(active,'LATE_COMPLETION');
+    j.add('BODY',{bodyComplete:true,bodyBytes:size});
+    try{JSON.parse(text);}catch{return {outcome:'INCONCLUSIVE' as const,code:'MALFORMED_JSON',diagnostic:null};}
+    j.add('JSON',{jsonReceived:true});
+    if(reply.status<200||reply.status>=300)return {outcome:'INCONCLUSIVE' as const,code:'HTTP_NON_SUCCESS',diagnostic:null};
+-   const validation=await validateCapture(text,reply.status,requestId,payload,c!);requireValue(active,'LATE_COMPLETION');
++   const validation=await validateCapture(text,reply.status,requestId,payload,c!,size);requireValue(active,'LATE_COMPLETION');
+    const estimatedCostUsd=validation.usage?(validation.usage.inputTokens*c!.inputUsdPerMillion+validation.usage.outputTokens*c!.outputUsdPerMillion)/1e6:null;
+    j.add('VALIDATION',{validatorOrigin:'LOCAL_VALIDATION_REPLAY',validation:validation.accepted?'VALIDATED':'HELD',observedModel:validation.observedModel,responseId:validation.responseId,usage:validation.usage,projectionSha256:validation.projectionSha256,captureBinding:validation.captureBinding,estimatedCostUsd});
+    return {outcome:validation.accepted?'COMPATIBLE_WITHIN_TESTED_REQUEST' as const:validation.inconclusive?'INCONCLUSIVE' as const:'INCOMPATIBLE' as const,code:validation.code,diagnostic:validation.diagnostic};
+--- run009-utf8-diagnostic/bridge.ts
++++ adapter/src/bridge.ts
+@@ -2,7 +2,7 @@
+ import {requireValue,digest,RUNTIME,type Configuration} from './contracts';
+ const safeId=(v:unknown)=>typeof v==='string'&&/^[A-Za-z0-9_.:-]{1,256}$/.test(v)&&!/^sk-/i.test(v)?v:null;
+ /** One in-memory replay into the unchanged validator. No network or controller is imported. */
+-export async function validateCapture(text:string,status:number,requestId:string|null,payload:Uint8Array,c:Configuration){
++export async function validateCapture(text:string,status:number,requestId:string|null,payload:Uint8Array,c:Configuration,capturedBytes:number){
+  const request=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(payload));
+  const boundary=new ResponseBoundaryV53(async()=>({status,requestId,body:new Response(text).body}),{
+   expectedModel:c.expectedModel,maxBodyBytes:c.maxBodyBytes,maxInputTokens:c.maxInputTokens,maxOutputTokens:c.maxOutputTokens,maxCalls:1,timeoutMs:c.timeoutMs});
+@@ -17,7 +17,7 @@
+  const usage=accepted?{inputTokens:raw.usage.input_tokens,outputTokens:raw.usage.output_tokens,totalTokens:raw.usage.total_tokens??null}:null;
+  const projectionSha256=accepted?evidence.publicProjectionSha256:null;
+  return {accepted,inconclusive:missingUsage||raw.status==='incomplete'||requestId===null,observedModel:safeId(raw.model),responseId:safeId(raw.id),usage,projectionSha256,
+-  captureBinding:accepted?digest({payloadSha256:c.payloadSha256,projectionSha256,runtimeSha256:RUNTIME,bodyBytes:Buffer.byteLength(text),requestId}):null,
++  captureBinding:accepted?digest({payloadSha256:c.payloadSha256,projectionSha256,runtimeSha256:RUNTIME,bodyBytes:capturedBytes,requestId}):null,
+   // Export only the frozen validator's bounded diagnostic states, never its response DTO or opaque items.
+   diagnostic:{origin:'LOCAL_VALIDATION_REPLAY',validatorOrigin:'INJECTED_FAKE_HTTP',envelopeOrigin:'IMMUTABLE_OFFLINE_CONTROL',httpAcknowledgement:evidence.httpAcknowledgement,jsonReceipt:evidence.jsonReceipt,modelValidation:evidence.modelValidation,shapeSha256:evidence.shapeSha256,reasonCode:code},code:accepted?null:'RESPONSE_CONTRACT_HELD'};
+ }

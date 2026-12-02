@@ -1,0 +1,36 @@
+AUDIT_MODE=READ_ONLY_STATE_RECOVERY
+AUDIT_DATE=2026-11-27_ASIA_DHAKA
+NEW_APPLICATION_TESTS_RUN=0
+NEW_TYPECHECKS_RUN=0
+NEW_INFERENCE_OR_BENCHMARK_RUNS=0
+PROVIDER_REQUESTS=0
+SKIN_GPU_REQUESTS=0
+DATABASE_OPERATIONS=0
+CREDENTIAL_FILES_OR_VALUES_READ=0
+REAL_CART_OPERATIONS=0
+REASON_FOR_NO_SUITE_RERUN=Source/hash/raw-result inspection is sufficient for this state audit. Several historical suites import missing external ledgers or DB/model seams. No broad suite was needed or represented as current validation.
+
+NEW READ-ONLY CHECKS:193/193 pass in CHECKS/AUDIT_CHECKS.json. These include178 matching per-fixture payload/oracle pairs, source-file/aggregate pins, ZIP CRC and row cardinalities; they are artifact checks, NOT193 software test cases or scientific outcomes. Check code audit_tools/recount.py imports only Python stdlib; no application imports/service initialization. No packages installed. Existing source code, notebooks and models were never executed.
+
+PRESERVED RESULTS (read/recounted; not reexecuted):
+Core R1/R2:80/80 final tests,74 negative,973 assertions;initial4 repro failures retained.
+Study interface:92/92,86 negative/boundary,72 explicit rejection tests.
+Paired runner:33/33 final,30 negative;earlier compile/9/8 failures retained.
+Native provider candidate:50/50 final targeted;3 native/provider/human categories blocked.
+Synthetic candidate:38/38 reported;external capability typed/not executed.
+Early13Oct native V5.3:53/53 unit checks,not the23Oct boundary suite.
+Phase4A:39 integration PASS and53 unit PASS;disposable DB historical only;model/human mocks.
+Phase4B:annotation/UI/scoring mock mechanics;actual independent ratings0.
+23Oct V5.3 boundary original report:53/53;live compatibility=false.
+25Oct author-led suite:52/53;all46 negative PASS;failure MISSING_HISTORICAL_INPUT original paid HTTP ledger. NO conversion to53/53.
+Run004 wire:178 unique controls x2=356 component decisions.
+Legacy:correct_accept3,false_rejection72,policy_unsafe_acceptance17,correct_hold86.
+V5.3:correct_accept75,false_rejection0,policy_unsafe_acceptance0,correct_hold103.
+Run004 integration:40 mechanical PASS;workflow COMPLETED10,UNKNOWN_STATE28,FAILED2;humanSemanticReview UNKNOWN40.
+Run004 provenance:7 PASS.
+Run004 mutation:5KILLED,1SURVIVED,1INVALID_MUTANT;invalid excluded from valid mutation denominator. No new mutant execution.
+V5.2 live smoke:18 rows,16completed,2failed,19dispatches,17responses,1approved historical synthetic mutation;semantic unscored18.
+
+These are author-controlled development records, not independent external replication, clinical validation, C*/D superiority, or current provider compatibility. Full evidence and limitations in report-specific citations and manifest.
+
+Audit date: 27 November 2026, Asia/Dhaka. Read-only state recovery; no authority or scientific outcome is created.

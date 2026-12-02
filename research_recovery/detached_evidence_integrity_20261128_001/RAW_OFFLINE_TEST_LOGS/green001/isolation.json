@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/usr/bin/sandbox-exec",
+    "-p",
+    "(version 1)(allow default)(deny network*)(deny process-fork)(deny process-exec (require-not (literal \"$USER_HOME/.bun/bin/bun\")))(deny file-read-data (require-not (require-any (subpath \"$REPO/research_recovery/detached_evidence_integrity_20261128_001/adapter\") (subpath \"$REPO/research_recovery/detached_evidence_integrity_20261128_001/RUNNABLE_OFFLINE_TESTS\") (subpath \"$REPO/research_recovery/native_v4/environment/node_modules\") (subpath \"/usr/lib\") (subpath \"/usr/share\") (subpath \"/System\") (subpath \"/Library/Apple\") (subpath \"/private/var/db/dyld\") (subpath \"/private/var/db/timezone\") (literal \"$USER_HOME/.bun/bin/bun\") (literal \"/dev/null\") (literal \"/dev/random\") (literal \"/dev/urandom\") (literal \"$REPO/research_recovery/detached_evidence_integrity_20261128_001\") (literal \"$REPO/research_recovery\") (literal \"$REPO\") (literal \"$USER_HOME/Desktop\") (literal \"$USER_HOME\") (literal \"/Users\") (literal \"/\") (literal \"$REPO/research_recovery/native_v4/environment\") (literal \"$REPO/research_recovery/native_v4\") (literal \"$REPO/research_recovery\") (literal \"$REPO\") (literal \"$USER_HOME/Desktop\") (literal \"$USER_HOME\") (literal \"/Users\") (literal \"/\") (literal \"$USER_HOME/.bun/bin\") (literal \"$USER_HOME/.bun\") (literal \"$USER_HOME\") (literal \"/Users\") (literal \"/\") (literal \"$REPO/research_recovery/detached_evidence_integrity_20261128_001/adapter/\") (literal \"$REPO/research_recovery/detached_evidence_integrity_20261128_001/\") (literal \"$REPO/research_recovery/\") (literal \"$REPO/\") (literal \"$USER_HOME/Desktop/\") (literal \"$USER_HOME/\") (literal \"/Users/\") (literal \"$REPO/research_recovery/native_v4/environment/\") (literal \"$REPO/research_recovery/native_v4/\") (literal \"$REPO/research_recovery/\") (literal \"$REPO/\") (literal \"$USER_HOME/Desktop/\") (literal \"$USER_HOME/\") (literal \"/Users/\") (literal \"$USER_HOME/.bun/bin/\") (literal \"$USER_HOME/.bun/\") (literal \"$USER_HOME/\") (literal \"/Users/\"))))(deny file-write* (require-not (require-any (subpath \"$REPO/research_recovery/detached_evidence_integrity_20261128_001/adapter/logs/green001\")(subpath \"$REPO/research_recovery/detached_evidence_integrity_20261128_001/adapter/artifacts\"))))",
+    "$USER_HOME/.bun/bin/bun",
+    "--no-env-file",
+    "--no-install",
+    "--config=/dev/null",
+    "-e",
+    "import fs from 'node:fs';import net from 'node:net';try {fs.readFileSync(process.argv[1]);throw Error('private readable')}catch(e){if(!['EPERM','EACCES'].includes(e.code)) throw e}; const server=net.createServer();await new Promise((ok,fail)=>server.on('error',e=>['EACCES','EPERM'].includes(e.code)?ok():fail(e)).listen(0,'127.0.0.1',()=>fail(Error('network allowed')))); console.log('PRIVATE_READ_AND_SOCKET_LISTEN_DENIED')",
+    "$REPO/research_recovery/detached_evidence_integrity_20261128_001/custodian-probe.txt"
+  ],
+  "cwd": "candidate",
+  "exitCode": 0
+}

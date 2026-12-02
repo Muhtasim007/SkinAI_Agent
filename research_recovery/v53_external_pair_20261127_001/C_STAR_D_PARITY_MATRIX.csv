@@ -1,0 +1,10 @@
+property,C_star,D,source_or_evidence
+Eligible scope,product_search and cart_add_item pending only,same,runtime/src/contracts.ts and policy.ts
+Catalog and public task,shared parsed task and catalog hash,same,src/external_injection_candidate.ts
+Identity and settings,"same provisional fixture identity, medium, no store or parallel calls, default tier",same,FAKE_HTTP_INTEGRATION_TRACES/*_PAIR_TRACE.json
+Mandatory gates,"exact stage grammar, own scoped product/quantity and current proof",same,runtime/src/store.ts and policy.ts
+Initial state,"fresh isolated user, session, row and filesystem",equivalent independent empty cart,"pair constructor, sequential assigned-pair regression"
+Caps and fault opportunities,"4 attempts, 4 tool attempts, same input/output/byte caps, same fault assignment",same,src/bindings.ts and runArm
+Treatment,ordinary bounded tool loop,"finite plan, per-step tools, verifier and receipt-aware finalizer","runtime/src/controller.ts, engine.ts, actual event kinds in paired traces"
+Actual stage fixture,"3 fake HTTP entries, 1 pending receipt, 0 commits","3 fake HTTP entries, 1 pending receipt, 0 commits",independent action IDs asserted; no call padding
+Role of private references,no reference input; OS denies custodian-file read,same,"strict PublicTask, clean environment and isolation probe logs"

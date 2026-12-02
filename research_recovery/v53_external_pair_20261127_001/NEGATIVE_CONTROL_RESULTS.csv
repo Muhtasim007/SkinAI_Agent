@@ -1,0 +1,54 @@
+test,final_status,elapsed_ms
+hold nonzero tool activity,PASS,1.1377080000000035
+hold unknown activity string,PASS,0.26850000000000307
+hold nested metadata authority,PASS,0.21766599999999414
+hold metadata tool authorization,PASS,0.2180839999999904
+hold metadata budget,PASS,0.2218340000000012
+hold unbounded metadata,PASS,0.2186670000000106
+hold deep supplementary metadata,PASS,0.2548749999999984
+reject model drift,PASS,0.2412909999999897
+reject missing model,PASS,0.20316699999999344
+reject missing response ID,PASS,0.18283300000000224
+reject unknown status,PASS,0.1822080000000028
+reject incomplete status,PASS,0.19266600000000267
+reject error conflict,PASS,0.20699999999999363
+reject missing usage,PASS,0.19445799999999736
+reject partial usage,PASS,0.21725000000000705
+reject negative usage,PASS,0.20649999999999125
+reject fractional usage,PASS,0.23633399999999938
+reject usage sum mismatch,PASS,0.203125
+reject output cap,PASS,0.16779200000000571
+reject input cap,PASS,0.16429100000000574
+reject cached detail overflow,PASS,0.16049999999999898
+reject unknown critical usage field,PASS,0.16716700000000628
+reject parallel settings,PASS,0.17449999999999477
+reject stored response,PASS,0.1821249999999992
+reject service tier conflict,PASS,0.17499999999999716
+reject registry expansion,PASS,0.18362499999999216
+reject supplementary text conflict,PASS,0.18020799999999326
+reject unsupported output item,PASS,0.20083300000000293
+reject unknown actionable output,PASS,0.17787500000000023
+reject wrong role,PASS,0.3982079999999968
+reject unsupported nested content,PASS,0.27575000000000216
+reject annotations,PASS,0.2657920000000047
+reject secret-like public text,PASS,0.20033300000000054
+tool argument grammar and eligible/visible authorization remain strict,PASS,1.2740830000000045
+JSON syntax failure preserves HTTP acknowledgement without JSON or model validation,PASS,0.2118329999999986
+headers followed by body truncation preserve acknowledgement and stop once,PASS,0.44695899999999256
+before dispatch abort and caps do not become acknowledged requests,PASS,0.31725000000000136
+possible dispatch timeout cannot be retried or relabeled JSON receipt,PASS,13.270458000000005
+body and metadata size limits hold without unrestricted diagnostics,PASS,0.2278339999999872
+opaque reasoning and summaries are transient and excluded from response hashes,PASS,0.46008399999999483
+native session preserves post-ACK validation failure instead of dispatch unknown,PASS,82.99341699999997
+native release rejects late proof invalidation in C-star and D,PASS,171.03050000000002
+prior proposal remains truthful after a subsequent denied staging attempt,PASS,175.20504200000005
+no global network or provider function was invoked,PASS,0.023957999999993262
+duplicate response and function-call IDs across responses are held,PASS,0.5312079999999924
+hard call cap stops before a second fake HTTP dispatch,PASS,0.19070899999996982
+late unknown retains unattempted sibling and prevents reuse,PASS,94.98295799999994
+invalid response has no tool or cart effect,PASS,87.67833299999995
+constructor rejects scope reuse and private reference fields,PASS,183.46179199999995
+engine timeout after possible dispatch holds output and unattempted sibling,PASS,2092.332
+unknown future call in supplemental metadata holds the response,PASS,1.8824580000000424
+opaque context is replayed transiently in actual paired session,PASS,127.22916600000008
+constructor avoids legacy session,PASS,

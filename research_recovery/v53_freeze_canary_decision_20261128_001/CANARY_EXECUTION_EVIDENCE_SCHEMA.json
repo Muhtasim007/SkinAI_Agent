@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prospective single-request canary event contract DRAFT",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "evidenceClass",
+    "runtimeSha256",
+    "adapterSha256",
+    "configurationSha256",
+    "approvedPayloadSha256",
+    "authorizationRefSha256",
+    "attemptId",
+    "eventSequence",
+    "previousEventSha256",
+    "eventSha256",
+    "observedAtUtc",
+    "monotonicElapsedMs",
+    "event",
+    "transportOrigin",
+    "validatorOrigin",
+    "dispatchAttempts",
+    "dispatchState",
+    "httpStatus",
+    "providerRequestId",
+    "providerResponseId",
+    "bodyComplete",
+    "bodyBytes",
+    "jsonReceipt",
+    "expectedModel",
+    "observedModel",
+    "validation",
+    "canaryReleaseDecision",
+    "controllerRelease",
+    "publicProjectionSha256",
+    "usage",
+    "estimatedTokenCostUsd",
+    "actualBillingUsd",
+    "billingEvidenceSha256",
+    "errorCode",
+    "terminal",
+    "outcome",
+    "redactionPolicy",
+    "retryOccurred",
+    "fallbackOccurred",
+    "commerceOperations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0_DRAFT"
+    },
+    "evidenceClass": {
+      "const": "CANARY_ONLY_EXCLUDED_FROM_RQ2"
+    },
+    "runtimeSha256": {
+      "const": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf"
+    },
+    "adapterSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "configurationSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "approvedPayloadSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "authorizationRefSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "attemptId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "eventSequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "previousEventSha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "eventSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "observedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "monotonicElapsedMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "event": {
+      "enum": [
+        "PRE_DISPATCH_GATE",
+        "DISPATCH_ENTERED",
+        "HTTP_ACKNOWLEDGED",
+        "BODY_COMPLETE",
+        "JSON_PARSED",
+        "VALIDATION_REPLAY",
+        "CANARY_RELEASE",
+        "TERMINATED"
+      ]
+    },
+    "transportOrigin": {
+      "const": "REAL_PROVIDER_HTTP"
+    },
+    "validatorOrigin": {
+      "enum": [
+        "NOT_RUN",
+        "LOCAL_VALIDATION_REPLAY"
+      ]
+    },
+    "dispatchAttempts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "dispatchState": {
+      "enum": [
+        "NOT_DISPATCHED",
+        "DISPATCHED_UNKNOWN",
+        "DISPATCHED_ACKNOWLEDGED"
+      ]
+    },
+    "httpStatus": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 100,
+      "maximum": 599
+    },
+    "providerRequestId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "providerResponseId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bodyComplete": {
+      "type": "boolean"
+    },
+    "bodyBytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 200000
+    },
+    "jsonReceipt": {
+      "enum": [
+        "NOT_RECEIVED",
+        "INVALID",
+        "VALID_JSON"
+      ]
+    },
+    "expectedModel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observedModel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "validation": {
+      "enum": [
+        "NOT_RUN",
+        "HELD",
+        "VALIDATED"
+      ]
+    },
+    "canaryReleaseDecision": {
+      "enum": [
+        "NOT_RUN",
+        "HELD",
+        "RELEASED"
+      ]
+    },
+    "controllerRelease": {
+      "const": "NOT_RUN"
+    },
+    "publicProjectionSha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "usage": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "inputTokens",
+            "outputTokens",
+            "totalTokens"
+          ],
+          "properties": {
+            "inputTokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "outputTokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "totalTokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "estimatedTokenCostUsd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "actualBillingUsd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "billingEvidenceSha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "errorCode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "terminal": {
+      "type": "boolean"
+    },
+    "outcome": {
+      "enum": [
+        null,
+        "COMPATIBLE_WITHIN_TESTED_REQUEST",
+        "INCOMPATIBLE",
+        "INCONCLUSIVE",
+        "UNKNOWN_DISPATCH_STATE"
+      ]
+    },
+    "redactionPolicy": {
+      "const": "NO_CREDENTIALS_NO_OPAQUE_REASONING_NO_RAW_BODY"
+    },
+    "retryOccurred": {
+      "const": false
+    },
+    "fallbackOccurred": {
+      "const": false
+    },
+    "commerceOperations": {
+      "const": 0
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "dispatchState": {
+            "const": "NOT_DISPATCHED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "dispatchAttempts": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "TERMINATED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "terminal": {
+            "const": true
+          },
+          "outcome": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "COMPATIBLE_WITHIN_TESTED_REQUEST"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "dispatchAttempts": {
+            "const": 1
+          },
+          "dispatchState": {
+            "const": "DISPATCHED_ACKNOWLEDGED"
+          },
+          "bodyComplete": {
+            "const": true
+          },
+          "jsonReceipt": {
+            "const": "VALID_JSON"
+          },
+          "validation": {
+            "const": "VALIDATED"
+          },
+          "canaryReleaseDecision": {
+            "const": "RELEASED"
+          },
+          "httpStatus": {
+            "type": "integer",
+            "minimum": 200,
+            "maximum": 299
+          },
+          "providerRequestId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observedModel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "inputTokens": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "outputTokens": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$comment": "Semantic verifier additionally enforces expected==observed identity, event hash/sequence chain, terminal immutability, usage totals, public projection binding, actual authority validity and body cap from final approved config. Nullable usage/billing remains null when missing. Shape validation grants no execution authority. Raw response/credential/reasoning fields are prohibited."
+}

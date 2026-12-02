@@ -1,0 +1,13 @@
+first_arm,second_arm,case,passed,dispatches,sibling_status,state_observation
+C_STAR,D,near deadline valid response C_STAR,PASS,2,completed in near-success or unexecuted in semantics control,see raw result
+C_STAR,D,late successful HTTP C_STAR,PASS,1,UNATTEMPTED,known local state
+C_STAR,D,late successful BODY C_STAR,PASS,1,UNATTEMPTED,known local state
+C_STAR,D,late successful PENDING_HTTP C_STAR,PASS,3,UNATTEMPTED,known local state
+C_STAR,D,deadline during synchronous tool continuation C_STAR,PASS,see observations,completed in near-success or unexecuted in semantics control,see raw result
+C_STAR,D,deadline during synchronous validation C_STAR,PASS,see observations,completed in near-success or unexecuted in semantics control,see raw result
+D,C_STAR,near deadline valid response D,PASS,2,completed in near-success or unexecuted in semantics control,see raw result
+D,C_STAR,late successful HTTP D,PASS,1,UNATTEMPTED,known local state
+D,C_STAR,late successful BODY D,PASS,1,UNATTEMPTED,known local state
+D,C_STAR,late successful PENDING_HTTP D,PASS,3,UNATTEMPTED,known local state
+D,C_STAR,deadline during synchronous tool continuation D,PASS,see observations,completed in near-success or unexecuted in semantics control,see raw result
+D,C_STAR,deadline during synchronous validation D,PASS,see observations,completed in near-success or unexecuted in semantics control,see raw result

@@ -1,0 +1,7 @@
+error: Cannot read file "$USER_HOME/": EPERM
+
+error: Cannot read file "$REPO/": EPERM
+
+error: Cannot read file "$REPO/research_recovery/": EPERM
+
+error: Cannot read file "$REPO/research_recovery/tsconfig.json": EPERM

@@ -1,0 +1,22 @@
+{
+  "authorized": false,
+  "provider": "OpenAI historical evidence only",
+  "model": null,
+  "max_requests_proposed": 1,
+  "max_output_tokens_proposed": 128,
+  "max_input_tokens_proposed": 16000,
+  "max_request_bytes_proposed": 262144,
+  "financial_ceiling_usd": null,
+  "required": [
+    "source and security acceptance",
+    "selected model and current compatibility policy",
+    "approved financial ceiling and pricing",
+    "scoped credentials and explicit dated authorization",
+    "controlled no-commit state",
+    "late-completion safety verification"
+  ],
+  "retry": false,
+  "fallback": false,
+  "PILOT_READY": false,
+  "confirmatory_authorized": false
+}

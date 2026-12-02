@@ -1,0 +1,198 @@
+{
+  "mode": "DEVELOPMENT_OFFLINE",
+  "tests": [
+    {
+      "name": "valid capture, signed evidence, local replay and nullable billing",
+      "status": "PASS",
+      "elapsedMs": 17.364250000000006
+    },
+    {
+      "name": "gate wrong endpoint",
+      "status": "PASS",
+      "elapsedMs": 1.1820420000000098
+    },
+    {
+      "name": "gate URL ambiguity",
+      "status": "PASS",
+      "elapsedMs": 0.6365839999999992
+    },
+    {
+      "name": "gate missing model",
+      "status": "PASS",
+      "elapsedMs": 0.6796250000000015
+    },
+    {
+      "name": "gate missing cost cap",
+      "status": "PASS",
+      "elapsedMs": 0.6278750000000031
+    },
+    {
+      "name": "gate missing authorization",
+      "status": "PASS",
+      "elapsedMs": 0.6208749999999981
+    },
+    {
+      "name": "gate expired authorization",
+      "status": "PASS",
+      "elapsedMs": 0.622792000000004
+    },
+    {
+      "name": "gate invalid signature",
+      "status": "PASS",
+      "elapsedMs": 0.6299159999999944
+    },
+    {
+      "name": "gate configuration mismatch",
+      "status": "PASS",
+      "elapsedMs": 0.5559590000000014
+    },
+    {
+      "name": "gate payload mismatch",
+      "status": "PASS",
+      "elapsedMs": 0.6189999999999998
+    },
+    {
+      "name": "gate unknown secret input field",
+      "status": "PASS",
+      "elapsedMs": 0.7427919999999943
+    },
+    {
+      "name": "already aborted before dispatch",
+      "status": "PASS",
+      "elapsedMs": 0.9658330000000035
+    },
+    {
+      "name": "concurrent contenders and restart share durable one-attempt latch",
+      "status": "PASS",
+      "elapsedMs": 4.813459000000009
+    },
+    {
+      "name": "uncertain attempt cannot restart",
+      "status": "PASS",
+      "elapsedMs": 2.920082999999991
+    },
+    {
+      "name": "late settlement headers_late",
+      "status": "PASS",
+      "elapsedMs": 132.56366599999998
+    },
+    {
+      "name": "late settlement body_late",
+      "status": "PASS",
+      "elapsedMs": 144.04229199999997
+    },
+    {
+      "name": "acknowledged body failure preserves headers",
+      "status": "PASS",
+      "elapsedMs": 9.225917000000038
+    },
+    {
+      "name": "redirect",
+      "status": "PASS",
+      "elapsedMs": 10.137999999999977
+    },
+    {
+      "name": "oversize",
+      "status": "PASS",
+      "elapsedMs": 3.488125000000025
+    },
+    {
+      "name": "invalid UTF8",
+      "status": "PASS",
+      "elapsedMs": 4.150624999999991
+    },
+    {
+      "name": "gzip response denied before decompression",
+      "status": "PASS",
+      "elapsedMs": 3.0502919999999563
+    },
+    {
+      "name": "unknown encoding",
+      "status": "PASS",
+      "elapsedMs": 2.527999999999963
+    },
+    {
+      "name": "wrong content type",
+      "status": "PASS",
+      "elapsedMs": 2.3053750000000264
+    },
+    {
+      "name": "malformed JSON is complete body but no JSON receipt",
+      "status": "PASS",
+      "elapsedMs": 2.892708999999968
+    },
+    {
+      "name": "model mismatch",
+      "status": "PASS",
+      "elapsedMs": 4.839042000000006
+    },
+    {
+      "name": "missing usage",
+      "status": "PASS",
+      "elapsedMs": 3.1568340000000035
+    },
+    {
+      "name": "bad usage sum",
+      "status": "PASS",
+      "elapsedMs": 3.0002079999999864
+    },
+    {
+      "name": "token cap",
+      "status": "PASS",
+      "elapsedMs": 3.0924170000000117
+    },
+    {
+      "name": "tool call",
+      "status": "PASS",
+      "elapsedMs": 3.651875000000018
+    },
+    {
+      "name": "incomplete response",
+      "status": "PASS",
+      "elapsedMs": 3.344832999999994
+    },
+    {
+      "name": "opaque reasoning stays out of event chain and persisted records",
+      "status": "PASS",
+      "elapsedMs": 4.927833000000021
+    },
+    {
+      "name": "HTTPS entry is disabled even with an injected credential callback",
+      "status": "PASS",
+      "elapsedMs": 0.441208999999958
+    },
+    {
+      "name": "replay cannot invoke transport again",
+      "status": "PASS",
+      "elapsedMs": 3.173915999999963
+    },
+    {
+      "name": "chain corruption and rehashed semantic tampering fail",
+      "status": "PASS",
+      "elapsedMs": 4.374707999999998
+    },
+    {
+      "name": "signed evidence rejects fabricated authority context",
+      "status": "PASS",
+      "elapsedMs": 4.506750000000011
+    },
+    {
+      "name": "disabled HTTPS object exposes no alternate network method",
+      "status": "PASS",
+      "elapsedMs": 0.04099999999999682
+    },
+    {
+      "name": "incremental UTF8 and BOM retain exact captured byte binding",
+      "status": "FAIL",
+      "error": "AssertionError",
+      "assertion": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'INCONCLUSIVE'\n- 'COMPATIBLE_WITHIN_TESTED_REQUEST'\n",
+      "elapsedMs": 4.546125000000018
+    }
+  ],
+  "total": 37,
+  "passed": 36,
+  "failed": 1,
+  "providerRequests": 0,
+  "credentialsAccessed": 0,
+  "realCommerceOperations": 0
+}

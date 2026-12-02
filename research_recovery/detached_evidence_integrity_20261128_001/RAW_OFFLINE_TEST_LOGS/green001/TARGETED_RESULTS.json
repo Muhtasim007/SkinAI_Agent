@@ -1,0 +1,32 @@
+{
+  "tests": [
+    {
+      "name": "origin mismatch",
+      "status": "PASS",
+      "elapsedMs": 20.173208000000002
+    },
+    {
+      "name": "terminal HTTP rewrite",
+      "status": "PASS",
+      "elapsedMs": 6.160000000000011
+    },
+    {
+      "name": "terminal response ID rewrite",
+      "status": "PASS",
+      "elapsedMs": 5.459834000000001
+    },
+    {
+      "name": "terminal usage and cost rewrite",
+      "status": "PASS",
+      "elapsedMs": 6.617374999999996
+    },
+    {
+      "name": "dispatch after expiry",
+      "status": "PASS",
+      "elapsedMs": 4.481791999999999
+    }
+  ],
+  "total": 5,
+  "passed": 5,
+  "failed": 0
+}

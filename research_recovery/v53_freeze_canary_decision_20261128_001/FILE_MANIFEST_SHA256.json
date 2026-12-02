@@ -1,0 +1,71 @@
+{
+  "algorithm": "SHA-256",
+  "selfExcluded": true,
+  "entries": [
+    {
+      "path": "EXECUTIVE_SUMMARY.md",
+      "sha256": "9388c2d60025e5f0663ebe8c4fee35371f289d18475c27b2039b9a4d611f74ea",
+      "bytes": 2380
+    },
+    {
+      "path": "FROZEN_SOURCE_BASELINE.json",
+      "sha256": "65fa9669e4d9e63881db21355179b41c65c5e59f89044b775c608c9101eff3f1",
+      "bytes": 3174
+    },
+    {
+      "path": "SOURCE_SECURITY_SCOPE_DECISION.md",
+      "sha256": "0f4f37f24b529bd2d0556af3eebfac21c28f8fbf810c8aa05df69917138b4ff2",
+      "bytes": 2807
+    },
+    {
+      "path": "OWNER_ACCEPTANCE_FORM.md",
+      "sha256": "94b7c6729b1145b1a4d153d463379cf9ed6f31780a0aa326e6c1746d3835792f",
+      "bytes": 1837
+    },
+    {
+      "path": "LIVE_TRANSPORT_READINESS.md",
+      "sha256": "33ae94e6eae86ce139d8e6d946bebbdbc1c940eeda1a4f28f10770f5a7f913f6",
+      "bytes": 1822
+    },
+    {
+      "path": "PROPOSED_TRANSPORT_CONTRACT.md",
+      "sha256": "fcfcba23164a9ad663ddb5121a762f10fdd94a1ef642891285284d5a67048de5",
+      "bytes": 3975
+    },
+    {
+      "path": "CANARY_REQUEST_SPECIFICATION.json",
+      "sha256": "c4c7343a0f259bf23a7334009fb6658ae49d11f2e182e9c3a3a4d7f9099e38b2",
+      "bytes": 2305
+    },
+    {
+      "path": "MODEL_AND_PRICING_EVIDENCE.md",
+      "sha256": "aa5618cc7a3dc29b36aa146670dadb3a430a08553c320b7046da4637ffa85a03",
+      "bytes": 2450
+    },
+    {
+      "path": "CANARY_EXECUTION_EVIDENCE_SCHEMA.json",
+      "sha256": "fe9556fcaba9a32cf43f7e37bd0eabaaf2c0ae69a7d2795147f063a29faa710f",
+      "bytes": 8322
+    },
+    {
+      "path": "CANARY_AUTHORIZATION_FORM.md",
+      "sha256": "818357c0877310178717ae3e633d9fff95a11f66c7539f1f69c7f13e1a10967b",
+      "bytes": 1563
+    },
+    {
+      "path": "PREDECLARED_CANARY_OUTCOMES.md",
+      "sha256": "1aa7a40def3473e875988ee18d468bf04dcbbd5d5b74b610c580620f5d3a68ab",
+      "bytes": 2324
+    },
+    {
+      "path": "REMAINING_APPROVALS_AND_BLOCKERS.md",
+      "sha256": "23cd862c050168ff7cd8dbf80f02bf4f0af6482aac92328d411373b93c3be3d2",
+      "bytes": 1639
+    },
+    {
+      "path": "NEXT_ACTION.md",
+      "sha256": "ef9b37f4eed0dfeb4f5f43402aea900385d513e94006d8da9f996e61f74f732e",
+      "bytes": 533
+    }
+  ]
+}

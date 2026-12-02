@@ -1,0 +1,1 @@
+Report-generation attempt001 failed its citation-range assertion: V53_SOURCE_BINDING.json was requested at line29 but has27 lines. No application/test was run. Citation was corrected to lines24-27; attempt002 generated all13 reports. This is a documentation-check failure, not a historical test result.

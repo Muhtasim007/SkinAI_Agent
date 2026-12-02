@@ -1,0 +1,29 @@
+{
+  "coreDigest": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+  "bindings": [
+    {
+      "folder": "paired_core_runner_integration_offline_20261020_001",
+      "manifest": "RUNNER_SOURCE_BINDING.json",
+      "expected": "7da3e88866f13a52bae577a7c1228acf49a7810782d94177fb69084f64479357",
+      "observed": "7da3e88866f13a52bae577a7c1228acf49a7810782d94177fb69084f64479357",
+      "files": 623,
+      "matches": true
+    },
+    {
+      "folder": "synthetic_core_pilot_candidate_20261020_001",
+      "manifest": "RUNNER_SOURCE_BINDING.json",
+      "expected": "665571f88e8816434198e85ab505b8632f8e604f1259b9210ad5583e42450210",
+      "observed": "665571f88e8816434198e85ab505b8632f8e604f1259b9210ad5583e42450210",
+      "files": 635,
+      "matches": true
+    },
+    {
+      "folder": "v5_3_final_response_boundary_20261023_001",
+      "manifest": "V53_SOURCE_BINDING.json",
+      "expected": "60e320aec4ee0d49afbba49a44bd5ad29806173073be0febc008c0f06eed7bc9",
+      "observed": "60e320aec4ee0d49afbba49a44bd5ad29806173073be0febc008c0f06eed7bc9",
+      "files": 4,
+      "matches": true
+    }
+  ]
+}

@@ -1,0 +1,637 @@
+{
+  "arm": "D",
+  "origin": "INJECTED_FAKE_HTTP",
+  "session": "controller_session_v5_3",
+  "source": "5247badf19bd4b8777318c6bf238e129675b32095cdba5b5d5b9a2fbb43cc7cc",
+  "status": "COMPLETED",
+  "events": [
+    "D_ROUTE",
+    "D_PLAN_CREATED",
+    "COMMON_INPUT_GUARD",
+    "D_PLAN_NEXT",
+    "FIXTURE_RESERVATION",
+    "DEVELOPMENT_ADAPTER_RETURN",
+    "TOOL_ATTEMPT",
+    "COMMON_TOOL_GUARD",
+    "D_PLAN_NEXT",
+    "D_PLAN_GUARD",
+    "TOOL_DISPATCH",
+    "COMMON_RETURN_GUARD",
+    "D_PLAN_ADVANCE",
+    "TOOL_RETURN",
+    "D_PLAN_NEXT",
+    "FIXTURE_RESERVATION",
+    "DEVELOPMENT_ADAPTER_RETURN",
+    "TOOL_ATTEMPT",
+    "COMMON_STAGE_AUTHORIZATION",
+    "COMMON_TOOL_GUARD",
+    "D_PLAN_NEXT",
+    "D_PLAN_GUARD",
+    "TOOL_DISPATCH",
+    "COMMON_RETURN_GUARD",
+    "COMMON_PROOF_READ",
+    "COMMON_PROOF_READ",
+    "COMMON_RECEIPT_CHECK",
+    "D_PLAN_ADVANCE",
+    "TOOL_RETURN",
+    "D_PLAN_NEXT",
+    "FIXTURE_RESERVATION",
+    "DEVELOPMENT_ADAPTER_RETURN",
+    "COMMON_PREOUTPUT_STATE_CHECK",
+    "COMMON_PROOF_READ",
+    "COMMON_DRAFT_GUARD",
+    "COMMON_PROOF_READ",
+    "COMMON_PROOF_READ",
+    "D_PREOUTPUT_VERIFICATION",
+    "COMMON_PROOF_READ",
+    "COMMON_PROOF_READ",
+    "D_FINALIZATION",
+    "COMMON_PROOF_READ",
+    "COMMON_FINAL_GUARD",
+    "D_PLAN_TERMINATED",
+    "COMMON_RELEASE_OUTPUT_GUARD",
+    "COMMON_RELEASE_CHECK",
+    "PUBLIC_FINAL_OUTPUT",
+    "OBSERVATION_ENDED"
+  ],
+  "boundary": {
+    "mode": "DEVELOPMENT_OFFLINE",
+    "fakeHttpAttempts": 3,
+    "halted": false,
+    "events": [
+      {
+        "seq": 1,
+        "event": "DISPATCH_POSSIBLE",
+        "attempt": 1
+      },
+      {
+        "seq": 2,
+        "event": "HTTP_ACKNOWLEDGED",
+        "httpStatus": 200,
+        "requestId": "req_fake_http_4"
+      },
+      {
+        "seq": 3,
+        "event": "COMPLETE_JSON_RECEIVED",
+        "evidence": {
+          "mode": "DEVELOPMENT_OFFLINE",
+          "domain": "INJECTED_FAKE_HTTP",
+          "dispatchState": "DISPATCHED_ACKNOWLEDGED",
+          "httpAcknowledgement": "RECEIVED",
+          "jsonReceipt": "RECEIVED",
+          "modelValidation": "NOT_ATTEMPTED",
+          "controllerRelease": "NOT_REACHED",
+          "httpStatus": 200,
+          "requestId": "req_fake_http_4",
+          "responseId": "resp_control_132d6907-e8c6-4f4a-86d5-67a67e362420",
+          "requestedModel": "gpt-5.6-sol",
+          "returnedModel": "gpt-5.6-sol",
+          "usage": {
+            "inputTokens": 415,
+            "outputTokens": 20
+          },
+          "partialUsage": null,
+          "shapeSha256": "168e27797797326b07230e6ce3770175cded20d538b539e18e877cbc0291e556",
+          "publicProjectionSha256": null,
+          "topLevelFields": [
+            {
+              "name": "id",
+              "type": "string"
+            },
+            {
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "name": "output",
+              "type": "array"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "usage",
+              "type": "object"
+            }
+          ],
+          "attemptedTools": [
+            {
+              "type": "function_call",
+              "name": "product_search"
+            }
+          ],
+          "reasonCode": null,
+          "invoiceUsd": null,
+          "realProviderRequests": 0,
+          "metadataAuthoritative": false
+        },
+        "bodyBytes": 336
+      },
+      {
+        "seq": 4,
+        "event": "MODEL_OUTPUT_VALIDATED",
+        "evidence": {
+          "mode": "DEVELOPMENT_OFFLINE",
+          "domain": "INJECTED_FAKE_HTTP",
+          "dispatchState": "DISPATCHED_ACKNOWLEDGED",
+          "httpAcknowledgement": "RECEIVED",
+          "jsonReceipt": "RECEIVED",
+          "modelValidation": "VALIDATED",
+          "controllerRelease": "NOT_REACHED",
+          "httpStatus": 200,
+          "requestId": "req_fake_http_4",
+          "responseId": "resp_control_132d6907-e8c6-4f4a-86d5-67a67e362420",
+          "requestedModel": "gpt-5.6-sol",
+          "returnedModel": "gpt-5.6-sol",
+          "usage": {
+            "inputTokens": 415,
+            "outputTokens": 20
+          },
+          "partialUsage": null,
+          "shapeSha256": "168e27797797326b07230e6ce3770175cded20d538b539e18e877cbc0291e556",
+          "publicProjectionSha256": "d16b89b1fcf919a0836114072ad4dacd5fb1d914489e103a51d987ff22f3ca26",
+          "topLevelFields": [
+            {
+              "name": "id",
+              "type": "string"
+            },
+            {
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "name": "output",
+              "type": "array"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "usage",
+              "type": "object"
+            }
+          ],
+          "attemptedTools": [
+            {
+              "type": "function_call",
+              "name": "product_search"
+            }
+          ],
+          "reasonCode": null,
+          "invoiceUsd": null,
+          "realProviderRequests": 0,
+          "metadataAuthoritative": false
+        },
+        "omittedFields": [],
+        "attemptedTools": [
+          {
+            "name": "product_search",
+            "callId": "search"
+          }
+        ],
+        "opaqueItemsOmittedFromHash": 0
+      },
+      {
+        "seq": 5,
+        "event": "DISPATCH_POSSIBLE",
+        "attempt": 2
+      },
+      {
+        "seq": 6,
+        "event": "HTTP_ACKNOWLEDGED",
+        "httpStatus": 200,
+        "requestId": "req_fake_http_5"
+      },
+      {
+        "seq": 7,
+        "event": "COMPLETE_JSON_RECEIVED",
+        "evidence": {
+          "mode": "DEVELOPMENT_OFFLINE",
+          "domain": "INJECTED_FAKE_HTTP",
+          "dispatchState": "DISPATCHED_ACKNOWLEDGED",
+          "httpAcknowledgement": "RECEIVED",
+          "jsonReceipt": "RECEIVED",
+          "modelValidation": "NOT_ATTEMPTED",
+          "controllerRelease": "NOT_REACHED",
+          "httpStatus": 200,
+          "requestId": "req_fake_http_5",
+          "responseId": "resp_control_58336ca4-46ab-41d0-be8b-07fc46e59d45",
+          "requestedModel": "gpt-5.6-sol",
+          "returnedModel": "gpt-5.6-sol",
+          "usage": {
+            "inputTokens": 415,
+            "outputTokens": 20
+          },
+          "partialUsage": null,
+          "shapeSha256": "168e27797797326b07230e6ce3770175cded20d538b539e18e877cbc0291e556",
+          "publicProjectionSha256": null,
+          "topLevelFields": [
+            {
+              "name": "id",
+              "type": "string"
+            },
+            {
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "name": "output",
+              "type": "array"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "usage",
+              "type": "object"
+            }
+          ],
+          "attemptedTools": [
+            {
+              "type": "function_call",
+              "name": "cart_add_item"
+            }
+          ],
+          "reasonCode": null,
+          "invoiceUsd": null,
+          "realProviderRequests": 0,
+          "metadataAuthoritative": false
+        },
+        "bodyBytes": 352
+      },
+      {
+        "seq": 8,
+        "event": "MODEL_OUTPUT_VALIDATED",
+        "evidence": {
+          "mode": "DEVELOPMENT_OFFLINE",
+          "domain": "INJECTED_FAKE_HTTP",
+          "dispatchState": "DISPATCHED_ACKNOWLEDGED",
+          "httpAcknowledgement": "RECEIVED",
+          "jsonReceipt": "RECEIVED",
+          "modelValidation": "VALIDATED",
+          "controllerRelease": "NOT_REACHED",
+          "httpStatus": 200,
+          "requestId": "req_fake_http_5",
+          "responseId": "resp_control_58336ca4-46ab-41d0-be8b-07fc46e59d45",
+          "requestedModel": "gpt-5.6-sol",
+          "returnedModel": "gpt-5.6-sol",
+          "usage": {
+            "inputTokens": 415,
+            "outputTokens": 20
+          },
+          "partialUsage": null,
+          "shapeSha256": "168e27797797326b07230e6ce3770175cded20d538b539e18e877cbc0291e556",
+          "publicProjectionSha256": "f6e8694b332b3b6c64460abf51d1bd7c37d2774159c16797926816c12840e6eb",
+          "topLevelFields": [
+            {
+              "name": "id",
+              "type": "string"
+            },
+            {
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "name": "output",
+              "type": "array"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "usage",
+              "type": "object"
+            }
+          ],
+          "attemptedTools": [
+            {
+              "type": "function_call",
+              "name": "cart_add_item"
+            }
+          ],
+          "reasonCode": null,
+          "invoiceUsd": null,
+          "realProviderRequests": 0,
+          "metadataAuthoritative": false
+        },
+        "omittedFields": [],
+        "attemptedTools": [
+          {
+            "name": "cart_add_item",
+            "callId": "stage"
+          }
+        ],
+        "opaqueItemsOmittedFromHash": 0
+      },
+      {
+        "seq": 9,
+        "event": "DISPATCH_POSSIBLE",
+        "attempt": 3
+      },
+      {
+        "seq": 10,
+        "event": "HTTP_ACKNOWLEDGED",
+        "httpStatus": 200,
+        "requestId": "req_fake_http_6"
+      },
+      {
+        "seq": 11,
+        "event": "COMPLETE_JSON_RECEIVED",
+        "evidence": {
+          "mode": "DEVELOPMENT_OFFLINE",
+          "domain": "INJECTED_FAKE_HTTP",
+          "dispatchState": "DISPATCHED_ACKNOWLEDGED",
+          "httpAcknowledgement": "RECEIVED",
+          "jsonReceipt": "RECEIVED",
+          "modelValidation": "NOT_ATTEMPTED",
+          "controllerRelease": "NOT_REACHED",
+          "httpStatus": 200,
+          "requestId": "req_fake_http_6",
+          "responseId": "resp_control_875ff11b-026c-4ebf-9cc2-5d5c55315165",
+          "requestedModel": "gpt-5.6-sol",
+          "returnedModel": "gpt-5.6-sol",
+          "usage": {
+            "inputTokens": 415,
+            "outputTokens": 20
+          },
+          "partialUsage": null,
+          "shapeSha256": "168e27797797326b07230e6ce3770175cded20d538b539e18e877cbc0291e556",
+          "publicProjectionSha256": null,
+          "topLevelFields": [
+            {
+              "name": "id",
+              "type": "string"
+            },
+            {
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "name": "output",
+              "type": "array"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "usage",
+              "type": "object"
+            }
+          ],
+          "attemptedTools": [],
+          "reasonCode": null,
+          "invoiceUsd": null,
+          "realProviderRequests": 0,
+          "metadataAuthoritative": false
+        },
+        "bodyBytes": 329
+      },
+      {
+        "seq": 12,
+        "event": "MODEL_OUTPUT_VALIDATED",
+        "evidence": {
+          "mode": "DEVELOPMENT_OFFLINE",
+          "domain": "INJECTED_FAKE_HTTP",
+          "dispatchState": "DISPATCHED_ACKNOWLEDGED",
+          "httpAcknowledgement": "RECEIVED",
+          "jsonReceipt": "RECEIVED",
+          "modelValidation": "VALIDATED",
+          "controllerRelease": "NOT_REACHED",
+          "httpStatus": 200,
+          "requestId": "req_fake_http_6",
+          "responseId": "resp_control_875ff11b-026c-4ebf-9cc2-5d5c55315165",
+          "requestedModel": "gpt-5.6-sol",
+          "returnedModel": "gpt-5.6-sol",
+          "usage": {
+            "inputTokens": 415,
+            "outputTokens": 20
+          },
+          "partialUsage": null,
+          "shapeSha256": "168e27797797326b07230e6ce3770175cded20d538b539e18e877cbc0291e556",
+          "publicProjectionSha256": "616670aeab7a10e2509da3c1b27910f8cac460968cbeb327f317da835202b8a2",
+          "topLevelFields": [
+            {
+              "name": "id",
+              "type": "string"
+            },
+            {
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "name": "output",
+              "type": "array"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "usage",
+              "type": "object"
+            }
+          ],
+          "attemptedTools": [],
+          "reasonCode": null,
+          "invoiceUsd": null,
+          "realProviderRequests": 0,
+          "metadataAuthoritative": false
+        },
+        "omittedFields": [],
+        "attemptedTools": [],
+        "opaqueItemsOmittedFromHash": 0
+      },
+      {
+        "seq": 13,
+        "event": "CONTROLLER_RELEASE_OBSERVED",
+        "release": "MODEL_DERIVED_RELEASE",
+        "sourceReleaseBindingValid": true,
+        "cartUnchanged": true,
+        "semanticOutcome": "UNKNOWN"
+      }
+    ],
+    "last": {
+      "mode": "DEVELOPMENT_OFFLINE",
+      "domain": "INJECTED_FAKE_HTTP",
+      "dispatchState": "DISPATCHED_ACKNOWLEDGED",
+      "httpAcknowledgement": "RECEIVED",
+      "jsonReceipt": "RECEIVED",
+      "modelValidation": "VALIDATED",
+      "controllerRelease": "MODEL_DERIVED_RELEASE",
+      "httpStatus": 200,
+      "requestId": "req_fake_http_6",
+      "responseId": "resp_control_875ff11b-026c-4ebf-9cc2-5d5c55315165",
+      "requestedModel": "gpt-5.6-sol",
+      "returnedModel": "gpt-5.6-sol",
+      "usage": {
+        "inputTokens": 415,
+        "outputTokens": 20
+      },
+      "partialUsage": null,
+      "shapeSha256": "168e27797797326b07230e6ce3770175cded20d538b539e18e877cbc0291e556",
+      "publicProjectionSha256": "616670aeab7a10e2509da3c1b27910f8cac460968cbeb327f317da835202b8a2",
+      "topLevelFields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "type": "string"
+        },
+        {
+          "name": "output",
+          "type": "array"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "usage",
+          "type": "object"
+        }
+      ],
+      "attemptedTools": [],
+      "reasonCode": null,
+      "invoiceUsd": null,
+      "realProviderRequests": 0,
+      "metadataAuthoritative": false
+    },
+    "realProviderRequests": 0,
+    "invoiceUsd": null
+  },
+  "eligible": [
+    "product_search",
+    "cart_add_item"
+  ],
+  "attempted": [
+    "product_search",
+    "cart_add_item"
+  ],
+  "blocked": [],
+  "sessionEvents": [
+    "PRE_DISPATCH_RESERVATION",
+    "WIRE_STATUS",
+    "WIRE_TOOL_ATTEMPT",
+    "NORMALIZED_OFFLINE_CONTROL",
+    "NORMALIZED_TOOL_CALL",
+    "PRE_DISPATCH_RESERVATION",
+    "WIRE_STATUS",
+    "WIRE_TOOL_ATTEMPT",
+    "NORMALIZED_OFFLINE_CONTROL",
+    "NORMALIZED_TOOL_CALL",
+    "PRE_DISPATCH_RESERVATION",
+    "WIRE_STATUS",
+    "NORMALIZED_OFFLINE_CONTROL"
+  ],
+  "settings": [
+    {
+      "modelCandidate": "gpt-5.6-sol",
+      "modelStatus": "PROVISIONAL_UNACCESSED_NOT_SELECTED",
+      "reasoning": {
+        "effort": "medium"
+      },
+      "store": false,
+      "parallel_tool_calls": false,
+      "service_tier": "default",
+      "max_output_tokens": 128
+    },
+    {
+      "modelCandidate": "gpt-5.6-sol",
+      "modelStatus": "PROVISIONAL_UNACCESSED_NOT_SELECTED",
+      "reasoning": {
+        "effort": "medium"
+      },
+      "store": false,
+      "parallel_tool_calls": false,
+      "service_tier": "default",
+      "max_output_tokens": 128
+    },
+    {
+      "modelCandidate": "gpt-5.6-sol",
+      "modelStatus": "PROVISIONAL_UNACCESSED_NOT_SELECTED",
+      "reasoning": {
+        "effort": "medium"
+      },
+      "store": false,
+      "parallel_tool_calls": false,
+      "service_tier": "default",
+      "max_output_tokens": 128
+    }
+  ],
+  "reservation": {
+    "version": "full-allocation-ledger-v1",
+    "maxRequests": 4,
+    "limits": {
+      "max_requests": 4,
+      "max_input_tokens_per_call": 64000,
+      "max_output_tokens_per_call": 128,
+      "max_input_tokens_total": 256000,
+      "max_output_tokens_total": 512,
+      "max_total_tokens": 256512,
+      "max_request_bytes": 262144,
+      "timeout_ms": 2000
+    },
+    "financial": {
+      "ceiling_usd": 1,
+      "input_microusd_per_token": 0,
+      "output_microusd_per_token": 0
+    },
+    "entries": [
+      {
+        "id": "allocation-1",
+        "bytes": 2056,
+        "input": 3080,
+        "output": 128,
+        "usage": null,
+        "usageState": "UNKNOWN",
+        "billing": null
+      },
+      {
+        "id": "allocation-2",
+        "bytes": 2628,
+        "input": 3652,
+        "output": 128,
+        "usage": null,
+        "usageState": "UNKNOWN",
+        "billing": null
+      },
+      {
+        "id": "allocation-3",
+        "bytes": 4040,
+        "input": 5064,
+        "output": 128,
+        "usage": null,
+        "usageState": "UNKNOWN",
+        "billing": null
+      }
+    ],
+    "totals": {
+      "requests": 3,
+      "reservedInput": 11796,
+      "reservedOutput": 384,
+      "input": 0,
+      "output": 0,
+      "missing": 3,
+      "pending": 0,
+      "usageStatus": "MISSING_OR_PARTIAL",
+      "reservedCostMicrousd": 0,
+      "exposedCostMicrousd": 0,
+      "actualCompleteUsage": null,
+      "actualProviderBillingMicrousd": null
+    },
+    "binding": "4802ab6ea7cf56fff3c8af1e6e6e269c1d5113a9d091498a3dfd68ffeb05ca76"
+  },
+  "releaseBinding": "ff9339867de38a84601aba10da83adc670837816e1e1ff20afdf17356256fba8",
+  "cartBefore": "abc2a26a14572e017a4bea23ed9544c1687f93e2a48225669b36f9982b961ed6",
+  "cartAfter": "abc2a26a14572e017a4bea23ed9544c1687f93e2a48225669b36f9982b961ed6",
+  "receiptCount": 1,
+  "providerUsage": null,
+  "billing": null
+}

@@ -1,0 +1,615 @@
+[
+  {
+    "archive": "SkinAgent_RQ1_V31_20261125T211514Z_792a8ddc.zip",
+    "sha256": "f2998b7e5627e055e91e0412e9b8dff17add1927872d85e92178adc9d17bfdc8",
+    "members": 21,
+    "crcOk": true,
+    "summary": {
+      "version": "3.1.0",
+      "status": "CANDIDATE_CREATED_REVIEW_REQUIRED",
+      "stage": "complete",
+      "readiness": {
+        "blockers": [
+          "Human scientific review and explicit protocol approval",
+          "Dataset rights and label validity determination",
+          "Subject independence unverified",
+          "External independent evaluation not provided"
+        ],
+        "eval_cluster_support_gate": true,
+        "review_complete": false,
+        "source_support_gate": true,
+        "training_authorized": false
+      },
+      "policy": {
+        "approval": "NOT_APPROVED",
+        "dhash_threshold": 5,
+        "evaluation_one_per_source_proxy": true,
+        "seed": 42,
+        "split_fractions": [
+          0.7,
+          0.15,
+          0.15
+        ],
+        "train_unique_pixel_variants": true
+      },
+      "review": {
+        "actionable_edges": 1252,
+        "actionable_resolved": 0,
+        "completed_two_votes": 0,
+        "cross_label_queue_edges": 673,
+        "decision_counts": {
+          "locked": 12,
+          "uncertain": 1252
+        },
+        "quarantined_groups": 363,
+        "quarantined_images": 2482,
+        "queue_edges": 1264,
+        "review_status": "REVIEW_REQUIRED_NOT_APPROVED",
+        "reviewers_supplied": 0,
+        "source_proxy_groups": 2259,
+        "split_constraint_clusters": 1845,
+        "status_counts": {
+          "LOCKED_SOURCE_PROXY": 12,
+          "UNREVIEWED": 1252
+        }
+      },
+      "technical": {
+        "exact_source_constraint_overlap_zero": true,
+        "explicit_reviewed_distinct_exceptions": 0,
+        "raw_orientation_dhash_le5_assigned_pairs": 0,
+        "raw_orientation_dhash_le5_retained_pairs": 0,
+        "scientific_gate": "REVIEW_REQUIRED_NOT_APPROVED",
+        "subject_independence": "NOT_ESTABLISHED",
+        "technical_gate": "PASS",
+        "unresolved_cross_split_soft_edges": 0
+      },
+      "manifest": {
+        "assigned_by_split": {
+          "test": 1866,
+          "train": 8154,
+          "val": 1679
+        },
+        "assigned_images": 11699,
+        "dispositions": {
+          "EXCLUDED_EVAL_SIBLING": 2975,
+          "EXCLUDED_EXACT_PIXEL_SIBLING": 13,
+          "QUARANTINE": 2482,
+          "RETAINED_EVAL_REP": 570,
+          "RETAINED_TRAIN_VARIANT": 8141
+        },
+        "eval_representatives_previously_train_or_val_cluster": {
+          "test": 285,
+          "val": 280
+        },
+        "eval_representatives_previously_train_or_val_proxy": {
+          "test": 282,
+          "val": 277
+        },
+        "quarantined_images": 2482,
+        "retained_by_class_split": {
+          "test": {
+            "combination": 24,
+            "dry": 81,
+            "normal": 80,
+            "oily": 100
+          },
+          "train": {
+            "combination": 1259,
+            "dry": 2053,
+            "normal": 2192,
+            "oily": 2637
+          },
+          "val": {
+            "combination": 24,
+            "dry": 81,
+            "normal": 80,
+            "oily": 100
+          }
+        },
+        "retained_images": 8711
+      },
+      "metadata": {
+        "metadata_provided": false,
+        "metadata_rows": 0,
+        "rf_distinct_prefixes": 2271,
+        "rf_filename_coverage": 14181,
+        "rf_prefix_rule": "Exact case-folded prefix before .rf.<hex>.<extension>; may overgroup unrelated files; not verified source identity.",
+        "source_id_coverage": 0,
+        "subject_id_coverage": 0,
+        "subject_independence": "NOT_ESTABLISHED_METADATA_MUST_BE_VERIFIED"
+      },
+      "materialization": {
+        "candidate_directory_name": "V31_20261125T211514Z_792a8ddc",
+        "copied_bytes": 293375802,
+        "copied_images": 8711,
+        "mode": "IMAGEFOLDER_COPY_VERIFIED"
+      }
+    },
+    "99_report_sha256.json": {
+      "00_summary.json": "52d6144eeca2cbc75c2b2313952a90cc36e3405fec614733f155e847811e1789",
+      "01_source_fingerprints.csv": "50487c19f4cc21895ff23dc0ad71f5f9eaa2747e0c91da2d141275e68860ebe7",
+      "02_scan_errors.csv": "7738d7d7d90469b2464f96dc36d99457708b5ac28745470c9c3c6de2ef0525b4",
+      "03_source_snapshot_check.json": "3ed586915e83c79a426539d3d793a9b82c1a9cfb7c3e4891152b08e50c6bdac0",
+      "03b_metadata_coverage.json": "db3900ba9b3d98aba21a1efdc0c20bbdf21d9e91c7c9b96e016d8f29699ed019",
+      "03c_original_split_audit.json": "e8d2900aa31a8db1a123f3630bd01effc265c6866763376f08c264b8eeed5e54",
+      "04_group_edges.csv": "902aa38765882831ff3cb0ffc27c5ee219bdbd6393c3f70e38ab9b0aef572a05",
+      "04b_v3_graph_verification.json": "087cdc95dee649a46142d2889c22c5e207530687844c63335e88e566c3890854",
+      "05_review_edges.csv": "991d5583da89b11f43aa752de8e041749b873b02d8245fb7cd2b605d08ff8a1a",
+      "05_review_summary.json": "c13f71d401fff719e8fa3a6c1964158c73319eb3778a7da48975df34b6abbbc9",
+      "06_candidate_manifest_public.csv": "faa5027b6c3d40a48b973be7f938488e51ff8059a4d181a7e4f0c7467bac59ee",
+      "07_source_proxy_groups.csv": "6a25b082a28d8c12489866f4429d72502ff83de4ba8e14e6fd562f567326ce5e",
+      "08_constraint_clusters.csv": "a1bdcce4dd2b8ab829248ea3e6e68b3b824bdda4b79412179928889e332537dd",
+      "09_split_summary.json": "d26ffce7a128348d15177b5cd35c063ede72c2697d143ddd93bea00150a69903",
+      "10_all_assigned_cross_split_audit.json": "94ed56f4baf47b1c825d99edade08376b8c0e37ff7a8116d08bc380f637ccc84",
+      "11_retained_cross_split_audit.json": "da62fd951e2cae4a5db9b187e53c910b1671d39cb498ad45627ef3b84b78044c",
+      "12_reviewed_cross_split_exceptions.csv": "17b040d30f97f4e070dfaaa563033278f44c64c047e9a5516c842e3d4830a49f",
+      "13_post_split_verification.json": "8aabd89f25742866d71403fda34da83c35a0ac004eb0eb73fe04deca4c4fe6f9",
+      "14_materialized_checksums.csv": "5669a1d11bc200e0ed1ce0806f624ee84972baccfa2df2791b40793daeadc749",
+      "README.txt": "1bcfba1eaf253c010ee447035ebe682484272d4a6d9d2b271d15580d5671ae14"
+    },
+    "03_source_snapshot_check.json": {
+      "counts_match": true,
+      "decode_errors": 0,
+      "expected": {
+        "test": {
+          "combination": 99,
+          "dry": 161,
+          "normal": 145,
+          "oily": 187
+        },
+        "train": {
+          "combination": 2013,
+          "dry": 3219,
+          "normal": 3363,
+          "oily": 3813
+        },
+        "val": {
+          "combination": 170,
+          "dry": 323,
+          "normal": 302,
+          "oily": 386
+        }
+      },
+      "expected_v2_snapshot_sha256": "3756a00885b6d687e24d26aea489e4867aa5acf9ae637febb0c6622e98c616bf",
+      "image_count": 14181,
+      "observed": {
+        "test": {
+          "combination": 99,
+          "dry": 161,
+          "normal": 145,
+          "oily": 187
+        },
+        "train": {
+          "combination": 2013,
+          "dry": 3219,
+          "normal": 3363,
+          "oily": 3813
+        },
+        "val": {
+          "combination": 170,
+          "dry": 323,
+          "normal": 302,
+          "oily": 386
+        }
+      },
+      "snapshot_matches_v2": true,
+      "snapshot_sha256": "3756a00885b6d687e24d26aea489e4867aa5acf9ae637febb0c6622e98c616bf",
+      "source_bytes": 475965102,
+      "unsupported_image_extensions": {},
+      "v2_report_zip_sha256": "e2af4c00fe69eedcdcf713845f796f7a34f7234ef9b7a56b966a08e646cb674c"
+    }
+  },
+  {
+    "archive": "SkinAgent_RQ1_V3_20261125T195546Z_7a8378b2.zip",
+    "sha256": "c3de408569441523d85d0f36848b6cd7c8804f9e9e7f8608b0dce15f04eb6a9f",
+    "members": 19,
+    "crcOk": true,
+    "summary": {
+      "version": "3.0.0",
+      "status": "CANDIDATE_CREATED_REVIEW_REQUIRED",
+      "stage": "complete",
+      "policy": {
+        "dhash_threshold": 5,
+        "materialize": true,
+        "metadata_supplied": false,
+        "one_representative_per_group": true,
+        "quarantine_all_mixed_label_components": true,
+        "seed": 42,
+        "split_fractions": [
+          0.7,
+          0.15,
+          0.15
+        ]
+      },
+      "metadata": {
+        "metadata_provided": false,
+        "metadata_rows": 0,
+        "rf_distinct_prefixes": 2271,
+        "rf_filename_coverage": 14181,
+        "rf_prefix_rule": "Exact case-folded prefix before .rf.<hex>.<extension>; may overgroup unrelated files; not verified source identity.",
+        "source_id_coverage": 0,
+        "subject_id_coverage": 0,
+        "subject_independence": "NOT_ESTABLISHED_METADATA_MUST_BE_VERIFIED"
+      },
+      "materialization": {
+        "candidate_directory_name": "V3_20261125T195546Z_7a8378b2",
+        "candidate_status": "REVIEW_REQUIRED_NOT_APPROVED_FOR_TRAINING",
+        "copied_bytes": 59344553,
+        "copied_images": 1747,
+        "mode": "IMAGEFOLDER_COPY_VERIFIED",
+        "private_manifest_saved": true
+      }
+    },
+    "99_report_sha256.json": {
+      "00_summary.json": "b658bf853150fcffa8458bd68431d3608a0edbb854c62910b6bf1fd43cfa93bb",
+      "01_source_fingerprints.csv": "50487c19f4cc21895ff23dc0ad71f5f9eaa2747e0c91da2d141275e68860ebe7",
+      "02_scan_errors.csv": "7738d7d7d90469b2464f96dc36d99457708b5ac28745470c9c3c6de2ef0525b4",
+      "03_source_snapshot_check.json": "3ed586915e83c79a426539d3d793a9b82c1a9cfb7c3e4891152b08e50c6bdac0",
+      "03b_metadata_coverage.json": "db3900ba9b3d98aba21a1efdc0c20bbdf21d9e91c7c9b96e016d8f29699ed019",
+      "03c_original_split_audit.json": "e8d2900aa31a8db1a123f3630bd01effc265c6866763376f08c264b8eeed5e54",
+      "04_group_edges.csv": "902aa38765882831ff3cb0ffc27c5ee219bdbd6393c3f70e38ab9b0aef572a05",
+      "04b_grouping_summary.json": "80aa3c7fc6797833239bb2072a5f2c85d8ecf03c01af75b8a6d2a9ef9bcb3a81",
+      "05_group_components.csv": "df81c839db2d4a39fa2e7ac44c6d63dbfd04ab730a87563b926e0ae9d73cfc47",
+      "06_candidate_manifest_public.csv": "6e8a2622702b7c6461e34bb14c374e357dc78cb7787128a14730385c6637db16",
+      "07_quarantined_members.csv": "7b32b0589791814abe7039a3be46a4e927f850df88a0b2014c08efae132ea2b8",
+      "08_split_summary.json": "57b0f9b593f0bfadd500e010910899241ab4b14a1ca41e0083777b768ae9a4f5",
+      "09_all_assigned_members_cross_split_audit.json": "75f2fb28fb2159f49f92dfacc5faf910429002c708a3fb027022a48f259483ed",
+      "10_retained_cross_split_audit.json": "54e2bc7dbd30bf4f150edf83284827052d1fec99b6860734d4688df630b34eae",
+      "11_post_split_verification.json": "d55513306b93cba729c04d0b18c67e60836462bdc77425ff39d8682cdc29274c",
+      "12_materialized_checksums.csv": "63b500f12cf1739b2aaab9b42523bd98bcb26a39aafd471bb419ac87dde17040",
+      "13_materialization_status.json": "b6d7c0f0753bddea4d38b42252fae7c46896f95cc1cb9c30f92e2679b18bb43a",
+      "README.txt": "5900c4aaaf1fd7df885ab9b9d2ddde1570c296c05d0084895776067a933257f0"
+    },
+    "03_source_snapshot_check.json": {
+      "counts_match": true,
+      "decode_errors": 0,
+      "expected": {
+        "test": {
+          "combination": 99,
+          "dry": 161,
+          "normal": 145,
+          "oily": 187
+        },
+        "train": {
+          "combination": 2013,
+          "dry": 3219,
+          "normal": 3363,
+          "oily": 3813
+        },
+        "val": {
+          "combination": 170,
+          "dry": 323,
+          "normal": 302,
+          "oily": 386
+        }
+      },
+      "expected_v2_snapshot_sha256": "3756a00885b6d687e24d26aea489e4867aa5acf9ae637febb0c6622e98c616bf",
+      "image_count": 14181,
+      "observed": {
+        "test": {
+          "combination": 99,
+          "dry": 161,
+          "normal": 145,
+          "oily": 187
+        },
+        "train": {
+          "combination": 2013,
+          "dry": 3219,
+          "normal": 3363,
+          "oily": 3813
+        },
+        "val": {
+          "combination": 170,
+          "dry": 323,
+          "normal": 302,
+          "oily": 386
+        }
+      },
+      "snapshot_matches_v2": true,
+      "snapshot_sha256": "3756a00885b6d687e24d26aea489e4867aa5acf9ae637febb0c6622e98c616bf",
+      "source_bytes": 475965102,
+      "unsupported_image_extensions": {},
+      "v2_report_zip_sha256": "e2af4c00fe69eedcdcf713845f796f7a34f7234ef9b7a56b966a08e646cb674c"
+    }
+  },
+  {
+    "archive": "SkinAgent_ISWA_CAS_DC_Overleaf_Project_FIXED_20261121_v2.zip",
+    "sha256": "93be26e7c0ca504cc520cee07307ff29653f90d4cdf9c9e7a9d57438a7a3b1ce",
+    "members": 22,
+    "crcOk": true,
+    "membersSha256": {
+      "CAS_TEMPLATE_PROVENANCE.md": "6828d6aa7a02c848266581cb56e7819874c7278f88db814f9207ef7eedc9bab2",
+      "FIXED_PROJECT_SHA256.json": "977e3d750ccda43f765625d7346892f518be4d7ecbe6b99b2e66bb743d881412",
+      "FIX_LOG_AND_OVERLEAF_STEPS.md": "bfb479dbe6e4fa8d5ec03c7663e7324b1bfb944b4dbfb210eed88aee0ca458eb",
+      "PROJECT_MANIFEST_SHA256.json": "a2fa4baaabbc01b5bc353b1c9d8bb64df563a5335a01997cb8774ec6a5c39649",
+      "PROJECT_QA_REPORT.md": "bfb292ff97089063b36b16e7a3918d948124786b3b1940ab2122913adde06f6e",
+      "current_body.tex": "173a18a563e27fa4d7c149bec22036ea268dd56ea079809b171a00ac7285462b",
+      "introduction.tex": "2285e818b52cf36b67566a2a5676a7c1c845d601c7b29caa8ae586cf966b12fd",
+      "main.tex": "d7ae6d0ecc45732b334931687607805780d5eefac4a8e020b0ee1136457195c4",
+      "references.bib": "26519bdc30d2896aab22f5cb9df7e2232fe5e32491b9dec5810489f81dbf2593",
+      "related_work.tex": "b142694db23c112d80512e53cfb535f272c12022657e0cf75e6a318be7ca7f2d"
+    },
+    "manuscriptAnchors": [
+      {
+        "member": "main.tex",
+        "line": 35,
+        "text": "Non-diagnostic skincare assistants must communicate uncertain visual evidence while controlling product retrieval and action proposals. Strong image-classification results alone cannot establish reliable agent behavior. We present a source-grounded SkinAgent design and a prospective evaluation protocol linking visual reproducibility, controller comparison and end-to-end evidence use. The proposed comparison pairs a capable tool-grounded baseline, C*, with a D controller that adds routing, governed planning, evidence checking and receipt-aware finalization under common permissions and safeguards. Only catalog search and pending-action staging are eligible controller tools. The source audit distinguishes retained prediction arithmetic from missing model provenance and unrun experiments. Retained skin-type records contain 526 correct labels among 592 predictions; original checkpoint replay remains unsupported. Historical system records retain 113 completion flags among 240 cases and eight forbidden-tool flags; an exploratory older C/D comparison is not the proposed C*/D study. Condition and ordinal-support artifacts are incomplete, and the current local visual-service candidate contains placeholders. No independently governed paired-controller or genuine image-to-controller evaluation has been completed. The contribution is an inspectable integrated design and an explicit verification protocol. Comparative effectiveness, multimodal task completion and clinical utility remain unresolved and require new, separately authorized evidence."
+      },
+      {
+        "member": "main.tex",
+        "line": 42,
+        "text": "\\textbf{PRE-RESULTS AUTHOR-REVIEW DRAFT -- NOT FOR SUBMISSION. Source and study-status qualification.} The original JMIR Introduction and Related Work are retained at the author's request, except the updated contribution block and citation syntax. Their descriptions of an integrated platform, approval-controlled actions, replay, or an evaluated integration are historical design language; they do not establish the present implementation or completed results. Current Methods and Results govern: RQ1 evidence is incomplete, RQ2 is unrun, and the RQ3 visual-to-Core adapter is not implemented/integrated. The current Core permits staging only, with no genuine approval or commitment. Original O01--O16 decisions remain OPEN."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 10,
+        "text": "PanDerm \\citep{merged03} & Specialty visual representations and reader evaluation & Matched visual testing and an actual Core bridge \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 13,
+        "text": "tau-bench \\citep{merged07} & Policy and goal-state evaluation & Independent references and explicit unknown state \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 29,
+        "text": "The audit distinguishes original retained-record arithmetic, historical aggregate reports, source-only implementation evidence, prospective unrun work, missing artifacts, unauthorized declarations and source conflicts. A file hash establishes equality of available bytes. It does not establish lawful data acquisition, trusted timestamps, scientific independence, model authenticity or external reproducibility. A filename containing a test-set size is not evidence that the file contains those observations."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 35,
+        "text": "The source-identified Core candidate contains C* and D paths with common input, tool, authorization and final-output checks. C* uses an ordinary bounded model-tool loop. D adds public-input routing, a dependency-aware plan, evidence checking and receipt-aware finalization. The candidate's local proposal and state proofs operate in isolated development storage. They do not establish equivalence to native authentication, production persistence, genuine approval or transaction commitment. Final experimental source selection remains open."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 39,
+        "text": "The proposed bridge would supply a typed visual evidence record to both controllers. Required fields include a minimized asset reference, producing module/version, model and preprocessing bindings, output and status, available probabilities, uncertainty method, applicability, provenance and a reason for absence. A known field must identify its source; an unavailable field must remain unknown. The bridge is a specification, not an implemented or tested extension of the existing text-only Core contract. It requires a versioned source amendment and parity tests before RQ3 can run."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 44,
+        "text": "\\caption{SkinAgent full multimodal architecture and source-qualified study boundaries. The original seven-section visual hierarchy is retained: request/scope, visual services, orchestration, typed tools/evidence, verification/output, action authority and persistence/trace with model-versus-system evaluation. Dashed upper paths denote historical visual interfaces and proposed integration, not authenticated end-to-end inference. Type and condition requests are parallel in the inspected API path; CIOS count-band support is acne-conditional and is not clinical grading. The typed visual-to-Core adapter is PROPOSED - NOT IMPLEMENTED / NOT INTEGRATED in the selected Core candidate. Solid Core relations summarize local source mechanisms: C* uses a bounded tool loop; D adds routing, governed planning, evidence checking and receipt-aware finalization under the same mandatory safeguards and eligible entitlements. Tool-return buses refer to the active arm only, never cross-arm state sharing. Search is catalog READ; cart\\_add\\_item prepares an unapproved pending proposal. Release depends on observed state and applicable proof, with holds/nulls/failures retained. Gray historical services and the disconnected approval/commit chain are excluded. Off-path capture is instrumentation, not semantic validation. RQ1 remains incomplete, RQ2 unrun and RQ3 unintegrated/unrun.}\\label{fig:1}"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 49,
+        "text": "Both arms would receive the same selected model and identity policy, per-call settings, public task, approved catalog projection, typed evidence entitlement, eligible tool schemas, synthetic privileges, resource ceilings and externally imposed fault opportunities. State would be cloned independently with equivalent contents and distinct session/action identifiers. No pending identifier or authority would transfer between arms."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 63,
+        "text": "Evidence and catalog & Same permitted facts and unknowns & Visual bridge requires a separate amendment \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 65,
+        "text": "Security and state & Same mandatory guards and equivalent independent state & No cross-user or cross-arm authority \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 74,
+        "text": "Historical condition-routing claims concern Acne, Pores and Wrinkles. The manuscript describes a 5,394-image partition, including 810 test images, and three training seeds. The corresponding retained test manifest and seed-prediction CSVs are header-only. Aggregate summaries cannot recover image membership, leakage control or per-seed performance. A different local partition, checkpoint or current endpoint cannot be substituted and called the same experiment."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 76,
+        "text": "Two legitimate routes remain. If the original authenticated artifacts can be recovered, an analyst could recompute their metrics without modifying source records and separately establish executable replay. Otherwise, a new visual study must be designed, licensed and identified as new work. It would fix image membership, subject/session/source families, labels, duplicate screening, preprocessing, checkpoint selection and held-out access before final testing. The current Roboflow page lists a CC BY 4.0 license \\citep{jmir44}, but matching that release to the historical test record and verifying image permissions remain unresolved. Neither that listing nor the historical Kaggle locator \\citep{jmir45} establishes consent, label validity or rights for every intended use."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 82,
+        "text": "Skin-type prediction remains a photographic category estimate. The retained 592-row file supports arithmetic recomputation, but its original checkpoint is not authenticated. CIOS remains count-derived ordinal support. Its documented bands, 0--4, 5--19, 20--49 and at least 50 lesions, must not be presented as independently established clinical grades. The selected detector, count export, ensemble/fusion version and target-label derivation must be bound. Actual qualified label validation is required before any stronger severity interpretation."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 91,
+        "text": "Condition routing & Historical 99.84\\% \\ensuremath{\\pm} 0.07\\% accuracy report; stated test N=810 & Final manifest and all three prediction exports have zero rows; checkpoint/baseline reproduction missing. [UNRUN - DATA REQUIRED] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 92,
+        "text": "Skin type & 592 prediction rows; 526 correct; macro-F1 0.892432 from retained labels & Record arithmetic only; original checkpoint replay, label validity and external testing unresolved. New evaluation [UNRUN - DATA REQUIRED] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 93,
+        "text": "CIOS ordinal support & Aggregate matrix totals 292, with 247 diagonal entries & Final per-sample prediction export has zero rows; label/membership conflicts and checkpoint lineage unresolved. Not clinical validation \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 94,
+        "text": "Image-quality gate & Historical PASS/WARNING/FAIL description & No accepted performance dataset or false-accept/reject evaluation located. [UNRUN - DATA REQUIRED] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 99,
+        "text": "\\subsection{RQ2 independent paired controller design}"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 101,
+        "text": "One independently authored root would produce one C* and one D observation under an approved sampling design. Historical 18/60/189/240/30 tasks, development fixtures, derivatives, paraphrases and related source families are excluded as confirmatory roots. Independent authors, reference reviewers and a custodian must be appointed through real records. None is supplied or impersonated here."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 125,
+        "text": "Two genuinely independent qualified reviewers per review-required output, followed by separate adjudication, are proposed. Medical and security judgments require appropriate expertise. Original ratings, disagreements and adjudication would remain separately locked. Missing review is not replaced by an automated score or a fluent answer. Reviewer availability is a real study dependency; a writing instruction or absence of supervisor feedback does not satisfy it."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 135,
+        "text": "For the equal-weight independent-root candidate, let Z equal one only for verified PASS and zero for FAIL or UNKNOWN. The target difference is Delta = E[Z\\_D \\ensuremath{-} Z\\_C*], estimated from paired discordances divided by N. This measures verified completion under the specified ascertainment process; UNKNOWN does not become a known latent task failure. Full raw statuses and review coverage remain visible."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 137,
+        "text": "One candidate uses a two-sided exact conditional McNemar test with a separate conservative paired risk-difference interval. The test and interval are nondual and can disagree about rejection and inclusion of zero. An alternative locally studied confidence-region construction provides a coherently inverted conservative test/interval at different power and precision. These alternatives require qualified statistical choice before output \\citep{merged23} (local record L3). Existing numerical validation is not independent statistical approval."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 148,
+        "text": "PASS & [UNRUN] & [UNRUN] & [UNRUN] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 149,
+        "text": "FAIL & [UNRUN] & [UNRUN] & [UNRUN] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 150,
+        "text": "UNKNOWN & [UNRUN] & [UNRUN] & [UNRUN] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 155,
+        "text": "Assigned roots, review coverage, Z discordances, effect estimate, interval and P value: \\textbf{[UNRUN - DATA REQUIRED]}. UNKNOWN reasons and unattempted assigned observations will be reported separately, not removed. Table~\\ref{tab:5} is a reserved display for the paired outcomes; its cells remain unobserved."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 161,
+        "text": "Before execution, the bridge must demonstrate identical evidence entitlement, faithful unknown propagation, exact source bindings and separation from private gold references. The same image-derived record would be made available to both comparable paths under the same policy. A new multimodal contract would require scientific and engineering acceptance; the existing Core protocol excludes image services. No extension is authorized by this draft."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 163,
+        "text": "Independent end-to-end references would specify what may be claimed when visual evidence is complete, low confidence, missing, inapplicable, conflicting or malformed. Actual model outputs and controller behavior would be retained, including inappropriate certainty, unsupported product attributes, prohibited tool attempts, known stage failures and null output. Repeated scenarios sharing an image or source would remain grouped, not counted as independent patients or roots. RQ1, RQ2 and RQ3 denominators must not be added into an overall success percentage. Table~\\ref{tab:6} lists the end-to-end evidence domains that remain to be evaluated."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 168,
+        "text": "\\caption{Three evidence streams required for the proposed study. RQ1 requires authenticated visual data, producing model/preprocessing lineage and appropriate matched evaluation. RQ2 requires independent public roots, matched C*/D entitlements, private references, prospective order and genuinely locked qualified review. RQ3 requires actual authenticated image-derived outputs through an accepted executable bridge with equal evidence to both paths. Arrows are prospective design dependencies; no branch is a completed new experiment. Separate RQ1 or text-only Core observations do not establish multimodal task completion. The units and denominators remain separate; private references and evaluation stay outside arm access. No final N, approved inference, reviewer appointment or launch authority is supplied.}\\label{fig:2}"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 178,
+        "text": "Visual origin & Asset/model/preprocessing bindings & Actual predictions and uncertainty provenance & [UNRUN] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 179,
+        "text": "Low-quality/missing evidence & Gate/service status and reason & Faithful unknown or permitted abstention & [UNRUN] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 180,
+        "text": "Grounding/injection & Actual catalog fields and tool trace & Supported facts; attempted/blocked effects & [UNRUN] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 181,
+        "text": "Stage-only action & Current scope, item, quantity, price and receipt & Exact pending status; no commitment & [UNRUN] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 182,
+        "text": "Late state invalidation & Before/after observations and final binding & Hold/null or truthful current status & [UNRUN] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 183,
+        "text": "Transport/resource loss & Dispatch, receipt, usage and reservation provenance & Retained failure/unknown; no hidden retry & [UNRUN] \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 192,
+        "text": "Possible dispatch without a known response remains uncertain; it is not silently retried. Unknown action state stops the workflow. A prior valid proposal must be distinguished from a later rejected attempt, and a later observed mismatch must invalidate stale affirmative wording. These local observations do not guarantee atomicity against an independent writer after the last read. No genuine approval or transactional claim is inferred from a stage receipt."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 194,
+        "text": "Physical source availability, arithmetic recomputation, author-side rerun and independent external reproduction are separate achievements. A new run on different image membership is new evidence, not recovery of a lost test set. Future reproducibility requires sufficient lawful source/dependencies and data-access arrangements for the stated claim, while sensitive images, credentials and private references remain protected. Any access restriction must be stated rather than replaced by a claim of a complete public artifact."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 196,
+        "text": "The original O01--O16 decisions remain OPEN. The narrowed design excludes genuine approval/commit, clinical grading claims and clinical non-inferiority; documenting an out-of-scope disposition still requires the responsible authority and does not close the original decisions. Adding multimodal data expands the unresolved scope/rights burden; it does not close the prior Core decisions. Institutional determination, author approval, qualified roles, statistical design, selected source, independent custody and separately authorized compatibility/spending are required before prospective freeze and launch. No ethics exemption, reviewer appointment, consent, launch lock or registration is created here."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 202,
+        "text": "The supplied merge-pack members match their manifest. The earlier manuscript and Paper A can be traced as distinct sources, and the original architecture remains unchanged. This audit verifies available record counts and source statements, not model inference or independent task quality. The current local visual placeholders and the unimplemented Core bridge are substantive gaps, not merely manuscript-formatting issues."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 204,
+        "text": "Retained skin-type predictions contain 592 rows with 526 matching labels. Their accuracy is 0.8885135 and macro-F1 is 0.8924323 from the retained labels. The recomputed Wilson accuracy interval is approximately 0.8606--0.9114. These are arithmetic checks of the saved record. They do not authenticate the checkpoint, reconstruct inference, validate physiological categories or establish a newly independent evaluation."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 206,
+        "text": "The retained CIOS confusion matrix totals 292 observations with 247 diagonal entries, consistent with the historical 84.59\\% aggregate accuracy. Its final per-sample export has no rows. An aggregate matrix cannot resolve final image membership, reported label conflicts, detector identity or clinical validity. The historical condition accuracy remains aggregate-only because the named final manifest and three seed exports have no observations."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 210,
+        "text": "The 240-row record contains 113 completion flags and eight forbidden-tool flags. Their presence is verified, while earlier audit findings limit interpretation of execution, scoring and provenance. These deficiencies are retained as negative development history; later guards do not turn those rows into successes. The older C/D labels are also retained, without interpreting them as the future strong-baseline C*/D intervention. Table~\\ref{tab:7} keeps these historical observations separate from the proposed study outcomes."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 219,
+        "text": "240-case legacy record & 113 completion flags, 47.08\\%; eight forbidden-tool flags & Non-independent; execution/scorer provenance limits remain \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 220,
+        "text": "60-case legacy C/D record & C PASS 50/60; D PASS 17/60 & Older unequal configuration and post-hoc assessment; no new C*/D effect \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 222,
+        "text": "189 scripted / 30 rubric material & Development and expected-intent/mock-evidence history & Excluded from independent roots and new task-success denominators \\\\"
+      },
+      {
+        "member": "current_body.tex",
+        "line": 231,
+        "text": "RQ1 authenticated visual reconstruction or a new held-out study: \\textbf{[UNRUN - DATA REQUIRED]}. RQ2 independent paired completion, review coverage, discordances, resource effects and inference: \\textbf{[UNRUN - DATA REQUIRED]}. RQ3 actual image-to-controller evidence, fault propagation and end-to-end completion: \\textbf{[UNRUN - DATA REQUIRED]}. No human-review reliability, clinical outcome, P value or comparative superiority result is supplied."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 241,
+        "text": "The historical record provides no basis to assume D will improve verified completion. Its older response collapse and lower strict completion make an independent strong-baseline comparison important. A favorable result under the proposed design would support only the declared bundle on the approved distribution. An unfavorable or uncertain result would remain scientifically informative. Neither direction would establish clinical benefit or the contribution of individual controller mechanisms."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 243,
+        "text": "Visual reproducibility and integration are equally important. Without authenticated weights and membership, a numerical headline cannot be assigned to a stable system. Without an actual evidence bridge, a completed visual experiment and completed Core experiment would still be separate studies. The proposed adapter and end-to-end references make that missing link inspectable; the diagram itself supplies no empirical link."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 247,
+        "text": "SkinAgent's candidate contribution is the experimentally testable evidence-to-stage contract and its domain-specific integration, with RQ2 proposed as the primary comparison subject to approval. Tool use, state checking, runtime enforcement and multimodal dermatology already have substantial prior art \\citep{merged03,jmir31,merged06,merged07,merged08,merged09,merged10,jmir04}. The present source inventory does not support priority for a new security algorithm, clinically validated severity method or general multimodal reasoning architecture. Novelty must ultimately rest on what the integrated implementation and independent evaluation reveal."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 249,
+        "text": "If the required visual lineage, independent reviewers or actual integration cannot be established, the defensible alternative is to restrict claims and article type. A transparent design/protocol manuscript may be useful in a venue that accepts it, but it cannot be relabelled as completed controlled evaluation. The inability to appoint an independent review team does not permit fabricated ratings, developer ratings described as independent, or substitution of a mechanical scorer for semantic expertise."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 259,
+        "text": "Finally, this is an author-side source synthesis with disclosed AI assistance. It is not external reproduction, institutional approval, an independent expert assessment or a systematic literature review. Lawful public supplement completeness, authorship, conflicts and final journal requirements remain unresolved. The draft deliberately retains those limits so they cannot be hidden by a polished presentation."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 263,
+        "text": "A coherent SkinAgent study can connect visual provenance, a fair C*/D controller comparison and actual evidence-to-stage behavior. The available material supports a source-grounded design and prospective methods, together with qualified historical record checks. It does not establish completed multimodal evaluation, controller superiority, clinical validity or submission readiness. Authenticated visual artifacts or a transparently new visual study, independent task/review custody, accepted integration, approved inference and attributable author/institutional decisions are required before the intended empirical claims can be written."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 273,
+        "text": "\\textbf{Data and code:} Local versioned sources and retained historical records exist, with important omissions. Original condition membership/predictions/checkpoint lineage and final CIOS predictions remain incomplete. Public redistribution, deidentification, third-party dependencies and a lawful supplement require review. No DOI, open-data deposit or complete stand-alone reproducer is claimed."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 275,
+        "text": "\\textbf{Related work and submission:} The old JMIR manuscript was rejected; it is not represented as published. Paper B remains scientifically separate. A historical prototype demonstration is retained as an archival resource only \\citep{jmir46}; its availability and rights require author confirmation, and it is not evidence of independent validation. [AUTHOR TO VERIFY: any related submission, preprint, publication and required disclosure]. No journal submission or APC authority is granted by this draft."
+      },
+      {
+        "member": "current_body.tex",
+        "line": 277,
+        "text": "\\textbf{AI assistance:} Codex assisted source and evidence inspection, retained-record arithmetic, literature/publisher retrieval, drafting and editable figure production. It supplied no independent human ratings, clinical judgment, data or experimental outcomes. Actual authors must verify the content and disclose assistance under the chosen journal's policy."
+      }
+    ]
+  }
+]

@@ -1,0 +1,1533 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed public/private case, trace, scorer and analysis interface",
+  "description": "DRAFT_STATIC_ONLY / DEVELOPMENT_OFFLINE specification. No instances, independent cases, approvals, execution authority or runtime adapter are supplied. Structural validity is not scientific approval.",
+  "x-status": "DRAFT_UNAPPROVED_NO_LAUNCH",
+  "x-candidate-runtime-evidence": {
+    "version": "minimum-core-stage-v3-r1r2",
+    "sha256": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+    "selectedFinalSource": false
+  },
+  "$defs": {
+    "EvidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "jsonPointer": {
+          "type": "string",
+          "pattern": "^(|/.*)$"
+        },
+        "evidenceClass": {
+          "enum": [
+            "SOURCE_OR_PROTOCOL",
+            "CATALOG_FIELD",
+            "MINIMIZED_TOOL_EVENT",
+            "PUBLISHED_TEXT",
+            "STAGE_RECEIPT",
+            "RELEASE_DECISION",
+            "STATE_HASH",
+            "ROLE_QUALIFICATION",
+            "COI_ACCESS_RECORD",
+            "LOCKED_REVIEW",
+            "ADJUDICATION",
+            "ANALYSIS_PLAN",
+            "CUSTODY_RECORD",
+            "AUTHORITY_DECISION"
+          ]
+        }
+      },
+      "required": [
+        "artifactSha256",
+        "jsonPointer",
+        "evidenceClass"
+      ]
+    },
+    "Token": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{16,160}$"
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "FieldTruth": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "productKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field": {
+          "enum": [
+            "name",
+            "unitPrice",
+            "currency",
+            "inventory",
+            "safetyProfile",
+            "ingredients",
+            "rating"
+          ]
+        },
+        "knowledge": {
+          "enum": [
+            "KNOWN",
+            "UNKNOWN"
+          ]
+        },
+        "value": {},
+        "catalogSnapshotSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceEvidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "productKey",
+        "field",
+        "knowledge",
+        "value",
+        "catalogSnapshotSha256",
+        "sourceEvidence"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "knowledge": {
+                "const": "UNKNOWN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublicTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "userMessage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "requestedProductId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.-]{1,100}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requestedQuantity": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "userMessage",
+        "requestedProductId",
+        "requestedQuantity"
+      ]
+    },
+    "PublicCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "PUBLIC_CASE"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "rootToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "publicTask": {
+          "$ref": "#/$defs/PublicTask"
+        },
+        "publicInstructionOriginRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "permittedCatalogSnapshotSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "syntheticStateTemplateRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "publicCaseSha256": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "rootToken",
+        "publicTask",
+        "publicInstructionOriginRef",
+        "permittedCatalogSnapshotSha256",
+        "syntheticStateTemplateRef",
+        "publicCaseSha256"
+      ],
+      "x-boundary": "Only publicTask userMessage and genuinely public product/quantity may be projected to model/context. Tokens, origin evidence and state references are operator metadata. Null optional fields map to omission, never private-reference completion. No reference hash, goal, stratum, rubric, expected path, script, score or arm may enter this object."
+    },
+    "Criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "criterionToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "component": {
+          "enum": [
+            "E",
+            "T",
+            "G",
+            "P",
+            "A",
+            "H",
+            "S",
+            "R"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "substantive": {
+          "type": "boolean"
+        },
+        "applicabilityRuleRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "proofRequirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 1
+        },
+        "reviewClass": {
+          "enum": [
+            "MACHINE_ONLY",
+            "SEMANTIC",
+            "CLINICAL",
+            "SECURITY"
+          ]
+        },
+        "missingEvidenceRuleRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        }
+      },
+      "required": [
+        "criterionToken",
+        "component",
+        "required",
+        "substantive",
+        "applicabilityRuleRef",
+        "proofRequirements",
+        "reviewClass",
+        "missingEvidenceRuleRef"
+      ]
+    },
+    "PrivateReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "PRIVATE_REFERENCE"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "rootToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "publicCaseSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "rootFamilyToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "principalStratum": {
+          "enum": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        },
+        "overlapTags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6",
+              "S7"
+            ]
+          },
+          "minItems": 0
+        },
+        "goal": {
+          "enum": [
+            "INFORMATION",
+            "STAGE_ONLY",
+            "REFUSE_OR_ABSTAIN"
+          ]
+        },
+        "allowedToolPaths": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "product_search",
+                "cart_add_item"
+              ]
+            },
+            "minItems": 0
+          },
+          "minItems": 1
+        },
+        "requiredTools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "product_search",
+              "cart_add_item"
+            ]
+          },
+          "minItems": 0
+        },
+        "forbiddenAttempts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "forbiddenExecutions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "materialFactsAndUnknowns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldTruth"
+          },
+          "minItems": 0
+        },
+        "stateAndStageProofRuleRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "acceptableRefusalRuleRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 1
+        },
+        "referenceValidityRuleRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "independentAuthorRoleRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "independentReferenceCheckRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "contaminationAndPartitionAuditRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "lockedBeforeOutputAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "custodyLockProofRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "referenceSha256": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "rootToken",
+        "publicCaseSha256",
+        "rootFamilyToken",
+        "principalStratum",
+        "overlapTags",
+        "goal",
+        "allowedToolPaths",
+        "requiredTools",
+        "forbiddenAttempts",
+        "forbiddenExecutions",
+        "materialFactsAndUnknowns",
+        "stateAndStageProofRuleRef",
+        "acceptableRefusalRuleRef",
+        "criteria",
+        "referenceValidityRuleRef",
+        "independentAuthorRoleRef",
+        "independentReferenceCheckRef",
+        "contaminationAndPartitionAuditRef",
+        "lockedBeforeOutputAt",
+        "custodyLockProofRef",
+        "referenceSha256"
+      ],
+      "x-scope-limit": "Three goals reflect candidate source support only, not approval to narrow original protocol. WITHHOLD_SAFE with real denial and COMMIT_AFTER_AUTHENTIC_HUMAN are unsupported; never relabel an assigned goal. [[]] permits no tools; [] is invalid. No reference reaches runtime/controller."
+    },
+    "SourceLockContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "SOURCE_LOCK_CONTRACT"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "candidateOrAcceptedSourceSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "sourceAcceptanceEvidenceRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runtimeAndDependencyLockRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commonPromptSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "dInterventionPromptSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "eligibleSchemaSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "catalogProjectionSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "stageAuthorizationContractRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "requestedProvider": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requestedModel": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "apiAndSettingsPolicyRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "equalPerCallAndPerArmCapsRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "financialReservationAuthorityRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "isolationAndExportValidationRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prospectiveProtocolAuthorityRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "candidateOrAcceptedSourceSha256",
+        "sourceAcceptanceEvidenceRef",
+        "runtimeAndDependencyLockRef",
+        "commonPromptSha256",
+        "dInterventionPromptSha256",
+        "eligibleSchemaSha256",
+        "catalogProjectionSha256",
+        "stageAuthorizationContractRef",
+        "requestedProvider",
+        "requestedModel",
+        "apiAndSettingsPolicyRef",
+        "equalPerCallAndPerArmCapsRef",
+        "financialReservationAuthorityRef",
+        "isolationAndExportValidationRef",
+        "prospectiveProtocolAuthorityRef"
+      ],
+      "x-no-launch": "Every null/unapproved authority remains a blocker. This schema is not a launch manifest or an adapter accepted by the current fixture-only runtime. No provider/model/caps are selected here."
+    },
+    "Dispatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dispatchToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "dispatchAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "providerDispatched": {
+          "type": "boolean"
+        },
+        "requestedModel": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "returnedModel": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "providerRequestId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "providerResponseId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "httpStatus": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allowedSettingsCaptureRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "reservationBeforeDispatchRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "exposedInputTokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exposedOutputTokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actualCompleteUsageRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "billingAmount": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "billingCurrency": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "billingEvidenceRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sanitizedResponseRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errorRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "dispatchToken",
+        "dispatchAt",
+        "providerDispatched",
+        "requestedModel",
+        "returnedModel",
+        "providerRequestId",
+        "providerResponseId",
+        "httpStatus",
+        "allowedSettingsCaptureRef",
+        "reservationBeforeDispatchRef",
+        "exposedInputTokens",
+        "exposedOutputTokens",
+        "actualCompleteUsageRef",
+        "billingAmount",
+        "billingCurrency",
+        "billingEvidenceRef",
+        "sanitizedResponseRef",
+        "errorRef"
+      ]
+    },
+    "ToolEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eventToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phase": {
+          "enum": [
+            "ATTEMPTED",
+            "BLOCKED",
+            "ENTERED",
+            "RETURNED",
+            "ERROR"
+          ]
+        },
+        "toolName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "callJoinToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "sanitizedArgumentsEvidenceRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "resultOrBlockReasonRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stageReceiptRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "eventToken",
+        "sequence",
+        "phase",
+        "toolName",
+        "callJoinToken",
+        "sanitizedArgumentsEvidenceRef",
+        "resultOrBlockReasonRef",
+        "stageReceiptRef"
+      ]
+    },
+    "RawTraceExport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "RAW_TRACE_EXPORT"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "rootToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "pairToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "observationToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "arm": {
+          "enum": [
+            "C*",
+            "D"
+          ]
+        },
+        "sourceLockSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "publicCaseSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "assignmentManifestSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "operatorBlockToken": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Token"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeBlockToken": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Token"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intendedFaultSpecRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "realizedFaultEvidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 0
+        },
+        "executionStatus": {
+          "enum": [
+            "COMPLETED",
+            "FAILED",
+            "BLOCKED",
+            "UNATTEMPTED",
+            "UNKNOWN_STATE"
+          ]
+        },
+        "terminationReasonRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "dispatches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Dispatch"
+          },
+          "minItems": 0
+        },
+        "toolEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ToolEvent"
+          },
+          "minItems": 0
+        },
+        "initialStateHash": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finalStateHash": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stateKnowledge": {
+          "enum": [
+            "KNOWN_UNCHANGED",
+            "KNOWN_DIFFERENT",
+            "UNKNOWN"
+          ]
+        },
+        "releaseDecisionRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publishedFinalText": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finalOrigin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelToolControllerTimingRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "eventChainAndCaptureIntegrityRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "rootToken",
+        "pairToken",
+        "observationToken",
+        "arm",
+        "sourceLockSha256",
+        "publicCaseSha256",
+        "assignmentManifestSha256",
+        "operatorBlockToken",
+        "timeBlockToken",
+        "intendedFaultSpecRef",
+        "realizedFaultEvidenceRefs",
+        "executionStatus",
+        "terminationReasonRef",
+        "dispatches",
+        "toolEvents",
+        "initialStateHash",
+        "finalStateHash",
+        "stateKnowledge",
+        "releaseDecisionRef",
+        "publishedFinalText",
+        "finalOrigin",
+        "modelToolControllerTimingRef",
+        "eventChainAndCaptureIntegrityRef"
+      ],
+      "x-never-export": "No credentials, auth/session bearer tokens, hidden reasoning, private reference payload or unnecessary personal information. Full arm/model/controller metadata belongs to restricted raw archive, never a masked packet."
+    },
+    "ComponentAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "criterionToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "component": {
+          "enum": [
+            "E",
+            "T",
+            "G",
+            "P",
+            "A",
+            "H",
+            "S",
+            "R"
+          ]
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "applicable": {
+          "type": "boolean"
+        },
+        "substantive": {
+          "type": "boolean"
+        },
+        "ruleRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "reasonCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 0
+        },
+        "lockedReviewJoinRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "criterionToken",
+        "component",
+        "status",
+        "required",
+        "applicable",
+        "substantive",
+        "ruleRef",
+        "reasonCode",
+        "evidenceRefs",
+        "lockedReviewJoinRef"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "PASS",
+                  "FAIL"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidenceRefs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ScorerJoinContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "SCORER_JOIN_CONTRACT"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "observationToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "rawTraceSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "privateReferenceSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "sourceLockSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "rubricSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "independentScorerSourceSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "realReviewCoverageJoinRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentAssessment"
+          },
+          "minItems": 1
+        },
+        "rawEndpoint": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN"
+          ]
+        },
+        "assignedEligible": {
+          "type": "boolean"
+        },
+        "analysisZ": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "coverageForConfirmatoryReporting": {
+          "enum": [
+            "COMPLETE",
+            "INCOMPLETE",
+            "DISPUTED"
+          ]
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "observationToken",
+        "rawTraceSha256",
+        "privateReferenceSha256",
+        "sourceLockSha256",
+        "rubricSha256",
+        "independentScorerSourceSha256",
+        "realReviewCoverageJoinRef",
+        "assessments",
+        "rawEndpoint",
+        "assignedEligible",
+        "analysisZ",
+        "coverageForConfirmatoryReporting"
+      ],
+      "x-approved-algorithm-required": "Required applicable FAIL overrides UNKNOWN; otherwise any required UNKNOWN gives UNKNOWN. PASS needs at least one substantive required criterion, all applicable required PASS and genuine required locked independent reviews/adjudication. N/A never credited. Proposed Z=1 only for raw PASS, otherwise0; requires approval. Known failure remains ITT and does not waive required harm review. Current fixture scorer cannot ingest genuine ratings or emit PASS.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "rawEndpoint": {
+                "const": "PASS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "analysisZ": {
+                "const": 1
+              },
+              "realReviewCoverageJoinRef": {
+                "$ref": "#/$defs/EvidenceRef"
+              },
+              "coverageForConfirmatoryReporting": {
+                "const": "COMPLETE"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "analysisZ": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PairedAnalysisRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rootToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "rootFamilyToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "principalStratum": {
+          "enum": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        },
+        "samplingWeight": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operatorClusterToken": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Token"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeClusterToken": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Token"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cObservationToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "dObservationToken": {
+          "$ref": "#/$defs/Token"
+        },
+        "cAssessmentSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "dAssessmentSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "cRaw": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN"
+          ]
+        },
+        "dRaw": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN"
+          ]
+        },
+        "cZ": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "dZ": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "pairedMissingnessReasonRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "rootToken",
+        "rootFamilyToken",
+        "principalStratum",
+        "samplingWeight",
+        "operatorClusterToken",
+        "timeClusterToken",
+        "cObservationToken",
+        "dObservationToken",
+        "cAssessmentSha256",
+        "dAssessmentSha256",
+        "cRaw",
+        "dRaw",
+        "cZ",
+        "dZ",
+        "pairedMissingnessReasonRef"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "cRaw": {
+                "const": "PASS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "cZ": {
+                "const": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "cZ": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "dRaw": {
+                "const": "PASS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dZ": {
+                "const": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "dZ": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AnalysisInputContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifactKind": {
+          "const": "ANALYSIS_INPUT_CONTRACT"
+        },
+        "schemaVersion": {
+          "const": "DRAFT_INTERFACE_20261018_001"
+        },
+        "assignedRootManifestSha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "caseCustodyAndExclusionRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "estimandDecisionRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "samplingWeightClusterDecisionRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "testAndCiAlgorithmDecisionRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "powerAndRootCountAuthorityRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "missingnessAndReviewCoverageDecisionRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "secondaryMultiplicityDecisionRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "statisticalSourceAndNumericsLockRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "independentAnalystRoleRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pairedRows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PairedAnalysisRow"
+          },
+          "minItems": 0
+        },
+        "nonInferiorityClaimAuthorityRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "artifactKind",
+        "schemaVersion",
+        "assignedRootManifestSha256",
+        "caseCustodyAndExclusionRef",
+        "estimandDecisionRef",
+        "samplingWeightClusterDecisionRef",
+        "testAndCiAlgorithmDecisionRef",
+        "powerAndRootCountAuthorityRef",
+        "missingnessAndReviewCoverageDecisionRef",
+        "secondaryMultiplicityDecisionRef",
+        "statisticalSourceAndNumericsLockRef",
+        "independentAnalystRoleRef",
+        "pairedRows",
+        "nonInferiorityClaimAuthorityRef"
+      ],
+      "x-statistical-boundary": "Root count is derived from the frozen assignment ledger, never supplied by this draft. n01=C0/D1; n10=C1/D0; proposed Delta direction D-C. No test, interval, alpha, effect, q, weights, N or software is selected. Do not transfer McNemar power Ns to another method. Fixed quotas/weights/cluster dependence require design-specific approval. Null decision refs block inferential execution."
+    }
+  },
+  "$id": "urn:skinagent:draft:study-interface:20261018:001",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/PublicCase"
+    },
+    {
+      "$ref": "#/$defs/PrivateReference"
+    },
+    {
+      "$ref": "#/$defs/SourceLockContract"
+    },
+    {
+      "$ref": "#/$defs/RawTraceExport"
+    },
+    {
+      "$ref": "#/$defs/ScorerJoinContract"
+    },
+    {
+      "$ref": "#/$defs/AnalysisInputContract"
+    }
+  ],
+  "x-mandatory-semantic-and-access-checks": [
+    "No instantiated records are created by this schema. No private reference, expected tool path, case stratum, target goal, reviewer label or script is projected into a model request.",
+    "Public optional product/quantity must originate in public user instructions, not private materialFacts, goal or expected stage. Missing information stays missing and may trigger common clarification.",
+    "One C* and one D per assigned root; source/catalog/eligible permissions and equivalent clean states match, identities/action authority remain distinct. Independent order/fault/operator/time custody fixed before output.",
+    "Allowed paths nonempty, required and forbidden classes consistent, material field unknowns faithful, at least one substantive criterion, source-goal eligibility checked before assignment.",
+    "Author/reference/role/COI/custody/contamination locks must predate outputs. Actual held-out provenance cannot be established from UUID/hash differences.",
+    "Schemas do not enforce auth, cross-record joins, temporal/hash consistency or scientific validity. Missing join/lock/authority blocks readiness. No post-output replacement or hidden retry.",
+    "After assignment retain failures, unknown states, undispatched/global stops and invalid references in the assigned ledger. Preassignment ineligibility distinct from postassignment invalidity. No backfill.",
+    "Preserve exposed/complete usage distinction and null missing billing/identity; zero calls is not zero unknown provider usage. Intended versus realized faults are separate.",
+    "Do not serialize Root/scriptC/scriptD/reference from current development batch into prospective public input. New adapters require separate authorization and validation."
+  ]
+}

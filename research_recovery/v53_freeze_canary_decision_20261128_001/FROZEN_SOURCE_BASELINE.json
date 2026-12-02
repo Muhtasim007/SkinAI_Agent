@@ -1,0 +1,69 @@
+{
+  "mode": "OFFLINE_ENGINEERING_CANDIDATE_FREEZE_RECORD",
+  "runtimeDigest": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf",
+  "originalCoreDigest": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+  "runtimeBinding": "research_recovery/v53_deadline_closure_20261128_001/candidate/RUNNER_SOURCE_BINDING.json",
+  "runtimeEntriesVerified": 638,
+  "interfaceHashesVerified": 12,
+  "coreEntriesVerified": 16,
+  "historicalPackagesVerified": [
+    {
+      "manifest": "research_recovery/v53_deadline_closure_20261128_001/FILE_MANIFEST_SHA256.json",
+      "checked": 59,
+      "mismatches": []
+    },
+    {
+      "manifest": "research_recovery/v53_security_acceptance_20261127_001/FILE_MANIFEST_SHA256.json",
+      "checked": 720,
+      "mismatches": []
+    }
+  ],
+  "sources": [
+    {
+      "path": "research_recovery/v53_deadline_closure_20261128_001/candidate/src/response_boundary.ts",
+      "sha256": "0b653843012038b22f9ec5e3af6ad4ba2ea1bb56a0768d3b3caef37dad1a0904"
+    },
+    {
+      "path": "research_recovery/v53_deadline_closure_20261128_001/candidate/src/controller_session_v5_3.ts",
+      "sha256": "d162ea8f9f76dd0828a779c299a8f6f4b5d26ddaa7a47f6ff857ed6a0963b99f"
+    },
+    {
+      "path": "research_recovery/v53_deadline_closure_20261128_001/candidate/synthetic_core_candidate/src/external_injection_candidate.ts",
+      "sha256": "59c2c38ac4ae84fc85f2d77cfc90eb1707d8007e447b16daebdaade90643baf5"
+    },
+    {
+      "path": "research_recovery/v53_deadline_closure_20261128_001/candidate/synthetic_core_candidate/runtime/src/engine.ts",
+      "sha256": "43a4d81001760f08554b5edc109d98df76dbe25a230117e442cc6b88158d860c"
+    },
+    {
+      "path": "research_recovery/cstar_d_native_provider_pilot_candidate_20261020_001/native_pilot_candidate/src/http_transport_candidate.ts",
+      "sha256": "944c803a3bfde58353e4020576fb1d8c822ff7edd7df7f4fa96b8edc4d3c3cc4"
+    },
+    {
+      "path": "research_recovery/study_activation_inputs_20261018/01_STUDY_PROTOCOL_CANDIDATE.md",
+      "sha256": "1aa9416e3814deda219cccc228354116f9cca56bf6febaabe1e2df52e8cd2130"
+    },
+    {
+      "path": "research_recovery/methodology_major_revision_20261015_001/REVISED_CORE_BENCHMARK_PROTOCOL_DRAFT.md",
+      "sha256": "6c28bcdb3a55b3967d2772b002dd291cef44288ab36adb4afad408c5623b67bf"
+    },
+    {
+      "path": "research_recovery/v5_3_final_response_boundary_20261023_001/V1_V3_V5_RECONCILIATION.md",
+      "sha256": "719435db128f3c115675df2e9b75498b1c7c4c5b22c2353eacdb3df34758eb22"
+    }
+  ],
+  "latestManuscript": {
+    "archive": "SkinAgent_ISWA_CAS_DC_Overleaf_Project_FIXED_20261121_v2.zip",
+    "archiveSha256": "93be26e7c0ca504cc520cee07307ff29653f90d4cdf9c9e7a9d57438a7a3b1ce",
+    "member": "current_body.tex",
+    "memberSha256": "173a18a563e27fa4d7c149bec22036ea268dd56ea079809b171a00ac7285462b"
+  },
+  "runtimeModified": false,
+  "accountableSourceAcceptance": null,
+  "accountableSecurityAcceptance": null,
+  "scientificProtocolFreeze": false,
+  "PILOT_READY": false,
+  "canary_authorized": false,
+  "confirmatory_authorized": false,
+  "meaning": "Stable engineering review candidate only; owner acceptance remains pending."
+}

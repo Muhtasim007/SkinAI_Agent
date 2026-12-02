@@ -1,0 +1,50 @@
+{
+  "runtimeDigest": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf",
+  "originalCoreDigest": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+  "boundEntries": 638,
+  "interfaceHashes": 12,
+  "validatorSnapshot": [
+    {
+      "path": "adapter/frozen_validator/src/response_boundary.ts",
+      "sha256": "0b653843012038b22f9ec5e3af6ad4ba2ea1bb56a0768d3b3caef37dad1a0904"
+    },
+    {
+      "path": "adapter/frozen_validator/synthetic_core_candidate/runtime/src/maintained/records.ts",
+      "sha256": "04b39e87e4d9885193b80f6e92aa3edad0d468a0df04201fa01bdaf054c8ac1c"
+    },
+    {
+      "path": "adapter/frozen_validator/synthetic_core_candidate/upstream_wire/upstream_pinned/wire_contract.mjs",
+      "sha256": "ce1b51ab56b1d4d721068e892c66f32a1749ee63ae3d0570f8558d037359291a"
+    },
+    {
+      "path": "adapter/frozen_validator/synthetic_core_candidate/upstream_wire/upstream_pinned/PINNED_UPSTREAM_POLICY.json",
+      "sha256": "0aa65593771eec28d2597f69ac7dcaa1fe2b4f392aa1ba521a9b258c76f9ce00"
+    }
+  ],
+  "runtimeModified": false,
+  "postRunRuntimeEntriesVerified": 638,
+  "postRunCoreEntriesVerified": 16,
+  "postRunCoreDigestComputed": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+  "postRunInterfaceHashesVerified": 12,
+  "protectedPackagesVerified": [
+    {
+      "manifest": "research_recovery/v53_freeze_canary_decision_20261128_001/FILE_MANIFEST_SHA256.json",
+      "sha256": "a62c672088bbd5745c1ca0179129d00090caa05622d64c639abd7df9f8a36177",
+      "files": 13,
+      "mismatches": []
+    },
+    {
+      "manifest": "research_recovery/v53_deadline_closure_20261128_001/FILE_MANIFEST_SHA256.json",
+      "sha256": "be460ac46cfaee01070b49d4081d3ed73acd9af8634222f5083ca541d98c0b55",
+      "files": 59,
+      "mismatches": []
+    },
+    {
+      "manifest": "research_recovery/v53_security_acceptance_20261127_001/FILE_MANIFEST_SHA256.json",
+      "sha256": "48af3bb8dd6099d21b537900a626068e853b453b00cbffacb4334ad6963741af",
+      "files": 720,
+      "mismatches": []
+    }
+  ],
+  "trackedWorktreeDiff": ""
+}

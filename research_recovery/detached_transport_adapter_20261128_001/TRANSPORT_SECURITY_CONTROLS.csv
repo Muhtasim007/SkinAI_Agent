@@ -1,0 +1,13 @@
+control,implementation,evidence,status
+Endpoint,Exact constant HTTPS URL and POST in contracts.ts; real_https.ts uses same constant,gate wrong endpoint and URL ambiguity,PASS_OFFLINE_SOURCE
+TLS and redirects,"Node https.request rejectUnauthorized=true, TLS>=1.2, no redirect/retry client, agent=false;3xx capture denied",redirect; disabled HTTPS method,SOURCE_ONLY_TLS_NOT_LIVE_TESTED
+Authorization,"Ed25519 permit binds config/payload, authority domain and absolute expiry; actual trust root supplied by accountable owner",missing/expired/invalid signature/config/hash tests,PASS_SYNTHETIC_AUTHORITY
+Live disable,Unconditional rejection in executeOnce and public HTTPS send; #requestOnce runtime private,alternate method and credential callback tests,PASS
+One-attempt,"Atomic authorization-ID directory claim, fsync root, immutable marker; never removes consumed attempt",concurrent and restart/uncertain controls,PASS_LOCAL_FILESYSTEM
+ACK/body,Header event before bounded async body and complete JSON; error stages retained,"body failure, malformed JSON, timeout and late producer",PASS
+UTF8/compression,"Fatal incremental decoding, explicit leading BOM normalization,200000-byte maximum; reject non-identity compression before read","oversize, invalid UTF8, gzip/br denial, split UTF8/BOM",PASS
+Cancellation,"Active flag before every observed step, abort/timeout, immutable terminal events",late headers and body actually settle after stop,PASS
+Validation bridge,"One in-memory frozen validator replay, no controller or backend import; public projection/source/payload/capture hash join",model/usage/tool/replay tests,PASS_OFFLINE
+Privacy,Only bounded IDs/model/usage and safe fixed errors exported; no DTO/raw body/opaque persistence,opaque/error/callback redaction controls,PASS_TESTED_FIELDS
+Evidence,Strict schema plus signed-authority/phase/hash/identity/usage/cost semantics,"rehash tampering, signature and terminal tests",PASS
+Resource reserve,Positive explicit limits/rates/financial ceiling and signed tokenizer evidence required; no current live defaults,missing model/cap and over-usage tests,PASS_CONDITIONAL_ON_APPROVED_INPUT_BOUND
