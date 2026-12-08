@@ -45,3 +45,26 @@ temp/
 # local AI/editor config
 .cursor/
 .npmrc
+
+research/
+research_recovery/
+documents/
+
+# Python / virtualenv & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# local SQLite & database files
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Windows OS & local archives
+Thumbs.db
+Desktop.ini
+*.zip
