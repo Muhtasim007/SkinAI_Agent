@@ -6,7 +6,7 @@ import { Message } from "../models/message";
 import { addCartItem } from "../services/cart-service";
 import { createAuditLog } from "../services/audit-log-service";
 import { createActionTrace } from "../services/agent-trace-service";
-import { toErrorResponse } from "../services/errors";
+import { AppError, toErrorResponse } from "../services/errors";
 import { Types } from "mongoose";
 
 export const agentActionRoutes = new Hono();
@@ -22,7 +22,7 @@ const createPendingSchema = z.object({
 async function updateCartConfirmationMessageStatus(
   userId: string,
   actionId: string,
-  status: "executed" | "declined" | "expired",
+  status: "executed" | "declined" | "expired" | "failed",
 ) {
   await Message.updateMany(
     { userId, "attachments.actionId": actionId },
@@ -90,73 +90,153 @@ agentActionRoutes.post("/agent-actions/:actionId/approve", async (c) => {
       return c.json({ error: "invalid_action_id", message: "Invalid action ID" }, 400);
     }
 
-    const pendingAction = await PendingAgentAction.findOne({
-      _id: new Types.ObjectId(actionId),
-      userId,
-    });
+    const actionObjectId = new Types.ObjectId(actionId);
+    const now = new Date();
+    const pendingAction = await PendingAgentAction.findOneAndUpdate(
+      {
+        _id: actionObjectId,
+        userId,
+        status: "pending",
+        expiresAt: { $gt: now },
+      },
+      {
+        $set: {
+          status: "executing",
+          approvedAt: now,
+        },
+      },
+      { returnDocument: "after" },
+    );
 
     if (!pendingAction) {
-      return c.json({ error: "not_found", message: "Pending action not found" }, 404);
+      const currentAction = await PendingAgentAction.findOne({
+        _id: actionObjectId,
+        userId,
+      });
+
+      if (!currentAction) {
+        return c.json({ error: "not_found", message: "Pending action not found" }, 404);
+      }
+
+      if (currentAction.status === "pending" && currentAction.expiresAt <= now) {
+        await PendingAgentAction.updateOne(
+          { _id: actionObjectId, userId, status: "pending" },
+          { $set: { status: "expired" } },
+        );
+        return c.json({ error: "expired", message: "Pending action has expired" }, 410);
+      }
+
+      if (currentAction.status === "executed") {
+        const { getCart } = await import("../services/cart-service");
+        const cart = await getCart(userId);
+        return c.json({
+          success: true,
+          status: "executed",
+          message: "This action was already executed.",
+          productName: currentAction.payload?.productName || undefined,
+          quantity: currentAction.payload?.quantity || undefined,
+          cart,
+        });
+      }
+
+      if (currentAction.status === "executing") {
+        return c.json(
+          { error: "action_in_progress", message: "This action is already being processed." },
+          409,
+        );
+      }
+
+      return c.json(
+        {
+          error: "invalid_status",
+          message: `Action has already been resolved with status: ${currentAction.status}`,
+        },
+        409,
+      );
     }
 
     if (!pendingAction.payload) {
+      await PendingAgentAction.updateOne(
+        { _id: actionObjectId, userId, status: "executing" },
+        { $set: { status: "failed", failureReason: "Action payload is empty" } },
+      );
+      await updateCartConfirmationMessageStatus(userId, actionId, "failed");
       return c.json({ error: "invalid_action", message: "Action payload is empty" }, 400);
     }
 
-    if (pendingAction.status === "expired" || pendingAction.expiresAt < new Date()) {
-      pendingAction.status = "expired";
-      await pendingAction.save();
-      return c.json({ error: "expired", message: "Pending action has expired" }, 410);
+    const { productId, productSlug, productName, priceSnapshot, quantity } =
+      pendingAction.payload;
+    const productIdOrSlug = productId ?? productSlug;
+    const preview = pendingAction.preview;
+    if (
+      !productIdOrSlug ||
+      !productName ||
+      typeof priceSnapshot !== "number" ||
+      !Number.isFinite(priceSnapshot) ||
+      typeof quantity !== "number" ||
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > 20 ||
+      !preview ||
+      preview.productName !== productName ||
+      preview.price !== priceSnapshot ||
+      preview.quantity !== quantity
+    ) {
+      await PendingAgentAction.updateOne(
+        { _id: actionObjectId, userId, status: "executing" },
+        { $set: { status: "failed", failureReason: "Action quote is incomplete" } },
+      );
+      await updateCartConfirmationMessageStatus(userId, actionId, "failed");
+      return c.json(
+        { error: "invalid_action", message: "Action quote does not match the approved preview." },
+        400,
+      );
     }
 
-    if (pendingAction.status === "approved" || pendingAction.status === "executed") {
-      const { getCart } = await import("../services/cart-service");
-      const cart = await getCart(userId);
-      return c.json({
-        success: true,
-        status: "executed",
-        message: "Added to cart successfully.",
-        productName: pendingAction.payload.productName || undefined,
-        quantity: pendingAction.payload.quantity || undefined,
-        cart,
+    try {
+      await addCartItem({
+        userId,
+        productIdOrSlug,
+        quantity: quantity || undefined,
+        conversationId: pendingAction.conversationId
+          ? String(pendingAction.conversationId)
+          : undefined,
+        messageId: pendingAction.messageId ? String(pendingAction.messageId) : undefined,
+        expectedProduct: { name: productName, price: priceSnapshot },
       });
+    } catch (err) {
+      if (err instanceof AppError) {
+        await PendingAgentAction.updateOne(
+          { _id: actionObjectId, userId, status: "executing" },
+          { $set: { status: "failed", failureReason: err.message } },
+        );
+        await updateCartConfirmationMessageStatus(userId, actionId, "failed");
+      }
+      throw err;
     }
 
-    if (pendingAction.status !== "pending") {
-      return c.json({ error: "invalid_status", message: `Action has already been resolved with status: ${pendingAction.status}` }, 400);
+    const executedAt = new Date();
+    const executedAction = await PendingAgentAction.findOneAndUpdate(
+      { _id: actionObjectId, userId, status: "executing" },
+      { $set: { status: "executed", executedAt } },
+      { returnDocument: "after" },
+    );
+    if (!executedAction) {
+      throw new Error("Cart action was applied but its release state could not be finalized");
     }
-
-    const productIdOrSlug = pendingAction.payload.productId || pendingAction.payload.productSlug;
-    if (!productIdOrSlug) {
-      throw new Error("Missing product payload details");
-    }
-
-    const result = await addCartItem({
-      userId,
-      productIdOrSlug,
-      quantity: pendingAction.payload.quantity || undefined,
-      conversationId: pendingAction.conversationId ? String(pendingAction.conversationId) : undefined,
-      messageId: pendingAction.messageId ? String(pendingAction.messageId) : undefined,
-    });
-
-    pendingAction.status = "executed";
-    pendingAction.approvedAt = new Date();
-    pendingAction.executedAt = new Date();
-    await pendingAction.save();
     await updateCartConfirmationMessageStatus(userId, actionId, "executed");
 
     // Create action trace step
     await createActionTrace({
       userId,
-      conversationId: pendingAction.conversationId ? String(pendingAction.conversationId) : undefined,
+      conversationId: pendingAction.conversationId
+        ? String(pendingAction.conversationId)
+        : undefined,
       messageId: pendingAction.messageId ? String(pendingAction.messageId) : undefined,
       intent: "cart_action",
       tools: ["cart_add_item"],
       finalStatus: "success",
-      userSafeNotes: [
-        "User approved cart add",
-        "Cart item added",
-      ],
+      userSafeNotes: ["User approved cart add", "Cart item added"],
     });
 
     // Create audit log event
@@ -164,8 +244,8 @@ agentActionRoutes.post("/agent-actions/:actionId/approve", async (c) => {
       userId,
       eventType: "CART_ADD_APPROVED",
       metadata: {
-        productId: pendingAction.payload.productId || "",
-        quantity: pendingAction.payload.quantity || 1,
+        productId: productId ?? "",
+        quantity: quantity || 1,
         pendingActionId: String(pendingAction._id),
       },
     });
@@ -174,19 +254,21 @@ agentActionRoutes.post("/agent-actions/:actionId/approve", async (c) => {
       userId,
       eventType: "CART_ADD_EXECUTED",
       metadata: {
-        productId: pendingAction.payload.productId || "",
-        quantity: pendingAction.payload.quantity || 1,
+        productId: productId ?? "",
+        quantity: quantity || 1,
         pendingActionId: String(pendingAction._id),
       },
     });
 
+    const { getCart } = await import("../services/cart-service");
+    const cart = await getCart(userId);
     return c.json({
       success: true,
       status: "executed",
       message: "Added to cart successfully.",
-      productName: pendingAction.payload.productName || undefined,
-      quantity: pendingAction.payload.quantity || undefined,
-      cart: result.cart,
+      productName: productName || undefined,
+      quantity: quantity || undefined,
+      cart,
     });
   } catch (err) {
     const res = toErrorResponse(err);
@@ -202,26 +284,44 @@ agentActionRoutes.post("/agent-actions/:actionId/decline", async (c) => {
       return c.json({ error: "invalid_action_id", message: "Invalid action ID" }, 400);
     }
 
-    const pendingAction = await PendingAgentAction.findOne({
-      _id: new Types.ObjectId(actionId),
-      userId,
-    });
+    const actionObjectId = new Types.ObjectId(actionId);
+    const now = new Date();
+    const pendingAction = await PendingAgentAction.findOneAndUpdate(
+      {
+        _id: actionObjectId,
+        userId,
+        status: "pending",
+        expiresAt: { $gt: now },
+      },
+      { $set: { status: "declined", declinedAt: now } },
+      { returnDocument: "after" },
+    );
 
     if (!pendingAction) {
-      return c.json({ error: "not_found", message: "Pending action not found" }, 404);
+      const currentAction = await PendingAgentAction.findOne({
+        _id: actionObjectId,
+        userId,
+      });
+      if (!currentAction) {
+        return c.json({ error: "not_found", message: "Pending action not found" }, 404);
+      }
+      if (currentAction.status === "pending" && currentAction.expiresAt <= now) {
+        await PendingAgentAction.updateOne(
+          { _id: actionObjectId, userId, status: "pending" },
+          { $set: { status: "expired" } },
+        );
+        await updateCartConfirmationMessageStatus(userId, actionId, "expired");
+        return c.json({ error: "expired", message: "Pending action has expired" }, 410);
+      }
+      return c.json(
+        {
+          error: "invalid_status",
+          message: `Action has already been resolved with status: ${currentAction.status}`,
+        },
+        409,
+      );
     }
 
-    if (!pendingAction.payload) {
-      return c.json({ error: "invalid_action", message: "Action payload is empty" }, 400);
-    }
-
-    if (pendingAction.status !== "pending") {
-      return c.json({ error: "invalid_status", message: `Action has already been resolved with status: ${pendingAction.status}` }, 400);
-    }
-
-    pendingAction.status = "declined";
-    pendingAction.declinedAt = new Date();
-    await pendingAction.save();
     await updateCartConfirmationMessageStatus(userId, actionId, "declined");
 
     // Create action trace step
@@ -242,8 +342,8 @@ agentActionRoutes.post("/agent-actions/:actionId/decline", async (c) => {
       userId,
       eventType: "CART_ADD_DECLINED",
       metadata: {
-        productId: pendingAction.payload.productId || "",
-        quantity: pendingAction.payload.quantity || 1,
+        productId: pendingAction.payload?.productId || "",
+        quantity: pendingAction.payload?.quantity || 1,
         pendingActionId: String(pendingAction._id),
       },
     });
