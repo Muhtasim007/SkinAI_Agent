@@ -6,10 +6,19 @@ import { Button } from "@/components/ui/button";
 import { approveAgentAction, declineAgentAction } from "@/lib/agent-actions";
 import { toast } from "sonner";
 
+type PendingActionStatus =
+  | "pending"
+  | "approved"
+  | "executing"
+  | "declined"
+  | "expired"
+  | "executed"
+  | "failed";
+
 type PendingActionCardProps = {
   actionId: string;
   actionType: "cart_add_item" | "cart_update_item" | "checkout_confirm";
-  status: "pending" | "approved" | "executing" | "declined" | "expired" | "executed" | "failed";
+  status: PendingActionStatus;
   preview?: {
     title: string;
     description?: string;
@@ -19,36 +28,55 @@ type PendingActionCardProps = {
     safetyProfile?: string;
     imageUrl?: string;
   };
-  onApproved?: (result: any) => void;
+  onApproved?: (result: Awaited<ReturnType<typeof approveAgentAction>>) => void;
   onDeclined?: () => void;
 };
 
 export function PendingActionCard({
   actionId,
-  actionType,
   status: initialStatus,
   preview = { title: "Confirm cart action" },
   onApproved,
   onDeclined,
 }: PendingActionCardProps) {
-  const [status, setStatus] = React.useState(initialStatus);
+  const [cardState, setCardState] = React.useState<{
+    actionId: string;
+    initialStatus: PendingActionStatus;
+    status: PendingActionStatus;
+    feedback: string | null;
+  }>(() => ({
+    actionId,
+    initialStatus,
+    status: initialStatus,
+    feedback: null,
+  }));
   const [loading, setLoading] = React.useState(false);
 
-  React.useEffect(() => {
-    setStatus(initialStatus);
-  }, [initialStatus]);
+  if (cardState.actionId !== actionId || cardState.initialStatus !== initialStatus) {
+    setCardState({
+      actionId,
+      initialStatus,
+      status: initialStatus,
+      feedback: null,
+    });
+  }
+
+  const { status, feedback } = cardState;
 
   async function handleApprove() {
     if (loading || status !== "pending") return;
     setLoading(true);
+    setCardState((current) => ({ ...current, feedback: null }));
     try {
       const res = await approveAgentAction(actionId);
-      setStatus("executed");
+      setCardState((current) => ({ ...current, status: "executed" }));
       toast.success("Cart approved and updated.");
       if (onApproved) onApproved(res);
-    } catch (e: any) {
-      toast.error(e.message || "Failed to approve cart action.");
-      setStatus("failed");
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error ? error.message : "Approval outcome could not be confirmed.";
+      setCardState((current) => ({ ...current, status: "failed", feedback: message }));
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -57,13 +85,17 @@ export function PendingActionCard({
   async function handleDecline() {
     if (loading || status !== "pending") return;
     setLoading(true);
+    setCardState((current) => ({ ...current, feedback: null }));
     try {
       await declineAgentAction(actionId);
-      setStatus("declined");
+      setCardState((current) => ({ ...current, status: "declined" }));
       toast.info("Cart action declined.");
       if (onDeclined) onDeclined();
-    } catch (e: any) {
-      toast.error(e.message || "Failed to decline cart action.");
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error ? error.message : "Action outcome could not be confirmed.";
+      setCardState((current) => ({ ...current, feedback: message }));
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -112,10 +144,41 @@ export function PendingActionCard({
         )}
       </div>
 
-      {!isResolved && (
+      {status === "pending" && (
         <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-4 leading-4">
-          Your cart will only be updated after approval.
+          Approval adds this item to your cart only. It does not place an order or charge you. Price and availability are checked again before the cart update.
         </p>
+      )}
+
+      {status === "executing" && (
+        <p
+          role="status"
+          aria-live="polite"
+          className="mb-4 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs leading-5 text-sky-800 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-200"
+        >
+          Approval is processing. Don’t submit it again. If this status remains, check your cart before retrying; this action does not place an order or payment.
+        </p>
+      )}
+
+      {status === "executed" && (
+        <p
+          role="status"
+          aria-live="polite"
+          className="mb-4 text-xs leading-5 text-emerald-700 dark:text-emerald-300"
+        >
+          Added to your cart. No order or payment has been placed.
+        </p>
+      )}
+
+      {(status === "failed" || feedback) && (
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs leading-5 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200"
+        >
+          <p>{feedback ?? "The action outcome could not be confirmed."}</p>
+          <p className="mt-1">Check your cart before retrying. This action does not place an order or payment.</p>
+        </div>
       )}
 
       {!isResolved && (
