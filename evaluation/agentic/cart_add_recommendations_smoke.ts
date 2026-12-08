@@ -96,6 +96,68 @@ async function main() {
       assert.equal(declineRes.status, 200, "declining another pending action succeeds");
     }
 
+    const productToRace = String(
+      recommendedProducts[0].productId ??
+        recommendedProducts[0].id ??
+        recommendedProducts[0].slug,
+    );
+    const stagedRaceRes = await app.fetch(new Request("http://localhost/api/agent-actions/pending", {
+      method: "POST",
+      headers: { Cookie: cookie, "Content-Type": "application/json" },
+      body: JSON.stringify({ actionType: "cart_add_item", productId: productToRace }),
+    }));
+    const stagedRaceJson = await stagedRaceRes.json();
+    assert.equal(stagedRaceRes.status, 200, "race-test action stages successfully");
+
+    const beforeConcurrentApprovals = await getCart(cookie);
+    const concurrentApprovals = await Promise.all([
+      app.fetch(new Request(
+        `http://localhost/api/agent-actions/${stagedRaceJson.pendingAction.id}/approve`,
+        { method: "POST", headers: { Cookie: cookie } },
+      )),
+      app.fetch(new Request(
+        `http://localhost/api/agent-actions/${stagedRaceJson.pendingAction.id}/approve`,
+        { method: "POST", headers: { Cookie: cookie } },
+      )),
+    ]);
+    const afterConcurrentApprovals = await getCart(cookie);
+    assert.ok(
+      concurrentApprovals.some((response) => response.status === 200),
+      "at least one concurrent approval succeeds",
+    );
+    assert.equal(
+      afterConcurrentApprovals.itemCount,
+      beforeConcurrentApprovals.itemCount + 1,
+      "concurrent duplicate approvals apply exactly one cart addition",
+    );
+
+    const stagedQuoteRes = await app.fetch(new Request("http://localhost/api/agent-actions/pending", {
+      method: "POST",
+      headers: { Cookie: cookie, "Content-Type": "application/json" },
+      body: JSON.stringify({ actionType: "cart_add_item", productId: productToRace }),
+    }));
+    const stagedQuoteJson = await stagedQuoteRes.json();
+    assert.equal(stagedQuoteRes.status, 200, "quote-test action stages successfully");
+    const quoteActionId = stagedQuoteJson.pendingAction.id;
+    const quoteAction = await PendingAgentAction.findById(quoteActionId);
+    assert.ok(quoteAction?.payload?.priceSnapshot !== undefined, "staged action stores its quote");
+    await PendingAgentAction.updateOne(
+      { _id: quoteActionId },
+      { $set: { "payload.priceSnapshot": quoteAction!.payload!.priceSnapshot + 1 } },
+    );
+    const beforeChangedQuoteApproval = await getCart(cookie);
+    const changedQuoteApproval = await app.fetch(new Request(
+      `http://localhost/api/agent-actions/${quoteActionId}/approve`,
+      { method: "POST", headers: { Cookie: cookie } },
+    ));
+    const afterChangedQuoteApproval = await getCart(cookie);
+    assert.equal(changedQuoteApproval.status, 400, "changed action quote is rejected");
+    assert.equal(
+      afterChangedQuoteApproval.itemCount,
+      beforeChangedQuoteApproval.itemCount,
+      "changed action quote does not mutate the cart",
+    );
+
     const messages = await fetchConversation(cookie, recommendation.conversationId);
     const persistedAction = messages
       .flatMap((message: any) => Array.isArray(message.attachments) ? message.attachments : [])

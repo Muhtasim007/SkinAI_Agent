@@ -142,3 +142,17 @@ This project is evaluated as a database-backed journal prototype, not a UI-only 
 ## Automated/Recorded Evidence
 
 Use `/api/evaluation/logs` with an admin or researcher account to persist journal testing notes. Store scenario, feature, pass/fail/blocked status, and non-sensitive metadata only.
+
+## Research Result Interpretation
+
+The application smoke tests and scripted fixtures establish behavior only for the tested application paths and author-defined cases. Report agreement as agreement on the named fixture set, not as general security accuracy. The internal 189-case agentic harness and the historical 178-case manuscript fixture set are separate datasets and must not be combined.
+
+For the source-pinned study documented in [research/ebre/](research/ebre/README.md):
+
+- **C\*** is the bounded tool-grounded controller; **D** adds governed planning, draft verification, and receipt-aware finalization. These are controller configurations, not different providers or independently developed agents.
+- **10 of 40 workflow dispositions** is not a task-success rate. Report those workflow dispositions separately from the 40 mechanical oracle results.
+- **Five killed mutants among six valid mutants** is an 83.33% mutation-kill rate, not comprehensive security validation.
+- A pending cart action is staged. Approval and cart mutation are application effects, not checkout completion, payment, or an external provider transaction.
+- The standalone evidence-bound release study and its archived experiments are not an end-to-end run of this application's cart, checkout, or payment integrations.
+
+Cross-provider generalizability, independent replication, adaptive adversarial evaluation, and realistic external transactions remain evidence requirements; they cannot be inferred from local fixtures or simulated tools.

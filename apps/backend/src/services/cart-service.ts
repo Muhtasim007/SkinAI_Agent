@@ -28,9 +28,24 @@ export async function addCartItem(input: {
   quantity?: number;
   conversationId?: string;
   messageId?: string;
+  expectedProduct?: {
+    name: string;
+    price: number;
+  };
 }) {
   const quantity = clampQuantity(input.quantity ?? 1);
   const product = await findCartProduct(input.productIdOrSlug);
+  if (
+    input.expectedProduct &&
+    (product.name !== input.expectedProduct.name ||
+      Number(product.sellingPrice ?? 0) !== input.expectedProduct.price)
+  ) {
+    throw new AppError(
+      "stale_action",
+      "Product details changed after this action was prepared. Review a new cart confirmation.",
+      409,
+    );
+  }
 
   const trace = await createActionTrace({
     userId: input.userId,

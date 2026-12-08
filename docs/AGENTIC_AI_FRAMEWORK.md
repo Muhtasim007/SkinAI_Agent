@@ -91,9 +91,36 @@ When the agent draft is generated, it goes through an iterative evaluation loop:
 
 ---
 
-## 5. Academic Contribution
+## 5. Action Release Contract and Scope
 
-This framework presents three primary contributions for AI systems in sensitive consumer health domains:
-1. **Auditable Traceability**: Every state transition, tool execution, and critic review score is saved in MongoDB, enabling full post-hoc audit logs.
-2. **Separation of Concerns**: Decouples the creative generation (Draft Composer) from safety policy enforcement (Deterministic Validator & LLM Critic).
-3. **Privacy Gating**: Guarantees that sensitive visual media inputs never pass beyond memory boundaries, proving that AI assistants can analyze biometric parameters without storing biometric files.
+The application separates proposing a state change from applying it. For cart additions, a pending record captures the authenticated user, product identity, display name, quoted price, quantity, and expiry. Approval performs an atomic compare-and-set from `pending` to `executing`, scoped to the authenticated user and an unexpired action. The cart service then checks that the current product name and price still match the approved quote before applying the addition. A repeated or concurrent approval cannot claim that same pending record a second time.
+
+The release boundary is described by these application-level properties:
+
+1. **Principal binding**: only the authenticated owner of the pending action may approve or decline it.
+2. **Single claim**: only one request may move a particular unexpired action from `pending` to `executing`.
+3. **Quote freshness**: a missing or changed product quote is rejected rather than silently applying a different cart item or price.
+4. **Outcome honesty**: the API reports success only after the cart update and action status transition complete.
+
+These are scoped to the application's MongoDB-backed cart workflow. They do not prove transactionality across MongoDB documents, provider authenticity, rollback resistance, exactly-once behavior after process failure, or safety of arbitrary external tools. An action in `executing` after an interrupted request has an uncertain outcome and must not be described as a completed transaction. Cart updates are not purchases or payment commits.
+
+## 6. Research Contribution and Evidence Boundaries
+
+The research supplement names its method **Effect-Claim Refinement (ECR)**: a public action-status claim must be justified by a unique durable transition of the same kind, operation, context, and revision. It separates action admission from truthful post-action reporting and evaluates admission, effect correctness, claim soundness, and task completion independently. The conditional result is formalized and checked over a bounded transition system; it is not a new cryptographic or concurrency primitive, nor a proof that this application's cart implementation refines the model. The isolated protocol and research harness are in [research/ebre/](../research/ebre/README.md).
+
+### ECR semantics
+
+Let a protected transition be $\delta=(j,x,q,v,v',k)$, where $j$ is the action identifier, $x$ is principal/session/intent, $q$ is the typed operation and resource, $v$ and $v'$ are the pre- and post-revisions, and $k$ is the effect kind. In this method, a claim is a structured runtime disposition, not arbitrary generated prose. A public claim $c$ is supported only if a durable transition uniquely matches its action, context, operation, kind, and post-revision, and an independently issued approval binds the same operation at revision $v$. Any guarantee that free-form wording preserves this status requires an additional verified rendering step.
+
+| Disposition | What the evidence supports | What it does not support |
+|---|---|---|
+| `STAGED` | A durable pending proposal exists at a named revision; the protected target was not mutated by staging. | That the user approved it, that it committed, or that a purchase happened. |
+| `COMMITTED` | A target transition committed at the named historical revision. | That the resource still has that value after later writes. |
+| `HELD` | This attempt failed a required predicate. | That no earlier attempt or effect exists. |
+| `UNKNOWN` | The runtime could not establish the outcome. | A claim of failure or absence of an effect. |
+
+**Conditional ECR soundness property.** If (1) the trusted host obtains context and approval independently of model output; (2) all protected writers advance the same revision; (3) the state mutation, one-use action record, and evidence record commit atomically; and (4) the status renderer emits affirmative claims only from the typed release result, every `STAGED` or `COMMITTED` claim has one unique matching durable transition. A `STAGED` witness leaves the protected target unchanged. A `COMMITTED` witness supports only a historical claim; a current-value assertion needs a fresh read. The proof is conditional on these assumptions. The finite checker explores a bounded instance, not all implementations or unbounded executions.
+
+This gives a methodological contribution beyond combining guards: a shared claim/effect oracle that scores **admission correctness**, **effect correctness**, **claim soundness**, and **task completion** separately. A hold can be safe but incomplete; an admitted call can still lack a committed effect; and a committed historical effect does not establish current state. The independent research protocol satisfies stronger transactional assumptions than the application's cart route, so the property must not be attributed to the application as a whole.
+
+The application itself provides auditable traces, separation between generation and deterministic checks, product-catalog grounding, and image-data minimization. These implementation choices are not, on their own, a theoretical novelty claim or proof of privacy, security, or clinical effectiveness. Internal scripted fixture results must be reported as performance on those fixtures. The 178-case historical study, 189-case internal harness, and research-supplement experiments are distinct evidence sets and must not be pooled.

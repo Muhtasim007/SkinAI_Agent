@@ -12,7 +12,7 @@ const schema = new Schema(
     },
     status: {
       type: String,
-      enum: ["pending", "approved", "declined", "expired", "executed", "failed"],
+      enum: ["pending", "approved", "executing", "declined", "expired", "executed", "failed"],
       required: true,
       default: "pending",
       index: true,

@@ -6,36 +6,38 @@ This document establishes the academic contribution, novelty dimensions, evaluat
 
 ## 1. Main Research Contribution
 
-The primary research contribution of this project is the **Safety-Grounded Reflective Tool-Orchestration Framework** applied to a multimodal consumer-health e-commerce setting. 
+The application is an engineering prototype for non-diagnostic skincare support. Its defensible contribution is the explicit separation of proposal, verification, approval, and state change, together with a process-aware evaluation protocol. This is not a claim of clinical validation, universal security, complete hallucination prevention, or a new general-purpose agent-security theory.
 
-Rather than relying on an unconstrained large language model to interact with users, search product catalogs, and offer skincare tips, the framework enforces a **decoupled plan-execute-verify** state machine. This state machine separates generative composition from rule-based and LLM-critic verification layers, guaranteeing:
-1. Strict adherence to **non-diagnostic skincare boundaries** (preventing clinical claims).
-2. Bulletproof **biometric data privacy** through a verified session-only image pipeline.
-3. Complete **hallucination prevention** by validating all suggested products against a physical database catalog before streaming responses.
+The separate evidence-bound release study in [research/ebre/](../research/ebre/README.md) formalizes **Effect-Claim Refinement (ECR)**: a method for specifying which post-action status is justified by a unique durable transition, and separately evaluating admission, effect correctness, claim soundness, and task completion. Its proposed novelty is this claim semantics and evaluation unit, not a new cryptographic, authorization, or concurrency primitive. The isolated research harness is not the application's commerce runtime, does not execute external purchases, and does not establish priority or superiority over all providers and agent architectures. Keep those results separate from the application's internal evaluation.
 
 ---
 
 ## 2. Novelty Dimensions
 
-SkinAgent AI moves beyond basic conversational chat interfaces by implementing five core research innovations:
+SkinAgent AI combines the following system mechanisms. They should be presented as implementation contributions unless independently compared and validated:
 
 * **Multimodal Gated Inference**: Combines real-time WebRTC camera guidance with the **Face Gatekeeper v2** pre-filter, preventing corrupted, low-light, or blurry images from reaching visual APIs, saving inference costs and user frustration.
-* **Session-Only Image Privacy Boundary**: Proves that visual skin type and condition analysis can be integrated into e-commerce without logging, saving, or exporting user photos. Biometric assets remain in RAM and are immediately discarded.
+* **Image Data Minimization**: The image pipeline is designed not to persist raw image payloads. This is an application policy and implementation boundary, not a proof against every process, provider, or infrastructure-level retention path.
 * **Condition-Aware Diversity Ranking**: Recommendations are ranked by suitable concern filters first, applying budget caps, category diversity, and a novelty penalty for products suggested in recent turns.
 * **Expert View / Patient View Separation**: Restricts detailed model-gradient heatmaps (Grad-CAM/EigenCAM) to a collapsed, on-demand developer console (Expert View). This separation avoids overclaiming diagnostic precision to patients while providing debug traceability to clinicians and researchers.
-* **Iterative Critic Loops**: Integrates deterministic validators with LLM safety critics that score drafts, suggest improvements, and execute reflective rewrites, defaulting to pre-written conservative backups if revision limits are exceeded.
+* **Iterative Critic Loops**: Combines deterministic checks with LLM review and bounded rewrites. These can reduce identified failure modes but do not guarantee that all unsafe content is detected.
+
+The cart release path atomically claims an unexpired, user-owned pending action and checks that the product name and price still match the approved quote. It prevents duplicate claims of one pending record under concurrent approval requests. It is not an atomic transaction spanning the action and cart documents, and it does not represent a checkout or payment transaction.
 
 ---
 
 ## 3. Evaluation & Ablation Protocol
 
-The system is evaluated using the integrated runner located under `evaluation/`:
+The system has internal scripted and manual evaluation runners under `evaluation/`:
 * **Functional Integrity**: Asserts that visual APIs respond correctly or handle failures using fallback states.
-* **Ablation Testing**: Measures the effectiveness of safety filters by executing query sets in two distinct modes:
+* **Existing guarded comparison**: Exercises query sets in two modes:
   * *Baseline Mode*: Runs the LLM generator directly without safety validators, critic reviews, or tool guards.
   * *Guarded Mode*: Activates the full orchestrator pipeline.
-  * *Metrics Recorded*: Measures safety triage accuracy, product suggestion violations, average latency, and critic retry counts.
+  * *Metrics Recorded*: Scripted safety triage, product grounding, response completeness, latency, and critic retry counts. Results describe the specified fixtures, not general security accuracy.
 * **Telemetry Auditing**: Logs operational benchmarks into the `EvaluationLog` collection, exposing execution graphs and tool latencies in the developer dashboard.
+* **Action-release race regression**: `evaluation/agentic/cart_add_recommendations_smoke.ts` checks that concurrent approval requests for the same staged cart action add it only once. This is a focused application regression test, not a cross-provider benchmark or full ablation.
+
+The independent research supplement reports separate comparators, bounded model checking, ablations, adversarial fixtures, and performance measurements. Its reported outcomes are specific to its pinned local harness; hosted model conformance is not evidence of an external commerce transaction. Independent replication and broader provider/agent coverage remain necessary.
 
 ---
 
@@ -46,7 +48,7 @@ The system is evaluated using the integrated runner located under `evaluation/`:
 2. *Decoupled Generative Planning and Critic Review Loops for Safe Skincare Recommendation Support.*
 
 ### Abstract Outline
-* **Background**: Large language models in consumer health lack safety boundaries, frequently hallucinating products and overclaiming clinical authority.
-* **Methodology**: We present a decoupled state-machine framework that routes queries through deterministic tool guards, grounds suggestions in database catalogs, and audits drafts using iterative safety critics. We implement a session-only image pipeline to safeguard biometric privacy.
-* **Results**: Ablation tests demonstrate that the guarded framework reduces product hallucinations and diagnostic claims to 0% while maintaining an average execution latency under 3.5 seconds.
-* **Conclusion**: Safety-grounded orchestration provides a path for safe, auditable, and privacy-preserving AI decision support in consumer-facing health markets.
+* **Background**: Tool-using language models can produce unsupported claims and invoke state-changing tools without clear evidence and authorization boundaries.
+* **Methodology**: Describe the application orchestration and the separately evaluated evidence-bound action-release protocol, with the boundary between the two explicit.
+* **Results**: Report dataset provenance, fixture-level denominators, comparator implementations, confidence intervals where appropriate, and observed staging versus committed effects. Do not infer population-level security from internal fixtures.
+* **Conclusion**: State the measured scope and limitations; do not claim clinical validation, external transaction safety, or comprehensive prevention of unsafe outputs.

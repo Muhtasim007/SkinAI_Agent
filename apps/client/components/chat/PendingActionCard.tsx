@@ -9,7 +9,7 @@ import { toast } from "sonner";
 type PendingActionCardProps = {
   actionId: string;
   actionType: "cart_add_item" | "cart_update_item" | "checkout_confirm";
-  status: "pending" | "approved" | "declined" | "expired" | "executed" | "failed";
+  status: "pending" | "approved" | "executing" | "declined" | "expired" | "executed" | "failed";
   preview?: {
     title: string;
     description?: string;
@@ -152,6 +152,13 @@ function StatusBadge({ status }: { status: string }) {
     return (
       <span className={`${base} bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400`}>
         <Clock className="h-3 w-3" /> Pending
+      </span>
+    );
+  }
+  if (status === "executing") {
+    return (
+      <span className={`${base} bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-400`}>
+        <Clock className="h-3 w-3" /> Processing
       </span>
     );
   }
