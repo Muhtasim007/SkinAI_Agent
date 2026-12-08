@@ -47,7 +47,6 @@ temp/
 .npmrc
 
 research/
-research_recovery/
 documents/
 
 # Python / virtualenv & cache
