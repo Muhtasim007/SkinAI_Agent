@@ -1,0 +1,11 @@
+# Progress, 14 December 2026
+
+1. Read the manuscript and reviewed source and evidence. Checked original archive identities, ran existing Python and Bun suites, recorded exit codes and retained all six Bun failures. See BASELINE_STATUS.md. No changes to the source under test.
+2. Reviewed prior methods and provider documentation. Added an explicit transition model and searched seven configurations. Full search and positive witnesses passed. See records/formal.json.
+3. Added an authenticated current-effect record and scoped intent fence with policy epoch and revocation. The protocol is local to the isolated study.
+4. Twelve tests passed. Two child processes deliberately exited mid-operation. Reopening the store distinguished the two sides of commit. Raw test logs are in records/tests.txt and results/tests.txt.
+5. Added matched comparators, exact central enrollment and two external input transfers. GitHub input retrieval initially failed under network isolation. A permitted read of the pinned task definitions succeeded. The first portability harness used the wrong Git working directory. The corrected portable run passed 51/53 with two retained failures. See records/steps.txt.
+6. Ran three hosted request builders without dispatch. Tested actual C* and D helpers separately on ten staging rows and replayed final local responses from two prior architectures under both strong arms. No inference was billed or executed.
+7. Archived six development rows. Froze inputs at 09:44 UTC. Completed 1,545 rows. The initial performance job exited 1 during the memory query. Preserved the traceback and source, corrected Windows handle typing and CPU description, then refroze. All 42 new bursts and the analysis completed. See results/commands.jsonl, load_results/ and records/analysis.txt.
+8. Copied sources, vendored dependencies, configs and the corrected freeze into a new tree. Created a pip-free virtual environment and ran reproduce.py --out ../repeated and python -m extension.replay ../repeated. Both exited 0. Compared the complete outputs in records/clean_replay with the first runs. See records/replay_check.json. This remains a same-host replay.
+9. Added a condensed manuscript, reviewer response and implementation report. Retained the original manuscript and research records. Prepared a private supplement without external distribution.
