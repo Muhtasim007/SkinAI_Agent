@@ -1,5 +1,6 @@
 import type { Context, Next } from "hono";
 import { getCookie } from "hono/cookie";
+import { AsyncLocalStorage } from "node:async_hooks";
 import {
   demoSafeUser,
   isDemoModeAllowed,
@@ -11,11 +12,19 @@ import {
 
 export type AuthContext = {
   userId: string;
+  sessionId?: string;
   email?: string;
   role: "user" | "admin" | "researcher";
   demoMode: boolean;
   user?: SafeUser;
 };
+
+// Propagate the verified server session through nested chat and tool handlers.
+const requestAuth = new AsyncLocalStorage<AuthContext>();
+export function currentSessionId(userId: string) {
+  const auth = requestAuth.getStore();
+  return auth?.userId === userId && !auth.demoMode ? auth.sessionId : undefined;
+}
 
 declare module "hono" {
   interface ContextVariableMap {
@@ -30,6 +39,7 @@ export async function getAuthUser(c: Context): Promise<AuthContext | null> {
     const user = safeUser(resolved.user);
     return {
       userId: user.id,
+      sessionId: String(resolved.session._id),
       email: user.email,
       role: user.role,
       demoMode: false,
@@ -66,7 +76,7 @@ export function requireAuth() {
       return c.json({ ok: false, error: "unauthorized", message: "Login required." }, 401);
     }
     c.set("auth", auth);
-    await next();
+    await requestAuth.run(auth, next);
   };
 }
 
@@ -84,6 +94,6 @@ export function requireRole(roleOrRoles: AuthContext["role"] | AuthContext["role
       return c.json({ ok: false, error: "forbidden", message: "Insufficient role." }, 403);
     }
     c.set("auth", auth);
-    await next();
+    await requestAuth.run(auth, next);
   };
 }

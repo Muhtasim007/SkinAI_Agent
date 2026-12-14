@@ -3,6 +3,7 @@ import { DiscountType } from "../enums/discount";
 
 const schema = new Schema(
   {
+    releaseFence: { type: Number, select: false },
     hasVariants: {
       type: Boolean,
       default: false,

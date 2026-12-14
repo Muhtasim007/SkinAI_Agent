@@ -22,7 +22,7 @@ const schema = new Schema(
     status: { type: String, enum: CartStatus, default: "active", index: true },
     lastActionTraceId: { type: Types.ObjectId, ref: "AgentActionTrace" },
   },
-  { timestamps: true },
+  { timestamps: true, optimisticConcurrency: true },
 );
 
 schema.index(

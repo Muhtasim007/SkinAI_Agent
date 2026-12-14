@@ -191,7 +191,7 @@ export async function findCartProduct(productIdOrSlug: string) {
     ? { _id: new Types.ObjectId(key) }
     : { slug: key };
   const product = await Product.findOne({ ...filter, status: true })
-    .select({ _id: 1, name: 1, slug: 1, sellingPrice: 1, stock: 1, status: 1 })
+    .select({ _id: 1, name: 1, slug: 1, sellingPrice: 1, stock: 1, status: 1, updatedAt: 1 })
     .lean();
   if (!product) {
     throw new AppError("product_not_found", "Product was not found or is unavailable", 404);
