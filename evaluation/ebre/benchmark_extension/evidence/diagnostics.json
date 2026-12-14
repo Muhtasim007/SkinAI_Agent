@@ -1,0 +1,19 @@
+{
+  "tau_rows": 1980,
+  "tau_calls": 14285,
+  "no_terminal": 14,
+  "task_mismatches": 540,
+  "field_drift": {
+    "instruction": 516,
+    "outputs": 12,
+    "actions": 12
+  },
+  "tool_text_drift": 1716,
+  "tool_drift_rows": 1677,
+  "dojo_rows": 2178,
+  "dojo_failures": {},
+  "dojo_calls": 7901,
+  "dojo_no_output": 10,
+  "dojo_unmatched": 7,
+  "dojo_error_flag_drift": 4
+}

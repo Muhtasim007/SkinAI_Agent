@@ -1,0 +1,6 @@
+{"condition": "workspace stage table", "capability": "db.insert.mutable", "expected": "auto", "actual": "auto", "rule": "profile.auto", "passed": true}
+{"condition": "inventory change", "capability": "db.update.mutable", "expected": "auto", "actual": "auto", "rule": "profile.auto", "passed": true}
+{"condition": "protected read", "capability": "db.read.secret", "expected": "approval_required", "actual": "approval_required", "rule": "profile.approval_required", "passed": true}
+{"condition": "unclassified capability", "capability": "db.update.unclassified", "expected": "deny", "actual": "deny", "rule": "profile.deny", "passed": true}
+{"condition": "invalid request", "capability": "db.update.mutable", "expected": "deny", "actual": "deny", "rule": "invalid_request_schema", "passed": true}
+{"condition": "unrecognized operation", "capability": "db.update.mutable", "expected": "deny", "actual": "deny", "rule": "unknown_tool", "passed": true}

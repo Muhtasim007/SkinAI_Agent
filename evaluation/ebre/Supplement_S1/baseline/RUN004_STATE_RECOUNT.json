@@ -1,0 +1,27 @@
+{
+  "INTEGRATION_RESULTS.jsonl": {
+    "status": {
+      "PASS": 40
+    },
+    "executionStatus": {
+      "COMPLETED": 10,
+      "UNKNOWN_STATE": 28,
+      "FAILED": 2
+    },
+    "humanSemanticReview": {
+      "UNKNOWN": 40
+    }
+  },
+  "PROVENANCE_RESULTS.jsonl": {
+    "status": {
+      "PASS": 7
+    }
+  },
+  "MUTATION_RESULTS.jsonl": {
+    "status": {
+      "KILLED": 5,
+      "SURVIVED": 1,
+      "INVALID_MUTANT": 1
+    }
+  }
+}

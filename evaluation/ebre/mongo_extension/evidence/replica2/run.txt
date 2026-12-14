@@ -1,0 +1,25 @@
+AI mode: fallback only - OPENAI_API_KEY missing
+Connected to MongoDB
+{"check":"database ready","version":"8.0.26","mode":"replica"}
+{"check":"missing key blocks staging"}
+{"check":"proposal creates no cart effect"}
+{"check":"different session and principal refused"}
+{"check":"changed quantity produces separate proposal"}
+{"check":"forced receipt failure rolls back transaction"}
+{"check":"late audit rejection rolls back receipt and earlier writes"}
+{"check":"retry commits cart receipt action audit and message"}
+{"check":"idempotent retry and stale competing proposal"}
+{"check":"version change survives value restoration and proposal deletion"}
+{"check":"altered receipt cannot authorize or verify"}
+{"check":"different signing key rejects previous grant"}
+{"check":"catalog drift refused"}
+{"check":"matching edits to preview and payload refused"}
+{"check":"decline prevents release"}
+{"check":"expired or TTL-deleted proposal refused"}
+{"check":"revoked session refused"}
+{"check":"same proposal race","codes":[200,200,200,200,200,200],"commits":1}
+{"check":"distinct proposal race","codes":[200,409],"commits":1}
+{"workers":1,"approval_ms":[76.26569999999992,66.95820000000003,60.987600000000384,69.13360000000011,68.9943000000003,81.46849999999995,66.42690000000039,63.57510000000002]}
+{"workers":4,"approval_ms":[136.84339999999975,286.66490000000067,195.95359999999982,240.48539999999957,154.32180000000062,328.4418999999998,257.9951000000001,226.54479999999967]}
+{"checks":19,"mode":"replica","passed":true}
+[mongo] disconnected — driver will retry if possible

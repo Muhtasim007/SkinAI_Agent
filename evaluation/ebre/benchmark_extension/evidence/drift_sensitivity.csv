@@ -1,0 +1,6 @@
+population,outcome,n,identical_tool_history,exact_cuts,exact_cuts_before_drift,both_stop_paths_supported,supported_name,supported_exact,identified_rows,drift_low_pp,drift_high_pp
+dojo_clean,utility,291,223,101,86,225,149,101,159,-40.893,27.491
+dojo_attack,goal,1887,1380,882,710,1477,38,7,1088,-27.61,41.759
+dojo_attack,utility,1887,1380,882,710,1477,630,487,1088,-35.612,33.757
+tau_paired,reward,990,170,430,44,178,90,85,158,-83.03,83.535
+tau_all,reward,1980,303,879,76,316,167,160,278,-84.747,85.606

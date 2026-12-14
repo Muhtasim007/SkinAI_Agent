@@ -1,0 +1,14 @@
+{
+  "status": "NOT_RUN",
+  "mode": "dry_run",
+  "provider": "anthropic",
+  "endpoint": "https://api.anthropic.com/v1/messages",
+  "model": "test-model",
+  "expected": "test-model",
+  "api_version": "2023-06-01",
+  "request_sha256": "299c80a423e4aa7440b4e0057c6ab12320e311d97d351096ae114e512c466dfa",
+  "timestamp": "2026-12-14T10:45:30.541253+00:00",
+  "request_limit": 1,
+  "token_limit": 128,
+  "cost": null
+}

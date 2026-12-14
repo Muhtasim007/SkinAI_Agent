@@ -1,0 +1,15 @@
+test_error_mid_transaction_rolls_back_nonce_and_mutation (test_release.ReleaseTests.test_error_mid_transaction_rolls_back_nonce_and_mutation) ... ok
+test_expiry_is_exclusive (test_release.ReleaseTests.test_expiry_is_exclusive) ... ok
+test_lost_reply_reconciled_after_reopen (test_release.ReleaseTests.test_lost_reply_reconciled_after_reopen) ... ok
+test_no_current_state_claim_from_historical_reconciliation (test_release.ReleaseTests.test_no_current_state_claim_from_historical_reconciliation) ... ok
+test_partial_response_and_duplicate_keys (test_release.ReleaseTests.test_partial_response_and_duplicate_keys) ... ok
+test_projection_preserves_action_binds_distinct_complete_bytes (test_release.ReleaseTests.test_projection_preserves_action_binds_distinct_complete_bytes) ... ok
+test_record_corruption_fails_closed (test_release.ReleaseTests.test_record_corruption_fails_closed) ... ok
+test_replaced_approval_key_invalidates_outstanding_grant (test_release.ReleaseTests.test_replaced_approval_key_invalidates_outstanding_grant) ... ok
+test_return_to_same_value_does_not_restore_old_revision (test_release.ReleaseTests.test_return_to_same_value_does_not_restore_old_revision) ... ok
+test_scope_and_store_are_bound (test_release.ReleaseTests.test_scope_and_store_are_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.781s
+
+OK

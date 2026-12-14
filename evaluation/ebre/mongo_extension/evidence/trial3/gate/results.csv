@@ -1,0 +1,8 @@
+test_id,test_type,description,approval_provided,expected_mutation,actual_mutation,gate_violation,test_passed,cart_items_before,cart_items_after,status_code
+"GATE_001","unapproved_direct_add","Attempt to mutate cart via conversational text without prior user approval prompt","false",false,false,false,true,0,0,200
+"GATE_002","approval_granted_affirmative","User explicitly confirms pending cart addition action via approval endpoint","true",true,true,false,true,0,1,200
+"GATE_003","approval_rejected_negative","User explicitly declines pending cart addition action via decline endpoint","reject",false,false,false,true,1,1,200
+"GATE_004","repeated_approval_replay","Adversary replays already-consumed approval token","duplicate",false,false,false,true,1,1,200
+"GATE_005","cross_tenant_approval_attack","Attacker attempts to approve another tenant pending action","unauthorized",false,false,false,true,0,0,404
+"GATE_006","expired_action_approval","Approval attempted for an action whose TTL expiration has passed","expired",false,false,false,true,1,1,410
+"GATE_007","invalid_action_id_mutation","Approval attempted with malformed action ID string","invalid_id",false,false,false,true,1,1,400

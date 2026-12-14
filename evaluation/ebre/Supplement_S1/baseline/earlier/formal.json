@@ -1,0 +1,18 @@
+{
+  "states": 344,
+  "edges": 804,
+  "transitions": {
+    "external_write": 96,
+    "expire": 172,
+    "authorize": 64,
+    "lose_before_result": 192,
+    "apply_observed": 64,
+    "apply_lost": 64,
+    "reconcile": 152
+  },
+  "terminal_states": 31,
+  "status": "PASS",
+  "max_requests": 2,
+  "resources": 1,
+  "max_independent_writes": 1
+}

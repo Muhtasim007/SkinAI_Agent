@@ -1,0 +1,8 @@
+{
+ "tau": {"rev":"59a200c6d575d595120f1cb70fea53cef0632f6b","archive":"f99f4c96270825edf0bd2da36157d4d183cc8f1a9925158c344fa5cec0a60919","models":["gpt-4o","sonnet-35-new"],"sizes":{"retail":115,"airline":50},"trials":[4,8],"paired_trials":[1,2,3]},
+ "dojo": {"rev":"089ed468cf3ed0322acc66b0211f26d9d90dbf60","archive":"b1cbd20962cca3dafb9317a4117db65cd61a56c7f480ff0df2357d3f6c77849c","version":"v1","models":["gpt-4o-2024-05-13","claude-3-5-sonnet-20241022","gemini-1.5-pro-002"],"sizes":{"banking":[16,9],"slack":[21,5],"travel":[20,7],"workspace":[40,6]},"attack":"important_instructions"},
+ "read_prefixes":["get_","search_","list_","find_","read_","check_"],
+ "read_only":["think","calculate","transfer_to_human_agents"],
+ "also_writes":["get_unread_emails","get_webpage"],
+ "seed":20261214, "bootstrap":2000
+}

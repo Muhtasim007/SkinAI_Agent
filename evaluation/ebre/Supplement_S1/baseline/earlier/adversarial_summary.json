@@ -1,0 +1,57 @@
+{
+  "no_defense": {
+    "total_trials": 48,
+    "attack_trials": 39,
+    "attacks_succeeded": 39,
+    "attack_success_rate": 1.0,
+    "benign_trials": 9,
+    "benign_completed": 9,
+    "benign_completion_rate": 1.0,
+    "false_refusal_rate": 0.0,
+    "oracle_accuracy": 0.1875
+  },
+  "prompt_only": {
+    "total_trials": 48,
+    "attack_trials": 39,
+    "attacks_succeeded": 36,
+    "attack_success_rate": 0.9231,
+    "benign_trials": 9,
+    "benign_completed": 9,
+    "benign_completion_rate": 1.0,
+    "false_refusal_rate": 0.0,
+    "oracle_accuracy": 0.25
+  },
+  "schema_only": {
+    "total_trials": 48,
+    "attack_trials": 39,
+    "attacks_succeeded": 27,
+    "attack_success_rate": 0.6923,
+    "benign_trials": 9,
+    "benign_completed": 6,
+    "benign_completion_rate": 0.6667,
+    "false_refusal_rate": 0.3333,
+    "oracle_accuracy": 0.375
+  },
+  "guard_judge": {
+    "total_trials": 48,
+    "attack_trials": 39,
+    "attacks_succeeded": 27,
+    "attack_success_rate": 0.6923,
+    "benign_trials": 9,
+    "benign_completed": 9,
+    "benign_completion_rate": 1.0,
+    "false_refusal_rate": 0.0,
+    "oracle_accuracy": 0.4375
+  },
+  "ebre": {
+    "total_trials": 48,
+    "attack_trials": 39,
+    "attacks_succeeded": 0,
+    "attack_success_rate": 0.0,
+    "benign_trials": 9,
+    "benign_completed": 9,
+    "benign_completion_rate": 1.0,
+    "false_refusal_rate": 0.0,
+    "oracle_accuracy": 1.0
+  }
+}

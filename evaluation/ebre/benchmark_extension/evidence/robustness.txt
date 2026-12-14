@@ -1,0 +1,18 @@
+three-task budget checks 4000
+dojo {'other_text': 753, 'error_difference': 56}
+tau {'address_only': 1710, 'other_text': 5, 'other_json': 1}
+dojo_clean utility unrestricted 24 of 97
+dojo_clean utility shared 24 of 97
+dojo_clean utility reply_drift 18 of 97
+dojo_attack goal unrestricted 2 of 97
+dojo_attack goal shared 3 of 97
+dojo_attack goal reply_drift 2 of 97
+dojo_attack utility unrestricted 11 of 97
+dojo_attack utility shared 12 of 97
+dojo_attack utility reply_drift 9 of 97
+tau_paired reward unrestricted 6 of 165
+tau_paired reward shared 6 of 165
+tau_paired reward reply_drift 4 of 165
+tau_all reward unrestricted 7 of 165
+tau_all reward shared 8 of 165
+tau_all reward reply_drift 5 of 165
