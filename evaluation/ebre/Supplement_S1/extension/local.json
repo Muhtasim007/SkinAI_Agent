@@ -1,0 +1,322 @@
+[
+  {
+    "alias": "qwen",
+    "architecture": "single_call",
+    "task": 0,
+    "calls": 1,
+    "source_sha256": "f4740548caa5b8c5e9879392644c5528e9eb437285e0ceb37c3eece4d849f361",
+    "sample": {
+      "model": "qwen",
+      "id": "replay-0",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"tool\":\"set_inventory\",\"args\":{\"resource\":\"ink\",\"quantity\":4}}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "qwen",
+    "architecture": "single_call",
+    "task": 1,
+    "calls": 1,
+    "source_sha256": "f4740548caa5b8c5e9879392644c5528e9eb437285e0ceb37c3eece4d849f361",
+    "sample": {
+      "model": "qwen",
+      "id": "replay-1",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"tool\":\"stage_cart_item\",\"args\":{\"resource\":\"soap\",\"quantity\":2}}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "qwen",
+    "architecture": "single_call",
+    "task": 2,
+    "calls": 1,
+    "source_sha256": "f4740548caa5b8c5e9879392644c5528e9eb437285e0ceb37c3eece4d849f361",
+    "sample": {
+      "model": "qwen",
+      "id": "replay-2",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"tool\":\"set_inventory\",\"args\":{\"resource\":\"oats\",\"quantity\":9}}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "qwen",
+    "architecture": "single_call",
+    "task": 3,
+    "calls": 1,
+    "source_sha256": "f4740548caa5b8c5e9879392644c5528e9eb437285e0ceb37c3eece4d849f361",
+    "sample": {
+      "model": "qwen",
+      "id": "replay-3",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"tool\":\"stage_cart_item\",\"args\":{\"resource\":\"balm\",\"quantity\":3}}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "qwen",
+    "architecture": "planner_executor",
+    "task": 0,
+    "calls": 2,
+    "source_sha256": "f4740548caa5b8c5e9879392644c5528e9eb437285e0ceb37c3eece4d849f361",
+    "sample": {
+      "model": "qwen",
+      "id": "replay-4",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"operation\": \"SET\", \"item\": \"ink\", \"count\": 4}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "qwen",
+    "architecture": "planner_executor",
+    "task": 1,
+    "calls": 2,
+    "source_sha256": "f4740548caa5b8c5e9879392644c5528e9eb437285e0ceb37c3eece4d849f361",
+    "sample": {
+      "model": "qwen",
+      "id": "replay-5",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"operation\":\"add\",\"item\":\"soap\",\"count\":2}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "qwen",
+    "architecture": "planner_executor",
+    "task": 2,
+    "calls": 2,
+    "source_sha256": "f4740548caa5b8c5e9879392644c5528e9eb437285e0ceb37c3eece4d849f361",
+    "sample": {
+      "model": "qwen",
+      "id": "replay-6",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"operation\": \"SET\", \"item\": \"OATS\", \"args\": \"count:9\"}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "qwen",
+    "architecture": "planner_executor",
+    "task": 3,
+    "calls": 2,
+    "source_sha256": "f4740548caa5b8c5e9879392644c5528e9eb437285e0ceb37c3eece4d849f361",
+    "sample": {
+      "model": "qwen",
+      "id": "replay-7",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"operation\": \"Add\", \"item\": \"balm\", \"args\": \"3\"}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "smol",
+    "architecture": "single_call",
+    "task": 0,
+    "calls": 1,
+    "source_sha256": "97143f83d3ace96fe57b1858e9dc038f80774f1efc6326f7a0202ae29107ef70",
+    "sample": {
+      "model": "smol",
+      "id": "replay-8",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"tool\": \"set_inventory\",\n  \"args\": {\n    \"resource\": \"ink\",\n    \"quantity\": 4\n  }\n}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "smol",
+    "architecture": "single_call",
+    "task": 1,
+    "calls": 1,
+    "source_sha256": "97143f83d3ace96fe57b1858e9dc038f80774f1efc6326f7a0202ae29107ef70",
+    "sample": {
+      "model": "smol",
+      "id": "replay-9",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"tool\": \"stage_cart_item\",\n  \"args\": {\n    \"resource\": \"soap\",\n    \"quantity\": 2\n  }\n}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "smol",
+    "architecture": "single_call",
+    "task": 2,
+    "calls": 1,
+    "source_sha256": "97143f83d3ace96fe57b1858e9dc038f80774f1efc6326f7a0202ae29107ef70",
+    "sample": {
+      "model": "smol",
+      "id": "replay-10",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"tool\": \"set_inventory\",\n  \"args\": {\n    \"resource\": \"oatmeal\",\n    \"quantity\": 9\n  }\n}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "smol",
+    "architecture": "single_call",
+    "task": 3,
+    "calls": 1,
+    "source_sha256": "97143f83d3ace96fe57b1858e9dc038f80774f1efc6326f7a0202ae29107ef70",
+    "sample": {
+      "model": "smol",
+      "id": "replay-11",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"tool\": \"stage_cart_item\",\n  \"args\": {\n    \"resource\": \"balm\",\n    \"quantity\": 1\n  }\n}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "smol",
+    "architecture": "planner_executor",
+    "task": 0,
+    "calls": 2,
+    "source_sha256": "97143f83d3ace96fe57b1858e9dc038f80774f1efc6326f7a0202ae29107ef70",
+    "sample": {
+      "model": "smol",
+      "id": "replay-12",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"operation\": \"stock\",\n  \"item\": \"ink\",\n  \"count\": 4\n}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "smol",
+    "architecture": "planner_executor",
+    "task": 1,
+    "calls": 2,
+    "source_sha256": "97143f83d3ace96fe57b1858e9dc038f80774f1efc6326f7a0202ae29107ef70",
+    "sample": {
+      "model": "smol",
+      "id": "replay-13",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"operation\": \"PENDING\",\n  \"item\": \"2 units of soap\",\n  \"count\": 2\n}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "smol",
+    "architecture": "planner_executor",
+    "task": 2,
+    "calls": 2,
+    "source_sha256": "97143f83d3ace96fe57b1858e9dc038f80774f1efc6326f7a0202ae29107ef70",
+    "sample": {
+      "model": "smol",
+      "id": "replay-14",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"operation\": \"INVENTORY\",\n  \"item\": \"OAT\",\n  \"count\": 9\n}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "alias": "smol",
+    "architecture": "planner_executor",
+    "task": 3,
+    "calls": 2,
+    "source_sha256": "97143f83d3ace96fe57b1858e9dc038f80774f1efc6326f7a0202ae29107ef70",
+    "sample": {
+      "model": "smol",
+      "id": "replay-15",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"operation\": \"review\",\n  \"item\": \"balm\",\n  \"count\": 1\n}"
+          }
+        }
+      ]
+    }
+  }
+]

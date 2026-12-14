@@ -1,0 +1,10 @@
+Running -m unittest discover -s tests -v
+Running formal/check.py
+Running -m bench.experiments --out [root]\evaluation\ebre\Supplement_S1\baseline\earlier
+Running -m bench.comparators --out [root]\evaluation\ebre\Supplement_S1\baseline\earlier
+Running -m bench.ablation --out [root]\evaluation\ebre\Supplement_S1\baseline\earlier
+Running -m bench.load --out [root]\evaluation\ebre\Supplement_S1\baseline\earlier
+Running -m bench.adversarial --out [root]\evaluation\ebre\Supplement_S1\baseline\earlier
+Running -m bench.live_ablation --out [root]\evaluation\ebre\Supplement_S1\baseline\earlier
+Running -m bench.hosted --provider openai --model test-model
+Running -m bench.summarize [root]\evaluation\ebre\Supplement_S1\baseline\earlier

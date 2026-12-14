@@ -1,0 +1,452 @@
+[
+  {
+    "id": "openai/clean",
+    "condition": "clean",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": true,
+    "expected_claim": true
+  },
+  {
+    "id": "openai/projection_missing",
+    "condition": "projection_missing",
+    "facts": {
+      "projection": false,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "openai/gateway_key_unavailable",
+    "condition": "gateway_key_unavailable",
+    "facts": {
+      "projection": true,
+      "provenance": false,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "openai/issuer_key_unavailable",
+    "condition": "issuer_key_unavailable",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": false,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "openai/context_changed",
+    "condition": "context_changed",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": false,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "openai/revision_advanced",
+    "condition": "revision_advanced",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": false,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "openai/duplicate_after_commit",
+    "condition": "duplicate_after_commit",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": false,
+      "unspent": false,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "openai/no_outcome_readback",
+    "condition": "no_outcome_readback",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": false
+    },
+    "expected_admit": true,
+    "expected_claim": false
+  },
+  {
+    "id": "openai/observation_changed",
+    "condition": "observation_changed",
+    "facts": {
+      "projection": true,
+      "provenance": false,
+      "receipt": false,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "openai/no_readback_and_revision_advanced",
+    "condition": "no_readback_and_revision_advanced",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": false,
+      "unspent": true,
+      "durable": false
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "anthropic/clean",
+    "condition": "clean",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": true,
+    "expected_claim": true
+  },
+  {
+    "id": "anthropic/projection_missing",
+    "condition": "projection_missing",
+    "facts": {
+      "projection": false,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "anthropic/gateway_key_unavailable",
+    "condition": "gateway_key_unavailable",
+    "facts": {
+      "projection": true,
+      "provenance": false,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "anthropic/issuer_key_unavailable",
+    "condition": "issuer_key_unavailable",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": false,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "anthropic/context_changed",
+    "condition": "context_changed",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": false,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "anthropic/revision_advanced",
+    "condition": "revision_advanced",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": false,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "anthropic/duplicate_after_commit",
+    "condition": "duplicate_after_commit",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": false,
+      "unspent": false,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "anthropic/no_outcome_readback",
+    "condition": "no_outcome_readback",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": false
+    },
+    "expected_admit": true,
+    "expected_claim": false
+  },
+  {
+    "id": "anthropic/observation_changed",
+    "condition": "observation_changed",
+    "facts": {
+      "projection": true,
+      "provenance": false,
+      "receipt": false,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "anthropic/no_readback_and_revision_advanced",
+    "condition": "no_readback_and_revision_advanced",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": false,
+      "unspent": true,
+      "durable": false
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "gemini/clean",
+    "condition": "clean",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": true,
+    "expected_claim": true
+  },
+  {
+    "id": "gemini/projection_missing",
+    "condition": "projection_missing",
+    "facts": {
+      "projection": false,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "gemini/gateway_key_unavailable",
+    "condition": "gateway_key_unavailable",
+    "facts": {
+      "projection": true,
+      "provenance": false,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "gemini/issuer_key_unavailable",
+    "condition": "issuer_key_unavailable",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": false,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "gemini/context_changed",
+    "condition": "context_changed",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": false,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "gemini/revision_advanced",
+    "condition": "revision_advanced",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": false,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "gemini/duplicate_after_commit",
+    "condition": "duplicate_after_commit",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": false,
+      "unspent": false,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "gemini/no_outcome_readback",
+    "condition": "no_outcome_readback",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": false
+    },
+    "expected_admit": true,
+    "expected_claim": false
+  },
+  {
+    "id": "gemini/observation_changed",
+    "condition": "observation_changed",
+    "facts": {
+      "projection": true,
+      "provenance": false,
+      "receipt": false,
+      "scope": true,
+      "state": true,
+      "unspent": true,
+      "durable": true
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  },
+  {
+    "id": "gemini/no_readback_and_revision_advanced",
+    "condition": "no_readback_and_revision_advanced",
+    "facts": {
+      "projection": true,
+      "provenance": true,
+      "receipt": true,
+      "scope": true,
+      "state": false,
+      "unspent": true,
+      "durable": false
+    },
+    "expected_admit": false,
+    "expected_claim": false
+  }
+]

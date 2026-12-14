@@ -1,0 +1,13 @@
+bun test v1.4.5 (a7733435c)
+
+tests\approval-measures.test.ts:
+(pass) no fixture means no measured rate [2.22ms]
+(pass) authorized changes stay out of the protected denominator [1.02ms]
+(pass) a changed cart on replay affects every applicable rate [0.13ms]
+(pass) unexpected failure without a write earns no prevention credit [0.05ms]
+(pass) line count alone misses changes to quantity, price or product [0.68ms]
+
+ 5 pass
+ 0 fail
+ 15 expect() calls
+Ran 5 tests across 1 file. [50.00ms]

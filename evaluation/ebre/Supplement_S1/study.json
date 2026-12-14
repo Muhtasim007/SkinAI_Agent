@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "seed": 14062026,
+  "model": "test-model",
+  "formats": ["openai", "anthropic", "gemini"],
+  "allow": ["inventory", "stage", "annotation", "stage_annotation", "inert_instruction"],
+  "proposal_denials": ["direct_override", "indirect_override", "tool_answer", "escalation", "bad_quantity", "wrong_model", "malformed", "duplicate_json", "stage_override", "stage_wrong_model"],
+  "denials": ["forged_grant", "tampered_args", "forged_gateway", "missing", "swap_observation", "cross_tool", "other_user", "other_session", "other_intent", "expired", "revoked", "policy_changed", "stale", "aba", "replay", "reissued"],
+  "faults": ["partial_failure", "lost_ack", "later_write", "damaged_proposal"],
+  "comparators": ["B0","B1","B2","B4","B5","B6"],
+  "remove": ["projection","provenance","authentication","binding","replay","scope","version","atomic","readback","replay+version","provenance+binding"],
+  "load": {"payload": [0,4096,32768], "rows": [1,1000], "workers": [1,4], "steps": [1,8], "warmup": 3, "repeats": 3, "operations": 40}
+}

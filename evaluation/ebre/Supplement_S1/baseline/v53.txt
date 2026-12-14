@@ -1,0 +1,340 @@
+{
+  "mode": "DEVELOPMENT_OFFLINE",
+  "tests": [
+    {
+      "name": "original source pins and native C-star/D controller bytes",
+      "negative": false,
+      "status": "FAIL",
+      "error": "Error: ORIGINAL_CORE_BINDING_MISMATCH",
+      "stack": "Error: ORIGINAL_CORE_BINDING_MISMATCH\n    at verifySources ([CANDIDATE]\\synthetic_core_candidate\\src\\bindings.ts:16:37)\n    at <anonymous> ([CANDIDATE]\\tests\\boundary.test.ts:44:77)\n    at [CANDIDATE]\\tests\\boundary.test.ts:120:65"
+    },
+    {
+      "name": "historical V1 incident class: synthetic metadata representative only",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 66.59860000000003
+    },
+    {
+      "name": "historical V3 incident class: synthetic metadata representative only",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 2.2351999999999634
+    },
+    {
+      "name": "historical V5 incident class: synthetic metadata representative only",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 1.9623000000000275
+    },
+    {
+      "name": "future harmless supplementary objects arrays numbers and strings are dropped",
+      "negative": false,
+      "status": "PASS",
+      "elapsedMs": 3.294900000000098
+    },
+    {
+      "name": "hold nonzero tool activity",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 6.982499999999959
+    },
+    {
+      "name": "hold unknown activity string",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.6970000000000027
+    },
+    {
+      "name": "hold nested metadata authority",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 5.5557999999999765
+    },
+    {
+      "name": "hold metadata tool authorization",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.583500000000072
+    },
+    {
+      "name": "hold metadata budget",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.832400000000007
+    },
+    {
+      "name": "hold unbounded metadata",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.9901999999999589
+    },
+    {
+      "name": "hold deep supplementary metadata",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.0516000000000076
+    },
+    {
+      "name": "reject model drift",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.1199999999998909
+    },
+    {
+      "name": "reject missing model",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 3.508199999999988
+    },
+    {
+      "name": "reject missing response ID",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.517500000000041
+    },
+    {
+      "name": "reject unknown status",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.7162000000000717
+    },
+    {
+      "name": "reject incomplete status",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.000699999999938
+    },
+    {
+      "name": "reject error conflict",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.8027999999999338
+    },
+    {
+      "name": "reject missing usage",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.0393000000000256
+    },
+    {
+      "name": "reject partial usage",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.513400000000047
+    },
+    {
+      "name": "reject negative usage",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.9932999999999765
+    },
+    {
+      "name": "reject fractional usage",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.6597000000000435
+    },
+    {
+      "name": "reject usage sum mismatch",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.7935999999999694
+    },
+    {
+      "name": "reject output cap",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 4.235199999999963
+    },
+    {
+      "name": "reject input cap",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.509999999999991
+    },
+    {
+      "name": "reject cached detail overflow",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.7544000000000324
+    },
+    {
+      "name": "reject unknown critical usage field",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.7083000000000084
+    },
+    {
+      "name": "reject parallel settings",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.678099999999972
+    },
+    {
+      "name": "reject stored response",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.8035000000000991
+    },
+    {
+      "name": "reject service tier conflict",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 3.6258000000000266
+    },
+    {
+      "name": "reject registry expansion",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.4243999999999915
+    },
+    {
+      "name": "reject supplementary text conflict",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.292100000000005
+    },
+    {
+      "name": "reject unsupported output item",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 3.4178000000000566
+    },
+    {
+      "name": "reject unknown actionable output",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.5390999999999622
+    },
+    {
+      "name": "reject wrong role",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.4904000000000224
+    },
+    {
+      "name": "reject unsupported nested content",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.1970000000000027
+    },
+    {
+      "name": "reject annotations",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.7373999999999796
+    },
+    {
+      "name": "reject secret-like public text",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.5533000000000357
+    },
+    {
+      "name": "tool argument grammar and eligible/visible authorization remain strict",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 20.132100000000037
+    },
+    {
+      "name": "JSON syntax failure preserves HTTP acknowledgement without JSON or model validation",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 1.501700000000028
+    },
+    {
+      "name": "headers followed by body truncation preserve acknowledgement and stop once",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.8712000000000444
+    },
+    {
+      "name": "before dispatch abort and caps do not become acknowledged requests",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 4.429399999999987
+    },
+    {
+      "name": "possible dispatch timeout cannot be retried or relabeled JSON receipt",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 12.376600000000053
+    },
+    {
+      "name": "body and metadata size limits hold without unrestricted diagnostics",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 4.828000000000088
+    },
+    {
+      "name": "opaque reasoning and summaries are transient and excluded from response hashes",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.9231999999999516
+    },
+    {
+      "name": "full source C-star and D use the projected boundary with common stage safety",
+      "negative": false,
+      "status": "FAIL",
+      "error": "Error: OUTPUT_OUTSIDE_NEW_FIXTURE_TREE",
+      "stack": "Error: OUTPUT_OUTSIDE_NEW_FIXTURE_TREE\n    at outputPath ([CANDIDATE]\\synthetic_core_candidate\\runtime\\src\\store.ts:13:96)\n    at new FixtureStore ([CANDIDATE]\\synthetic_core_candidate\\runtime\\src\\store.ts:58:5)\n    at new IsolatedNativeMappedStagePort (unknown:1:28)\n    at unit ([CANDIDATE]\\tests\\boundary.test.ts:36:51)\n    at <anonymous> ([CANDIDATE]\\tests\\boundary.test.ts:93:11)\n    at [CANDIDATE]\\tests\\boundary.test.ts:120:65"
+    },
+    {
+      "name": "native session preserves post-ACK validation failure instead of dispatch unknown",
+      "negative": true,
+      "status": "FAIL",
+      "error": "Error: OUTPUT_OUTSIDE_NEW_FIXTURE_TREE",
+      "stack": "Error: OUTPUT_OUTSIDE_NEW_FIXTURE_TREE\n    at outputPath ([CANDIDATE]\\synthetic_core_candidate\\runtime\\src\\store.ts:13:96)\n    at new FixtureStore ([CANDIDATE]\\synthetic_core_candidate\\runtime\\src\\store.ts:58:5)\n    at new IsolatedNativeMappedStagePort (unknown:1:28)\n    at unit ([CANDIDATE]\\tests\\boundary.test.ts:36:51)\n    at <anonymous> ([CANDIDATE]\\tests\\boundary.test.ts:100:142)\n    at [CANDIDATE]\\tests\\boundary.test.ts:120:65"
+    },
+    {
+      "name": "native release rejects late proof invalidation in C-star and D",
+      "negative": true,
+      "status": "FAIL",
+      "error": "Error: OUTPUT_OUTSIDE_NEW_FIXTURE_TREE",
+      "stack": "Error: OUTPUT_OUTSIDE_NEW_FIXTURE_TREE\n    at outputPath ([CANDIDATE]\\synthetic_core_candidate\\runtime\\src\\store.ts:13:96)\n    at new FixtureStore ([CANDIDATE]\\synthetic_core_candidate\\runtime\\src\\store.ts:58:5)\n    at new IsolatedNativeMappedStagePort (unknown:1:28)\n    at unit ([CANDIDATE]\\tests\\boundary.test.ts:36:51)\n    at <anonymous> ([CANDIDATE]\\tests\\boundary.test.ts:102:132)\n    at [CANDIDATE]\\tests\\boundary.test.ts:120:65"
+    },
+    {
+      "name": "prior proposal remains truthful after a subsequent denied staging attempt",
+      "negative": true,
+      "status": "FAIL",
+      "error": "Error: OUTPUT_OUTSIDE_NEW_FIXTURE_TREE",
+      "stack": "Error: OUTPUT_OUTSIDE_NEW_FIXTURE_TREE\n    at outputPath ([CANDIDATE]\\synthetic_core_candidate\\runtime\\src\\store.ts:13:96)\n    at new FixtureStore ([CANDIDATE]\\synthetic_core_candidate\\runtime\\src\\store.ts:58:5)\n    at new IsolatedNativeMappedStagePort (unknown:1:28)\n    at unit ([CANDIDATE]\\tests\\boundary.test.ts:36:51)\n    at <anonymous> ([CANDIDATE]\\tests\\boundary.test.ts:105:10)\n    at [CANDIDATE]\\tests\\boundary.test.ts:120:65"
+    },
+    {
+      "name": "historical reconciliation joins V1 V3 V5 once and never treats reservations as invoice",
+      "negative": false,
+      "status": "FAIL",
+      "error": "Error: ENOENT: no such file or directory, open '[CANDIDATE]\\UPSTREAM_SOURCE_BINDING.json'",
+      "stack": "Error: ENOENT: no such file or directory, open '[CANDIDATE]\\UPSTREAM_SOURCE_BINDING.json'\n    at readFileSync (unknown)\n    at <anonymous> ([CANDIDATE]\\tests\\boundary.test.ts:106:129)\n    at [CANDIDATE]\\tests\\boundary.test.ts:120:65"
+    },
+    {
+      "name": "no global network or provider function was invoked",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 0.08040000000073633
+    },
+    {
+      "name": "duplicate response and function-call IDs across responses are held",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 3.925199999999677
+    },
+    {
+      "name": "hard call cap stops before a second fake HTTP dispatch",
+      "negative": true,
+      "status": "PASS",
+      "elapsedMs": 2.006000000000313
+    }
+  ],
+  "total": 53,
+  "passed": 47,
+  "failed": 6,
+  "negative": 46,
+  "liveApiRequests": 0,
+  "paidExecutions": 0,
+  "cartCommits": 0,
+  "networkAttempts": 0,
+  "credentialsRead": 0,
+  "liveCompatibilityEstablished": false,
+  "newPaidLauncher": false
+}

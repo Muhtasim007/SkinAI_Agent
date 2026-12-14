@@ -1,0 +1,1 @@
+{"requests":2,"other_writes":1,"versions":[0,1,2,3],"modes":["full","split","no_epoch","no_freshness","historical_as_current","no_consumption","no_consumption_or_freshness"]}

@@ -1,0 +1,4 @@
+# Core offline experiment has no PyPI dependencies.
+# CPython 3.12.10 with sqlite3 (observed SQLite 3.49.1).
+# Vendored modules and their licenses are pinned in MANIFEST.sha256.
+# Optional PDF rendering only, outside the experiment: reportlab==4.4.9

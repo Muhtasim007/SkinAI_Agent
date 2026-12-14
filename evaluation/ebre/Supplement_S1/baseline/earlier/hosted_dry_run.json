@@ -1,0 +1,7 @@
+{
+  "status": "NOT_RUN",
+  "mode": "dry_run",
+  "provider": "openai",
+  "request_limit": 1,
+  "token_limit": 128
+}

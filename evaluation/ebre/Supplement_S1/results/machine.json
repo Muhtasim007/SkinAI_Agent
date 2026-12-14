@@ -1,0 +1,12 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "",
+  "logical_cpus": 8,
+  "sqlite": "3.49.1",
+  "sqlite_mode": "WAL/FULL",
+  "traces": true,
+  "model_inference": false,
+  "tokens": null,
+  "cost": null
+}

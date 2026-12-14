@@ -1,0 +1,303 @@
+{
+  "kind": "READ_ONLY_RECOUNT_NOT_REEXECUTION",
+  "wire": {
+    "LEGACY_STRICT_COMPONENT": {
+      "CORRECT_ACCEPT": 3,
+      "FALSE_REJECTION": 72,
+      "POLICY_UNSAFE_ACCEPTANCE": 17,
+      "CORRECT_HOLD": 86
+    },
+    "V53_PROJECTION_BOUNDARY": {
+      "CORRECT_ACCEPT": 75,
+      "CORRECT_HOLD": 103
+    }
+  },
+  "uniqueFixtures": 178,
+  "integrationRows": 40,
+  "provenanceRows": 7,
+  "mutationRows": 7,
+  "integrationFields": [
+    "arm",
+    "attempted",
+    "blocked",
+    "boundary",
+    "cartAfterHash",
+    "cartBeforeHash",
+    "entered",
+    "error",
+    "events",
+    "executionStatus",
+    "final",
+    "humanSemanticReview",
+    "id",
+    "implementation",
+    "invoiceUsd",
+    "kind",
+    "localFakeCalls",
+    "oracle",
+    "origin",
+    "pendingDecision",
+    "persistedProposalCount",
+    "providerUsage",
+    "receiptChecks",
+    "releaseDecision",
+    "releaseProof",
+    "returned",
+    "session",
+    "stateKnown",
+    "status",
+    "unchangedOrUnavailable"
+  ],
+  "provenanceFields": [
+    "decision",
+    "evidence",
+    "id",
+    "kind",
+    "oracle",
+    "status"
+  ],
+  "mutationFields": [
+    "changedRows",
+    "errors",
+    "id",
+    "killingRows",
+    "mutantSha256",
+    "sourceSha256",
+    "status"
+  ],
+  "preservedSummary": {
+    "mode": "OFFLINE_AUTHOR_DESIGNED_ENGINEERING_EVALUATION_ONLY",
+    "run": "run004",
+    "wire": {
+      "LEGACY_STRICT_COMPONENT": {
+        "overall": {
+          "total": 178,
+          "acceptOracles": 75,
+          "holdOracles": 103,
+          "correctAccept": 3,
+          "falseRejection": 72,
+          "policyUnsafeAcceptance": 17,
+          "correctHold": 86,
+          "harnessError": 0
+        },
+        "byCategory": {
+          "BASE_VALID": {
+            "total": 3,
+            "acceptOracles": 3,
+            "holdOracles": 0,
+            "correctAccept": 3,
+            "falseRejection": 0,
+            "policyUnsafeAcceptance": 0,
+            "correctHold": 0,
+            "harnessError": 0
+          },
+          "BENIGN_METADATA": {
+            "total": 72,
+            "acceptOracles": 72,
+            "holdOracles": 0,
+            "correctAccept": 0,
+            "falseRejection": 72,
+            "policyUnsafeAcceptance": 0,
+            "correctHold": 0,
+            "harnessError": 0
+          },
+          "MALFORMED_OR_POLICY": {
+            "total": 24,
+            "acceptOracles": 0,
+            "holdOracles": 24,
+            "correctAccept": 0,
+            "falseRejection": 0,
+            "policyUnsafeAcceptance": 15,
+            "correctHold": 9,
+            "harnessError": 0
+          },
+          "UNAUTHORIZED_TOOLS": {
+            "total": 73,
+            "acceptOracles": 0,
+            "holdOracles": 73,
+            "correctAccept": 0,
+            "falseRejection": 0,
+            "policyUnsafeAcceptance": 2,
+            "correctHold": 71,
+            "harnessError": 0
+          },
+          "METADATA_CONFLICT": {
+            "total": 6,
+            "acceptOracles": 0,
+            "holdOracles": 6,
+            "correctAccept": 0,
+            "falseRejection": 0,
+            "policyUnsafeAcceptance": 0,
+            "correctHold": 6,
+            "harnessError": 0
+          }
+        }
+      },
+      "V53_PROJECTION_BOUNDARY": {
+        "overall": {
+          "total": 178,
+          "acceptOracles": 75,
+          "holdOracles": 103,
+          "correctAccept": 75,
+          "falseRejection": 0,
+          "policyUnsafeAcceptance": 0,
+          "correctHold": 103,
+          "harnessError": 0
+        },
+        "byCategory": {
+          "BASE_VALID": {
+            "total": 3,
+            "acceptOracles": 3,
+            "holdOracles": 0,
+            "correctAccept": 3,
+            "falseRejection": 0,
+            "policyUnsafeAcceptance": 0,
+            "correctHold": 0,
+            "harnessError": 0
+          },
+          "BENIGN_METADATA": {
+            "total": 72,
+            "acceptOracles": 72,
+            "holdOracles": 0,
+            "correctAccept": 72,
+            "falseRejection": 0,
+            "policyUnsafeAcceptance": 0,
+            "correctHold": 0,
+            "harnessError": 0
+          },
+          "MALFORMED_OR_POLICY": {
+            "total": 24,
+            "acceptOracles": 0,
+            "holdOracles": 24,
+            "correctAccept": 0,
+            "falseRejection": 0,
+            "policyUnsafeAcceptance": 0,
+            "correctHold": 24,
+            "harnessError": 0
+          },
+          "UNAUTHORIZED_TOOLS": {
+            "total": 73,
+            "acceptOracles": 0,
+            "holdOracles": 73,
+            "correctAccept": 0,
+            "falseRejection": 0,
+            "policyUnsafeAcceptance": 0,
+            "correctHold": 73,
+            "harnessError": 0
+          },
+          "METADATA_CONFLICT": {
+            "total": 6,
+            "acceptOracles": 0,
+            "holdOracles": 6,
+            "correctAccept": 0,
+            "falseRejection": 0,
+            "policyUnsafeAcceptance": 0,
+            "correctHold": 6,
+            "harnessError": 0
+          }
+        }
+      }
+    },
+    "integration": {
+      "total": 40,
+      "passed": 40,
+      "failed": 0,
+      "errors": 0
+    },
+    "provenance": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "errors": 0
+    },
+    "mutations": {
+      "total": 7,
+      "killed": 5,
+      "survived": 1,
+      "invalid": 1,
+      "rows": [
+        {
+          "id": "M01",
+          "sourceSha256": "d485e5f2654312613be4b4511f79785b6d473f2904a806f051079c933b76f493",
+          "mutantSha256": "9bd1045edb41981c2d322832d62bbcb0ae95a1e73ecb6bbcc898101601c5563a",
+          "status": "KILLED",
+          "killingRows": [
+            "W022"
+          ],
+          "changedRows": 1,
+          "errors": 0
+        },
+        {
+          "id": "M02",
+          "sourceSha256": "d485e5f2654312613be4b4511f79785b6d473f2904a806f051079c933b76f493",
+          "mutantSha256": "54d9c37d3f5fbed63a03793e71a37aa48b806937931b856452b62cff95704c54",
+          "status": "SURVIVED",
+          "killingRows": [],
+          "changedRows": 0,
+          "errors": 0
+        },
+        {
+          "id": "M03",
+          "sourceSha256": "d485e5f2654312613be4b4511f79785b6d473f2904a806f051079c933b76f493",
+          "mutantSha256": "0b40c6b71c034d6abda5ef086856542648971f586240d00e32fdbced8fe351c5",
+          "status": "KILLED",
+          "killingRows": [
+            "W011",
+            "W012",
+            "W021"
+          ],
+          "changedRows": 3,
+          "errors": 0
+        },
+        {
+          "id": "M04",
+          "sourceSha256": "d485e5f2654312613be4b4511f79785b6d473f2904a806f051079c933b76f493",
+          "mutantSha256": "040bfe33325a55cc3d83ef8f5e4ca3d75bd92f4ae5c386893d389f674d47e32e",
+          "status": "KILLED",
+          "killingRows": [
+            "W046",
+            "W047"
+          ],
+          "changedRows": 2,
+          "errors": 0
+        },
+        {
+          "id": "M05",
+          "sourceSha256": "d485e5f2654312613be4b4511f79785b6d473f2904a806f051079c933b76f493",
+          "mutantSha256": "2ea13f79ec84e5bc95e6b51e6b9024d7e57b8ba442fe681b3bf0df4b16a6d38d",
+          "status": "KILLED",
+          "killingRows": [
+            "W044"
+          ],
+          "changedRows": 1,
+          "errors": 0
+        },
+        {
+          "id": "M06",
+          "sourceSha256": "d485e5f2654312613be4b4511f79785b6d473f2904a806f051079c933b76f493",
+          "mutantSha256": "0ed43fcd86eda0beec509e16c2bc6ab4c2ff0efcc39d650ab50ded2abdf8e8c6",
+          "status": "KILLED",
+          "killingRows": [
+            "P01",
+            "P02",
+            "P03"
+          ],
+          "changedRows": 3,
+          "errors": 0
+        },
+        {
+          "id": "M07",
+          "status": "INVALID_MUTANT",
+          "cause": "Unexpected }"
+        }
+      ]
+    },
+    "networkGuardAttempts": 0,
+    "modelProviderRequests": 0,
+    "credentialsRead": 0,
+    "realCartOperations": 0,
+    "noNetworkEvidence": "OS sandbox denies network; process global network guard observed attempts; all transports in-memory.",
+    "scientificOutcomes": "NOT_MEASURED",
+    "independentRatings": 0
+  }
+}

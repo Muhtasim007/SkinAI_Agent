@@ -1,3 +1,5 @@
+import { reusableProposal, sealCartProposal } from "./cart-release";
+import { AppError } from "./errors";
 import { Types } from "mongoose";
 import { PendingAgentAction } from "../models/pending-agent-action";
 import { findCartProduct } from "./cart-service";
@@ -23,26 +25,15 @@ export async function createPendingCartAdd(input: {
       ? new Types.ObjectId(input.messageId)
       : undefined;
 
-  const existingQuery: Record<string, unknown> = {
-    userId: input.userId,
-    actionType: "cart_add_item",
-    status: "pending",
-    "payload.productId": String(product._id),
-  };
-  if (conversationId) {
-    existingQuery.conversationId = conversationId;
-  }
-
-  const existingPendingAction = await PendingAgentAction.findOne(existingQuery)
-    .sort({ createdAt: -1 });
-  if (existingPendingAction && existingPendingAction.expiresAt > new Date()) {
-    return existingPendingAction;
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20 ||
+      typeof product.sellingPrice !== "number" || !Number.isFinite(product.sellingPrice)) {
+    throw new AppError("invalid_quote", "Invalid quantity or missing product price.", 409);
   }
 
   // Expiration: 15 minutes from now
   const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
 
-  const pendingAction = await PendingAgentAction.create({
+  const pendingAction = new PendingAgentAction({
     userId: input.userId,
     conversationId,
     messageId,
@@ -53,18 +44,27 @@ export async function createPendingCartAdd(input: {
       productSlug: product.slug,
       productName: product.name,
       quantity,
-      priceSnapshot: Number(product.sellingPrice ?? 0),
+      priceSnapshot: product.sellingPrice,
       source: input.source,
     },
     preview: {
       title: "Approve add to cart",
       productName: product.name,
-      price: Number(product.sellingPrice ?? 0),
+      price: product.sellingPrice,
       quantity,
       safetyProfile: (product as any).safetyProfile || "gentle_support",
     },
     expiresAt,
   });
+
+  await sealCartProposal(pendingAction, product);
+  const existing = await PendingAgentAction.findOne({
+    userId: input.userId, actionType: "cart_add_item", status: "pending",
+    "payload.productId": String(product._id), "releaseProof.sessionId": pendingAction.releaseProof?.sessionId,
+    expiresAt: { $gt: new Date() },
+  }).sort({ createdAt: -1 });
+  if (existing && reusableProposal(existing, pendingAction)) return existing;
+  await pendingAction.save();
 
   // Create action trace step
   await createActionTrace({

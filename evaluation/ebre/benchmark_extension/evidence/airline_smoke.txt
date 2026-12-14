@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Projects\SkinAI_Agent\evaluation\ebre\benchmark_extension\tau.py", line 61, in run_partition
+    for action,reply in messages(row):
+                        ^^^^^^^^^^^^^
+  File "C:\Projects\SkinAI_Agent\evaluation\ebre\benchmark_extension\tau.py", line 20, in messages
+    yield message_to_action(m),traj[i+1] if i+1<len(traj) else None
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\SkinAI_Agent\tmp\ebre-upstream\tau\tau_bench\agents\tool_calling_agent.py", line 90, in message_to_action
+    kwargs=json.loads(tool_call["function"]["arguments"]),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[home]\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 339, in loads
+    raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+TypeError: the JSON object must be str, bytes or bytearray, not dict

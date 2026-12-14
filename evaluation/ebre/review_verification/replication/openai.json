@@ -1,0 +1,14 @@
+{
+  "status": "NOT_RUN",
+  "mode": "dry_run",
+  "provider": "openai",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "model": "test-model",
+  "expected": "test-model",
+  "api_version": "v1",
+  "request_sha256": "f280441d0b0b0665d58d212bea848f9ad710b1170626407e1c4b74a79cd7b925",
+  "timestamp": "2026-12-14T10:45:29.727109+00:00",
+  "request_limit": 1,
+  "token_limit": 128,
+  "cost": null
+}

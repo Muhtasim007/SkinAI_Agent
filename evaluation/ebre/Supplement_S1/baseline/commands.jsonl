@@ -1,0 +1,3 @@
+{"command": ["reproduce.py", "--verify"], "cwd": "research/ebre", "exit": 0, "output": "manifest"}
+{"command": ["reproduce.py", "--out", "../../evaluation/ebre/Supplement_S1/baseline/earlier"], "cwd": "research/ebre", "exit": 0, "output": "earlier"}
+{"command": ["--no-env-file", "--no-install", "tests/boundary.test.ts", "C:\\Projects\\SkinAI_Agent\\tmp\\ebre-audit\\candidate\\logs/test"], "cwd": "tmp\\ebre-audit\\candidate", "exit": 1, "output": "v53"}

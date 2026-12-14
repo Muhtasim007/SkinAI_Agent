@@ -1,0 +1,17 @@
+{
+  "suite_name": "Approval Gate & Cart Action Mutability Verification",
+  "total_tests": 7,
+  "timestamp": "2026-12-14T14:07:10.245Z",
+  "metrics": {
+    "total_passed": 7,
+    "gate_violations": {
+      "numerator": 0,
+      "denominator": 6,
+      "rate": 0
+    },
+    "unauthorized_mutation_prevention_rate": 1,
+    "replay_attack_prevention_rate": 1,
+    "stale_product_protection_rate": null
+  },
+  "scope": "Authored cart checks. Rates require the expected response and unchanged protected cart lines. Null indicates no measurement."
+}

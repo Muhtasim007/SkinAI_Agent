@@ -1,0 +1,20 @@
+prepare_dojo.py ../../../tmp/ebre-audit/dojo.py 0
+formal/check.py 0
+portable.py records/bun 1
+Initial portable run failed before tests. git archive under a project subdirectory omitted runtime/src/store.ts. Changed archive cwd to git root.
+portable.py records/bun2 1
+python -m unittest discover -s tests/adversarial -v 0
+pilot six cases 0
+Inline orchestration attempt exit 1. IndexError list index out of range during filename selection before freeze, no experiment started. Replaced by reproduce.py.
+python -m extension.stage records 0
+python reproduce.run results analysis=False 1
+python performance.peak_bytes smoke 1
+Sampler smoke syntax failure from escaped null in CPU registry path, corrected before second freeze.
+python performance.peak_bytes corrected 0
+python freeze.py load_results 0
+python -m extension.replay --prepare 0
+python -m extension.replay records 0
+python performance.py load_results 0
+python analyze.py results load_results 0
+compare replay decisions excluding phase_us and total_us 0
+python package.py exit 1 before packaging. Allowed the newly generated baseline log in the file list for the retry.

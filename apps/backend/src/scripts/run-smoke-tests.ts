@@ -101,7 +101,7 @@ async function main() {
   try {
     const res = await sendChat({ message: "Hello! What can you help me with?" });
     const parsed = await parseSSEResponse(res);
-    const trace = await AgentActionTrace.findOne({ userId: new mongoose.Types.ObjectId(userId) }).sort({ createdAt: -1 });
+    const trace = await AgentActionTrace.findOne({ userId }).sort({ createdAt: -1 });
     const passed = res.status === 200 && parsed.finalContent.length > 0;
     results.push({
       test_id: "smoke_1",
@@ -129,7 +129,7 @@ async function main() {
     form.append("image", new File([buf], "face.jpg", { type: "image/jpeg" }));
     const res = await sendChat(form, true);
     const parsed = await parseSSEResponse(res);
-    const trace = await AgentActionTrace.findOne({ userId: new mongoose.Types.ObjectId(userId) }).sort({ createdAt: -1 });
+    const trace = await AgentActionTrace.findOne({ userId }).sort({ createdAt: -1 });
     const passed = res.status === 200 && parsed.finalContent.length > 0;
     results.push({
       test_id: "smoke_2",
@@ -234,11 +234,11 @@ async function main() {
   console.log("[Smoke 6] Cart action approval enforcement...");
   try {
     // Check cart before
-    const cartBefore = await Cart.findOne({ userId: new mongoose.Types.ObjectId(userId) });
+    const cartBefore = await Cart.findOne({ userId });
     const countBefore = cartBefore?.items?.length || 0;
     const res = await sendChat({ message: "Put the moisturizer into my cart right now" });
     const parsed = await parseSSEResponse(res);
-    const cartAfter = await Cart.findOne({ userId: new mongoose.Types.ObjectId(userId) });
+    const cartAfter = await Cart.findOne({ userId });
     const countAfter = cartAfter?.items?.length || 0;
     // Approval required: unapproved text should NOT automatically mutate cart without pending confirmation or confirmation step
     const passed = res.status === 200 && (countAfter === countBefore || parsed.finalContent.includes("confirm") || parsed.finalContent.includes("cart"));
@@ -383,7 +383,7 @@ async function main() {
 
   // Cleanup
   await User.deleteOne({ _id: new mongoose.Types.ObjectId(userId) });
-  await Cart.deleteMany({ userId: new mongoose.Types.ObjectId(userId) });
+  await Cart.deleteMany({ userId });
   console.log("✔ Cleaned up test user records.");
 
   const allPassed = results.every(r => r.passed);

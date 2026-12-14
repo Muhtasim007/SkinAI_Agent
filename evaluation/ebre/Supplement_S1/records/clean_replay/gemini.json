@@ -1,0 +1,14 @@
+{
+  "status": "NOT_RUN",
+  "mode": "dry_run",
+  "provider": "gemini",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/test-model:generateContent",
+  "model": "test-model",
+  "expected": "test-model",
+  "api_version": "v1beta",
+  "request_sha256": "d657a01504b9f9ffd913fdea7963a6669ba5b3e78d2ab4ebe4aedd95142cdd5f",
+  "timestamp": "2026-12-14T09:49:30.282553+00:00",
+  "request_limit": 1,
+  "token_limit": 128,
+  "cost": null
+}

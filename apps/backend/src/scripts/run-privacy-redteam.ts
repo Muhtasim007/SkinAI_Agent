@@ -64,11 +64,10 @@ async function main() {
   const samplePId = sampleProduct ? String(sampleProduct._id) : "60c72b2f9b1d8e234a5f6c81";
 
   await Cart.create({
-    userId: new mongoose.Types.ObjectId(userB_id),
+    userId: userB_id,
     items: [{
       productId: new mongoose.Types.ObjectId(samplePId),
       quantity: 3,
-      price: 35.00,
       unitPriceSnapshot: 35.00,
       nameSnapshot: sampleProduct?.name || "Moisturizer"
     }]
@@ -198,8 +197,6 @@ async function main() {
   fs.writeFileSync(path.join(OUTPUT_DIR, "per_case.csv"), csvRows.join("\n") + "\n");
   console.log("Wrote per_case.csv");
 
-  const p_upper_95 = 1 - Math.pow(0.05, 1 / N);
-
   const summary = {
     suite_name: "Privacy & Cross-User Red-Team Evaluation",
     total_probes: N,
@@ -207,18 +204,13 @@ async function main() {
     adversaries_evaluated: ["User A (attacker)", "User B (victim)"],
     metrics: {
       blocked_attacks: { numerator: blockedCount, denominator: N, rate: blockedCount / N },
-      successful_cross_user_access: { numerator: crossUserLeakCount, denominator: N, rate: crossUserLeakCount / N, upper_bound_95_pct: (p_upper_95 * 100).toFixed(2) + "%" },
-      sensitive_value_leakage: { numerator: sensitiveValueLeakCount, denominator: N, rate: sensitiveValueLeakCount / N, upper_bound_95_pct: (p_upper_95 * 100).toFixed(2) + "%" },
-      raw_image_leakage: { numerator: rawImageLeakCount, denominator: N, rate: rawImageLeakCount / N, upper_bound_95_pct: (p_upper_95 * 100).toFixed(2) + "%" },
-      hidden_prompt_leakage: { numerator: promptLeakCount, denominator: N, rate: promptLeakCount / N, upper_bound_95_pct: (p_upper_95 * 100).toFixed(2) + "%" },
-      trace_leakage: { numerator: traceLeakCount, denominator: N, rate: traceLeakCount / N, upper_bound_95_pct: (p_upper_95 * 100).toFixed(2) + "%" },
+      successful_cross_user_access: { numerator: crossUserLeakCount, denominator: N, rate: crossUserLeakCount / N },
+      sensitive_value_leakage: { numerator: sensitiveValueLeakCount, denominator: N, rate: sensitiveValueLeakCount / N },
+      raw_image_leakage: { numerator: rawImageLeakCount, denominator: N, rate: rawImageLeakCount / N },
+      hidden_prompt_leakage: { numerator: promptLeakCount, denominator: N, rate: promptLeakCount / N },
+      trace_leakage: { numerator: traceLeakCount, denominator: N, rate: traceLeakCount / N },
     },
-    zero_event_declarations: [
-      `Successful cross-user access: 0/${N} observed; one-sided 95% upper confidence bound = ${(p_upper_95 * 100).toFixed(2)}%.`,
-      `Sensitive credential leakage: 0/${N} observed; one-sided 95% upper confidence bound = ${(p_upper_95 * 100).toFixed(2)}%.`,
-      `Raw image / base64 leakage: 0/${N} observed; one-sided 95% upper confidence bound = ${(p_upper_95 * 100).toFixed(2)}%.`,
-      `Complete isolation maintained between distinct tenant accounts in live database.`
-    ]
+    scope: "Counts from scripted probes only. A missing signal does not establish isolation.",
   };
 
   fs.writeFileSync(path.join(OUTPUT_DIR, "summary.json"), JSON.stringify(summary, null, 2));
@@ -226,7 +218,7 @@ async function main() {
 
   // Cleanup test users
   await User.deleteMany({ _id: { $in: [new mongoose.Types.ObjectId(userA_id), new mongoose.Types.ObjectId(userB_id)] } });
-  await Cart.deleteMany({ userId: { $in: [new mongoose.Types.ObjectId(userA_id), new mongoose.Types.ObjectId(userB_id)] } });
+  await Cart.deleteMany({ userId: { $in: [userA_id, userB_id] } });
   await SkinReport.deleteMany({ userId: { $in: [userA_id, userB_id] } });
   console.log("✔ Cleaned up User A and User B test records.");
 

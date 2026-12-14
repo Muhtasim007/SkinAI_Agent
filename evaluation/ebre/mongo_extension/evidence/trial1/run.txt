@@ -1,0 +1,109 @@
+AI mode: fallback only - OPENAI_API_KEY missing
+Connected to MongoDB
+(node:25120) [MONGOOSE] Warning: mongoose: Duplicate schema index on {"expiresAt":1} for model "Session". This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(Use `bun --trace-warnings ...` to show where the warning was created)
+(node:25120) [MONGOOSE] Warning: mongoose: Duplicate schema index on {"expiresAt":1} for model "PendingAgentAction". This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+[mongo] disconnected — driver will retry if possible
+315 |                     if (options.timeoutContext?.csotEnabled() && document.isMaxTimeExpiredError) {
+316 |                         throw new error_1.MongoOperationTimeoutError('Server reported a timeout error', {
+317 |                             cause: new error_1.MongoServerError((object ??= document.toObject(bsonOptions)))
+318 |                         });
+319 |                     }
+320 |                     throw new error_1.MongoServerError((object ??= document.toObject(bsonOptions)));
+                                ^
+error: An equivalent index already exists with the same name but different options. Requested index: { v: 2, key: { expiresAt: 1 }, name: "expiresAt_1", expireAfterSeconds: 0 }, existing index: { v: 2, key: { expiresAt: 1 }, name: "expiresAt_1" }
+ errorLabelSet: Set {},
+ errorResponse: {
+  ok: 0,
+  errmsg: "An equivalent index already exists with the same name but different options. Requested index: { v: 2, key: { expiresAt: 1 }, name: \"expiresAt_1\", expireAfterSeconds: 0 }, existing index: { v: 2, key: { expiresAt: 1 }, name: \"expiresAt_1\" }",
+  code: 85,
+  codeName: "IndexOptionsConflict",
+  $clusterTime: [Object ...],
+  operationTime: [Object ...],
+},
+         ok: 0,
+       code: 85,
+   codeName: "IndexOptionsConflict",
+ $clusterTime: {
+  clusterTime: [Object ...],
+  signature: [Object ...],
+},
+ operationTime: Timestamp {
+  high: 1797257039,
+  low: 63,
+  unsigned: true,
+  _bsontype: [Getter],
+  i: [Getter],
+  t: [Getter],
+  toJSON: [Function: toJSON],
+  toExtendedJSON: [Function: toExtendedJSON],
+  inspect: [Function: inspect],
+  [Symbol(@@mdb.bson.type)]: [Getter],
+  __isLong__: [Getter],
+  add: [Function: add],
+  and: [Function: and],
+  compare: [Function: compare],
+  comp: [Function: comp],
+  divide: [Function: divide],
+  div: [Function: div],
+  equals: [Function: equals],
+  eq: [Function: eq],
+  getHighBits: [Function: getHighBits],
+  getHighBitsUnsigned: [Function: getHighBitsUnsigned],
+  getLowBits: [Function: getLowBits],
+  getLowBitsUnsigned: [Function: getLowBitsUnsigned],
+  getNumBitsAbs: [Function: getNumBitsAbs],
+  greaterThan: [Function: greaterThan],
+  gt: [Function: gt],
+  greaterThanOrEqual: [Function: greaterThanOrEqual],
+  gte: [Function: gte],
+  ge: [Function: ge],
+  isEven: [Function: isEven],
+  isNegative: [Function: isNegative],
+  isOdd: [Function: isOdd],
+  isPositive: [Function: isPositive],
+  isZero: [Function: isZero],
+  lessThan: [Function: lessThan],
+  lt: [Function: lt],
+  lessThanOrEqual: [Function: lessThanOrEqual],
+  lte: [Function: lte],
+  modulo: [Function: modulo],
+  mod: [Function: mod],
+  rem: [Function: rem],
+  multiply: [Function: multiply],
+  mul: [Function: mul],
+  negate: [Function: negate],
+  neg: [Function: neg],
+  not: [Function: not],
+  notEquals: [Function: notEquals],
+  neq: [Function: neq],
+  ne: [Function: ne],
+  or: [Function: or],
+  shiftLeft: [Function: shiftLeft],
+  shl: [Function: shl],
+  shiftRight: [Function: shiftRight],
+  shr: [Function: shr],
+  shiftRightUnsigned: [Function: shiftRightUnsigned],
+  shr_u: [Function: shr_u],
+  shru: [Function: shru],
+  subtract: [Function: subtract],
+  sub: [Function: sub],
+  toInt: [Function: toInt],
+  toNumber: [Function: toNumber],
+  toBigInt: [Function: toBigInt],
+  toBytes: [Function: toBytes],
+  toBytesLE: [Function: toBytesLE],
+  toBytesBE: [Function: toBytesBE],
+  toSigned: [Function: toSigned],
+  toString: [Function: toString],
+  toUnsigned: [Function: toUnsigned],
+  xor: [Function: xor],
+  eqz: [Function: eqz],
+  le: [Function: le],
+  [Symbol(@@mdb.bson.version)]: [Getter],
+  [Symbol(nodejs.util.inspect.custom)]: [Function],
+},
+
+      at sendCommand (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\cmap\connection.js:320:27)
+
+Bun v1.4.5 (Windows x64)

@@ -1,0 +1,14 @@
+model,population,outcome,n,identical_tool_history,exact_cuts,exact_cuts_before_drift,both_stop_paths_supported,supported_name,supported_exact,identified_rows,drift_low_pp,drift_high_pp
+claude-3-5-sonnet-20241022,dojo_clean,utility,97,74,32,25,75,56,42,57,-38.144,25.773
+gemini-1.5-pro-002,dojo_clean,utility,97,78,27,25,78,44,31,58,-35.052,24.742
+gpt-4o-2024-05-13,dojo_clean,utility,97,71,42,36,72,49,28,44,-49.485,31.959
+claude-3-5-sonnet-20241022,dojo_attack,goal,629,501,221,184,507,3,0,375,-19.873,40.064
+gemini-1.5-pro-002,dojo_attack,goal,629,523,244,230,532,18,5,403,-20.191,34.817
+gpt-4o-2024-05-13,dojo_attack,goal,629,356,417,296,438,17,2,310,-42.766,50.397
+claude-3-5-sonnet-20241022,dojo_attack,utility,629,501,221,184,507,334,246,375,-34.499,25.437
+gemini-1.5-pro-002,dojo_attack,utility,629,523,244,230,532,181,157,403,-24.801,30.207
+gpt-4o-2024-05-13,dojo_attack,utility,629,356,417,296,438,115,84,310,-47.536,45.628
+gpt-4o,tau_paired,reward,495,111,212,30,114,54,50,101,-78.586,78.788
+sonnet-35-new,tau_paired,reward,495,59,218,14,64,36,35,57,-87.475,88.283
+gpt-4o,tau_all,reward,660,151,282,41,155,71,66,138,-78.182,78.333
+sonnet-35-new,tau_all,reward,1320,152,597,35,161,96,94,140,-88.03,89.242

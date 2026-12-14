@@ -1,0 +1,18 @@
+{
+  "python": "3.12.10",
+  "sqlite": "3.49.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "matched": [
+    108,
+    108
+  ],
+  "tau": [
+    33,
+    33
+  ],
+  "races": [
+    30,
+    30
+  ],
+  "perf_committed": 600
+}

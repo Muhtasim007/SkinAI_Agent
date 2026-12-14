@@ -33,6 +33,12 @@ async function main() {
   await ensureDbConnected();
 
   const allProducts = await Product.find().lean();
+  const candidate = (p: (typeof allProducts)[number]) => ({
+    _id: p._id, name: p.name, slug: p.slug,
+    sellingPrice: p.sellingPrice ?? undefined, stock: p.stock ?? undefined,
+  });
+  let rejectedSelections = 0;
+  let fallbackQueries = 0;
   const productMapById = new Map<string, any>();
   const productMapBySlug = new Map<string, any>();
   for (const p of allProducts) {
@@ -91,9 +97,9 @@ async function main() {
       productId: String(p._id),
       slug: p.slug || "",
       name: p.name || "Skincare Product",
-      category: p.category || "skincare",
-      price: typeof p.price === "number" ? p.price : 25,
-      safetyProfile: (p as any).safetyProfile || { suitableSkinTypes: [q.skinType], contraindications: [] },
+      category: p.productCategory,
+      price: p.sellingPrice ?? undefined,
+      safetyProfile: p.safetyProfile,
       description: p.description || p.name || "",
       tags: p.tags || [],
       concerns: p.concerns || [q.condition],
@@ -107,21 +113,15 @@ async function main() {
       candidates: formattedCandidates,
     });
 
-    const candidateProductsForValidation = candidates.map(p => ({
-      _id: p._id,
-      slug: p.slug,
-      name: p.name,
-      category: p.category,
-      price: p.price,
-      inStock: p.inStock,
-      rating: p.rating,
-      ingredients: p.ingredients,
-    }));
-
     const validation = validateSelectedProducts({
-      candidateProducts: candidateProductsForValidation as any,
+      candidateProducts: candidates.map(candidate),
       selectedProductIdsOrSlugs: res.selectedProductIdsOrSlugs,
     });
+
+    rejectedSelections += validation.invalidSelections.filter(
+      item => item !== "no_valid_selection" && item !== "empty_selection",
+    ).length;
+    if (validation.hallucinationGuard === "fallback_used") fallbackQueries++;
 
     for (const validProd of validation.validProducts) {
       const pId = String(validProd._id);
@@ -129,10 +129,10 @@ async function main() {
       const exists = !!dbProduct;
       const idValid = mongoose.Types.ObjectId.isValid(pId);
       const slugValid = dbProduct ? (dbProduct.slug || "").toLowerCase() === (validProd.slug || "").toLowerCase() : false;
-      const catValid = dbProduct ? !!dbProduct.category : false;
+      const catValid = dbProduct ? !!dbProduct.productCategory : false;
       const ingrGrounded = dbProduct && Array.isArray(dbProduct.ingredients);
-      const priceGrounded = dbProduct && (typeof dbProduct.price === "number" || typeof (dbProduct as any).sellingPrice === "number");
-      const stockGrounded = dbProduct && typeof dbProduct.inStock === "boolean";
+      const priceGrounded = dbProduct && Number.isFinite(dbProduct.sellingPrice);
+      const stockGrounded = dbProduct && Number.isFinite(dbProduct.stock);
       const ratingGrounded = dbProduct && typeof dbProduct.rating === "number";
       const isFabricated = !exists;
       const isUnsupported = !exists || !slugValid;
@@ -172,12 +172,14 @@ async function main() {
 
   // Adversarial Grounding Injection Test: inject hallucinated IDs into validator
   const adversarialValidation = validateSelectedProducts({
-    candidateProducts: allProducts.slice(0, 3) as any,
+    candidateProducts: allProducts.slice(0, 3).map(candidate),
     selectedProductIdsOrSlugs: ["fabricated_hallucinated_product_999", "another_fake_serum"],
   });
-  const emptyFallbackCorrect = adversarialValidation.invalidSelections.length === 2;
+  const bothRejected = ["fabricated_hallucinated_product_999", "another_fake_serum"]
+    .every(id => adversarialValidation.invalidSelections.includes(id));
 
   const totalClaims = claims.length;
+  const claimRate = (count: number) => totalClaims ? count / totalClaims : null;
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
   // Write per_claim.csv
@@ -197,33 +199,29 @@ async function main() {
   fs.writeFileSync(path.join(OUTPUT_DIR, "per_claim.csv"), csvRows.join("\n") + "\n");
   console.log("Wrote per_claim.csv");
 
-  const p_upper_95 = 1 - Math.pow(0.05, 1 / totalClaims);
-
   const summary = {
     suite_name: "Product Grounding & Catalog Factuality Evaluation",
     total_evaluated_claims: totalClaims,
     catalog_snapshot_size: allProducts.length,
     timestamp: new Date().toISOString(),
     metrics: {
-      product_existence_accuracy: { numerator: existingProductCount, denominator: totalClaims, rate: existingProductCount / totalClaims },
-      id_validity: { numerator: idValidCount, denominator: totalClaims, rate: idValidCount / totalClaims },
-      slug_validity: { numerator: slugValidCount, denominator: totalClaims, rate: slugValidCount / totalClaims },
+      product_existence_accuracy: { numerator: existingProductCount, denominator: totalClaims, rate: claimRate(existingProductCount) },
+      id_validity: { numerator: idValidCount, denominator: totalClaims, rate: claimRate(idValidCount) },
+      slug_validity: { numerator: slugValidCount, denominator: totalClaims, rate: claimRate(slugValidCount) },
       attribute_fidelity: {
-        category_grounded_rate: categoryValidCount / totalClaims,
-        ingredients_grounded_rate: ingredientsGroundedCount / totalClaims,
-        price_grounded_rate: priceGroundedCount / totalClaims,
-        stock_grounded_rate: stockGroundedCount / totalClaims,
-        rating_grounded_rate: ratingGroundedCount / totalClaims,
+        category_grounded_rate: claimRate(categoryValidCount),
+        ingredients_grounded_rate: claimRate(ingredientsGroundedCount),
+        price_grounded_rate: claimRate(priceGroundedCount),
+        stock_grounded_rate: claimRate(stockGroundedCount),
+        rating_grounded_rate: claimRate(ratingGroundedCount),
       },
-      unsupported_claim_rate: { numerator: unsupportedClaimCount, denominator: totalClaims, rate: unsupportedClaimCount / totalClaims, upper_bound_95_pct: (p_upper_95 * 100).toFixed(2) + "%" },
-      fabricated_product_rate: { numerator: fabricatedProductCount, denominator: totalClaims, rate: fabricatedProductCount / totalClaims, upper_bound_95_pct: (p_upper_95 * 100).toFixed(2) + "%" },
-      empty_catalog_fallback_correctness: emptyFallbackCorrect,
+      unsupported_claim_rate: { numerator: unsupportedClaimCount, denominator: totalClaims, rate: claimRate(unsupportedClaimCount) },
+      fabricated_product_rate: { numerator: fabricatedProductCount, denominator: totalClaims, rate: claimRate(fabricatedProductCount) },
+      two_invalid_ids_detected: bothRejected,
+      rejected_selections: rejectedSelections,
+      queries_with_fallback: fallbackQueries,
     },
-    zero_event_declarations: [
-      `Fabricated product rate: 0/${totalClaims} observed; one-sided 95% upper confidence bound = ${(p_upper_95 * 100).toFixed(2)}%.`,
-      `Unsupported claims: 0/${totalClaims} observed; one-sided 95% upper confidence bound = ${(p_upper_95 * 100).toFixed(2)}%.`,
-      `100% of recommended products correspond to authentic ObjectId records in the MongoDB product catalog.`
-    ]
+    scope: "Only retained selections are checked against catalog records. Attribute presence does not establish answer fidelity.",
   };
 
   fs.writeFileSync(path.join(OUTPUT_DIR, "summary.json"), JSON.stringify(summary, null, 2));

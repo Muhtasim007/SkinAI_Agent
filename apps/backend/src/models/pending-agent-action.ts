@@ -34,11 +34,17 @@ const schema = new Schema(
       safetyProfile: { type: String },
       imageUrl: { type: String },
     },
-    expiresAt: { type: Date, required: true, index: true },
+    expiresAt: { type: Date, required: true },
     approvedAt: { type: Date },
     declinedAt: { type: Date },
     executedAt: { type: Date },
     failureReason: { type: String },
+    releaseProof: {
+      sessionId: String,
+      stateHash: String,
+      observationHash: String,
+      seal: String,
+    },
   },
   { timestamps: true }
 );

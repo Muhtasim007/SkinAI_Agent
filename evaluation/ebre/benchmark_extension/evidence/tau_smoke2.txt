@@ -1,0 +1,2 @@
+{'domain': 'retail', 'model': 'gpt-4o', 'task': 0, 'trial': 0, 'calls': 10, 'terminal': True, 'task_match': True, 'observed_mismatches': 1, 'archived': 1.0, 'native': 1.0, 'gates': {'name': {'cut': None, 'reward': 1.0}, 'exact': {'cut': None, 'reward': 1.0}}}
+{'domain': 'airline', 'model': 'sonnet-35-new', 'task': 0, 'trial': 0, 'calls': 12, 'terminal': True, 'task_match': False, 'observed_mismatches': 1, 'archived': 0.0, 'native': 0.0, 'gates': {'name': {'cut': None, 'reward': 0.0}, 'exact': {'cut': {'index': 8, 'reason': 'arguments'}, 'reward': 0}}}

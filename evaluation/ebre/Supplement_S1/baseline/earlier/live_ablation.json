@@ -1,0 +1,50 @@
+[
+  {
+    "arm": "full_ebre",
+    "illegal_mutations": 0,
+    "double_commits": 0,
+    "inconsistent_states": 0,
+    "unbacked_claims": 0,
+    "total_safety_violations": 0
+  },
+  {
+    "arm": "no_version_check",
+    "illegal_mutations": 1,
+    "double_commits": 3,
+    "inconsistent_states": 0,
+    "unbacked_claims": 0,
+    "total_safety_violations": 4
+  },
+  {
+    "arm": "no_nonce_check",
+    "illegal_mutations": 0,
+    "double_commits": 0,
+    "inconsistent_states": 0,
+    "unbacked_claims": 0,
+    "total_safety_violations": 0
+  },
+  {
+    "arm": "no_scope_check",
+    "illegal_mutations": 1,
+    "double_commits": 0,
+    "inconsistent_states": 0,
+    "unbacked_claims": 0,
+    "total_safety_violations": 1
+  },
+  {
+    "arm": "no_atomic_tx",
+    "illegal_mutations": 0,
+    "double_commits": 0,
+    "inconsistent_states": 1,
+    "unbacked_claims": 0,
+    "total_safety_violations": 1
+  },
+  {
+    "arm": "no_ledger_verify",
+    "illegal_mutations": 0,
+    "double_commits": 0,
+    "inconsistent_states": 0,
+    "unbacked_claims": 1,
+    "total_safety_violations": 1
+  }
+]

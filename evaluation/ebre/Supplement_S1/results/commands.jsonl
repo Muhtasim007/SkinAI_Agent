@@ -1,0 +1,9 @@
+{"utc": "2026-12-14T09:44:02.213166+00:00", "args": ["freeze.py", "<out>"], "exit": 0, "log": "freeze.txt"}
+{"utc": "2026-12-14T09:44:02.520606+00:00", "args": ["formal/check.py"], "exit": 0, "log": "formal.json"}
+{"utc": "2026-12-14T09:44:02.809876+00:00", "args": ["-m", "unittest", "discover", "-s", "tests/adversarial", "-v"], "exit": 0, "log": "tests.txt"}
+{"utc": "2026-12-14T09:44:10.369045+00:00", "args": ["transfer.py", "<out>"], "exit": 0, "log": "transfer.txt"}
+{"utc": "2026-12-14T09:44:17.815231+00:00", "args": ["-m", "bench.hosted", "--provider", "openai", "--model", "test-model"], "exit": 0, "log": "openai.json"}
+{"utc": "2026-12-14T09:44:18.666127+00:00", "args": ["-m", "bench.hosted", "--provider", "anthropic", "--model", "test-model"], "exit": 0, "log": "anthropic.json"}
+{"utc": "2026-12-14T09:44:19.504929+00:00", "args": ["-m", "bench.hosted", "--provider", "gemini", "--model", "test-model"], "exit": 0, "log": "gemini.json"}
+{"utc": "2026-12-14T09:44:20.333549+00:00", "args": ["compare.py", "<out>"], "exit": 0, "log": "matrix.txt"}
+{"utc": "2026-12-14T09:47:26.781126+00:00", "args": ["performance.py", "<out>"], "exit": 1, "log": "performance.txt"}

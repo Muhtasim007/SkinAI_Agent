@@ -1,0 +1,25 @@
+tau smoke 1
+airline smoke 1
+tau smoke after dict serialization 0
+uv freeze access denied. packages.lock read from installed metadata.
+2026-12-14T16:15:37.4138479+06:00 start python tau.py evidence/tau.jsonl 3
+dojo smoke 0
+2026-12-14T16:17:15.3376071+06:00 start python dojo.py evidence/dojo.jsonl
+python -m unittest -v test_gate 0
+python bounds.py 0
+python census.py evidence 0
+2026-12-14T16:20:43.0561440+06:00 tau exit 0
+2026-12-14T16:24:18.4874544+06:00 dojo exit 0
+python drift.py tau evidence 0
+python analyze.py evidence 0
+python crosscheck.py dojo evidence 0
+python crosscheck.py tau evidence 0
+python prepare.py 0
+python joint.py evidence 0
+python drift.py dojo evidence 0
+python sensitivity.py evidence 0
+python robustness.py evidence 0
+2026-12-14T16:31:05+06:00 start python expanded.py evidence
+2026-12-14T16:41:10+06:00 expanded exit 0
+python comparisons.py evidence 0
+python verify_results.py 0

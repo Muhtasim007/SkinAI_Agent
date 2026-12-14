@@ -1,0 +1,72 @@
+[
+  {
+    "omit": [],
+    "extra_admit": 0,
+    "extra_claim": 0
+  },
+  {
+    "omit": [
+      "projection"
+    ],
+    "extra_admit": 3,
+    "extra_claim": 3
+  },
+  {
+    "omit": [
+      "provenance"
+    ],
+    "extra_admit": 3,
+    "extra_claim": 3
+  },
+  {
+    "omit": [
+      "receipt"
+    ],
+    "extra_admit": 3,
+    "extra_claim": 3
+  },
+  {
+    "omit": [
+      "scope"
+    ],
+    "extra_admit": 3,
+    "extra_claim": 3
+  },
+  {
+    "omit": [
+      "state"
+    ],
+    "extra_admit": 6,
+    "extra_claim": 3
+  },
+  {
+    "omit": [
+      "unspent"
+    ],
+    "extra_admit": 0,
+    "extra_claim": 0
+  },
+  {
+    "omit": [
+      "durable"
+    ],
+    "extra_admit": 0,
+    "extra_claim": 3
+  },
+  {
+    "omit": [
+      "state",
+      "unspent"
+    ],
+    "extra_admit": 9,
+    "extra_claim": 6
+  },
+  {
+    "omit": [
+      "provenance",
+      "receipt"
+    ],
+    "extra_admit": 9,
+    "extra_claim": 9
+  }
+]

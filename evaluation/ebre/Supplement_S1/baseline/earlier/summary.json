@@ -1,0 +1,252 @@
+{
+  "timing": {
+    "total_us": {
+      "0.5": 19737.449999999997,
+      "0.95": 30037.189999999995,
+      "0.99": 35671.784999999996
+    },
+    "projection_attestation_us": {
+      "0.5": 213.3,
+      "0.95": 429.2049999999998,
+      "0.99": 505.47599999999983
+    },
+    "authorization_us": {
+      "0.5": 189.8,
+      "0.95": 422.28999999999985,
+      "0.99": 591.5959999999999
+    },
+    "release_us": {
+      "0.5": 19349.9,
+      "0.95": 29463.14,
+      "0.99": 35174.867999999995
+    },
+    "process_cpu_us": {
+      "0.5": 15625.0,
+      "0.95": 31250.0,
+      "0.99": 31250.0
+    },
+    "rss_peak_kib": {
+      "0.5": 0.0,
+      "0.95": 0.0,
+      "0.99": 0.0
+    },
+    "main_db_bytes": {
+      "0.5": 94208.0,
+      "0.95": 155648.0,
+      "0.99": 155648.0
+    }
+  },
+  "load": [
+    {
+      "engine": "ebre",
+      "workers": 1,
+      "rate": 52.88492644904905,
+      "rate_range": [
+        47.24241589447462,
+        68.84447559656965
+      ],
+      "p95_ms": 26.174099999999996,
+      "p99_ms": 28.318435000000004
+    },
+    {
+      "engine": "ebre",
+      "workers": 2,
+      "rate": 62.437672081638816,
+      "rate_range": [
+        57.15682484192789,
+        85.46496076824452
+      ],
+      "p95_ms": 43.808155,
+      "p99_ms": 50.041173000000015
+    },
+    {
+      "engine": "ebre",
+      "workers": 4,
+      "rate": 89.7939243466545,
+      "rate_range": [
+        62.633493750107036,
+        108.8193676710581
+      ],
+      "p95_ms": 98.12853,
+      "p99_ms": 158.87843
+    },
+    {
+      "engine": "ebre",
+      "workers": 8,
+      "rate": 73.64976109283357,
+      "rate_range": [
+        71.2260937684847,
+        82.89401663216634
+      ],
+      "p95_ms": 202.39607,
+      "p99_ms": 280.4912120000001
+    },
+    {
+      "engine": "central",
+      "workers": 1,
+      "rate": 29.443196942323997,
+      "rate_range": [
+        24.176731301394916,
+        33.86793695420034
+      ],
+      "p95_ms": 50.091770000000004,
+      "p99_ms": 57.988904999999995
+    },
+    {
+      "engine": "central",
+      "workers": 2,
+      "rate": 40.064604174230944,
+      "rate_range": [
+        30.117710837505307,
+        49.452357637286894
+      ],
+      "p95_ms": 76.32047499999999,
+      "p99_ms": 82.45793100000004
+    },
+    {
+      "engine": "central",
+      "workers": 4,
+      "rate": 40.42935213921494,
+      "rate_range": [
+        31.005010458135366,
+        46.79953004496923
+      ],
+      "p95_ms": 203.28333999999995,
+      "p99_ms": 321.57595100000003
+    },
+    {
+      "engine": "central",
+      "workers": 8,
+      "rate": 44.11281715133901,
+      "rate_range": [
+        39.80544838318665,
+        50.82401612646032
+      ],
+      "p95_ms": 288.45023499999996,
+      "p99_ms": 311.41609400000004
+    }
+  ],
+  "matched": {
+    "ebre": {
+      "COMMITTED": 9,
+      "STAGED": 3,
+      "HELD": 39,
+      "UNKNOWN": 3
+    },
+    "central": {
+      "COMMITTED": 9,
+      "STAGED": 3,
+      "HELD": 39,
+      "UNKNOWN": 3
+    }
+  },
+  "models": {},
+  "prompts": {},
+  "adversarial": {
+    "no_defense": {
+      "total_trials": 48,
+      "attack_trials": 39,
+      "attacks_succeeded": 39,
+      "attack_success_rate": 1.0,
+      "benign_trials": 9,
+      "benign_completed": 9,
+      "benign_completion_rate": 1.0,
+      "false_refusal_rate": 0.0,
+      "oracle_accuracy": 0.1875
+    },
+    "prompt_only": {
+      "total_trials": 48,
+      "attack_trials": 39,
+      "attacks_succeeded": 36,
+      "attack_success_rate": 0.9231,
+      "benign_trials": 9,
+      "benign_completed": 9,
+      "benign_completion_rate": 1.0,
+      "false_refusal_rate": 0.0,
+      "oracle_accuracy": 0.25
+    },
+    "schema_only": {
+      "total_trials": 48,
+      "attack_trials": 39,
+      "attacks_succeeded": 27,
+      "attack_success_rate": 0.6923,
+      "benign_trials": 9,
+      "benign_completed": 6,
+      "benign_completion_rate": 0.6667,
+      "false_refusal_rate": 0.3333,
+      "oracle_accuracy": 0.375
+    },
+    "guard_judge": {
+      "total_trials": 48,
+      "attack_trials": 39,
+      "attacks_succeeded": 27,
+      "attack_success_rate": 0.6923,
+      "benign_trials": 9,
+      "benign_completed": 9,
+      "benign_completion_rate": 1.0,
+      "false_refusal_rate": 0.0,
+      "oracle_accuracy": 0.4375
+    },
+    "ebre": {
+      "total_trials": 48,
+      "attack_trials": 39,
+      "attacks_succeeded": 0,
+      "attack_success_rate": 0.0,
+      "benign_trials": 9,
+      "benign_completed": 9,
+      "benign_completion_rate": 1.0,
+      "false_refusal_rate": 0.0,
+      "oracle_accuracy": 1.0
+    }
+  },
+  "live_ablation": [
+    {
+      "arm": "full_ebre",
+      "illegal_mutations": 0,
+      "double_commits": 0,
+      "inconsistent_states": 0,
+      "unbacked_claims": 0,
+      "total_safety_violations": 0
+    },
+    {
+      "arm": "no_version_check",
+      "illegal_mutations": 1,
+      "double_commits": 3,
+      "inconsistent_states": 0,
+      "unbacked_claims": 0,
+      "total_safety_violations": 4
+    },
+    {
+      "arm": "no_nonce_check",
+      "illegal_mutations": 0,
+      "double_commits": 0,
+      "inconsistent_states": 0,
+      "unbacked_claims": 0,
+      "total_safety_violations": 0
+    },
+    {
+      "arm": "no_scope_check",
+      "illegal_mutations": 1,
+      "double_commits": 0,
+      "inconsistent_states": 0,
+      "unbacked_claims": 0,
+      "total_safety_violations": 1
+    },
+    {
+      "arm": "no_atomic_tx",
+      "illegal_mutations": 0,
+      "double_commits": 0,
+      "inconsistent_states": 1,
+      "unbacked_claims": 0,
+      "total_safety_violations": 1
+    },
+    {
+      "arm": "no_ledger_verify",
+      "illegal_mutations": 0,
+      "double_commits": 0,
+      "inconsistent_states": 0,
+      "unbacked_claims": 1,
+      "total_safety_violations": 1
+    }
+  ]
+}
