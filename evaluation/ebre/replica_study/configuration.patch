@@ -1,0 +1,32 @@
+diff --git a/.env.example b/.env.example
+index ac2cee5..809ef9f 100644
+--- a/.env.example
++++ b/.env.example
+@@ -18 +18,3 @@ XAI_API_TIMEOUT_MS=180000
+ CART_RELEASE_KEY=
++# Use off for immediate transaction admission instead of the per-product queue.
++CART_RELEASE_SCHEDULING=on
+diff --git a/.env.production.example b/.env.production.example
+index fc0bbdc..04b9285 100644
+--- a/.env.production.example
++++ b/.env.production.example
+@@ -12 +12,3 @@ OPENAI_API_KEY=your_openai_api_key_here
+ CART_RELEASE_KEY=
++# Use off for immediate transaction admission instead of the per-product queue.
++CART_RELEASE_SCHEDULING=on
+diff --git a/apps/backend/.env.example b/apps/backend/.env.example
+index 3b0e0f8..875578b 100644
+--- a/apps/backend/.env.example
++++ b/apps/backend/.env.example
+@@ -22 +22,3 @@ AGENTOPS_METRICS_ENABLED=true
+ CART_RELEASE_KEY=
++# Use off to omit the product queue. Both paths keep all transaction checks.
++CART_RELEASE_SCHEDULING=on
+diff --git a/docker-compose.yml b/docker-compose.yml
+index 681d963..2548c7a 100644
+--- a/docker-compose.yml
++++ b/docker-compose.yml
+@@ -20,2 +20,3 @@ services:
+       - CART_RELEASE_KEY=${CART_RELEASE_KEY:-}
++      - CART_RELEASE_SCHEDULING=${CART_RELEASE_SCHEDULING:-on}
+       - MONGO_URI=mongodb://mongodb:27017/thesis-skinagent

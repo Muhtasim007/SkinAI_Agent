@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-14T15:08:29.676636+00:00",
+  "inputs": {
+    "bench/hosted.py": "15f6f39471cd998f6b3f7df7943ef2608350cb137b33f80b260cc82467b8fe66",
+    "bench/import_tau.py": "35efec68553527eaac60aba2e9c7920b2262e6a82cc1d36055865fff2b4dee7a",
+    "bench/inputs.py": "706f623273b36ba51886e07a2c02258c52079c3ee02310eeeb62fdcc602d083b",
+    "bench/tau_subset.json": "2104fbe0a41532c408eb80a9a1238afadfb77e1e0449c5406741fe815a8ab7fc",
+    "compare.py": "f6cd366b0e0867bf03cc408c7a18fac4742ebe23a9b0b81dcd7f2d019a197b91",
+    "data/dojo.json": "4c87f03e45267967169d1fc4af2c2e6b1e6c146d5cb6e711dcf0a81035723a80",
+    "formal/check.py": "d414e5cbcfa1d41505346b30018b15f38d54232cc4bc249df0d00ce22bc65004",
+    "formal/config.json": "b0c1a5044a997588663deb3af4fadb1e76420462a1141c77f4b5c96af6c4a286",
+    "freeze.py": "bdcdce704c007cae7f6bbcd7f9342f1674af0a4eaedef8c2ee783b86f523b17e",
+    "monitor.py": "f0cf645a30a52fa6227ceede32eb7754420528d017c301c2e152d8594a665381",
+    "performance.py": "bb48354adff1d8cbc4f9438660bff3872568a812235e9146715b77b2a47e0111",
+    "portable.py": "d5a351dd6bc4b6b485eb464aeb9180fb26314b1f44cd61730b50cc0005ffd18e",
+    "prepare_dojo.py": "c764304cce519346271700267ecff6a1faf2248d34faae5ea307d806d3fa4615",
+    "protocol.py": "c9f91653c88a0bb7a1d6d2bfd2ae9741875fe4925c27096579684381ce985216",
+    "study.json": "5f5c91d62d900558f6bfc71fcbafb19ef6294e24648a82d3382e6c9ff42c067d",
+    "tests/adversarial/test_release.py": "e12416dcdaa75876a34ff60871ec97236924925bd35a2a906d379f33d1731186",
+    "transfer.py": "be7c7a345e40bef518d0b793f0485c254e2987feeee49efd1f88c184c1b184a7",
+    "vendor/agentos/authorization_policy.py": "95637c006f248421a1dfdd58a1df6af7ec8524bde8e63af26e5d6da20a2cd8b7",
+    "vendor/agentos/LICENSE": "a9ea7288370fabbe1449d9b074a1341df96097411fb2c512eaa78450692bd011",
+    "vendor/tau_bench/envs/retail/tools/modify_user_address.py": "b1f8ac2141056ccee668824d6ab124ce659ea3574e7b186b39af3f558c07ac61",
+    "vendor/tau_bench/envs/tool.py": "0a158be298092fc64862ae8843f35f57cfba139aa02c2ee8fbe87b1e4a1de0fc",
+    "vendor/tau_bench/LICENSE": "243d23d45b80122b5ac575586ccef352fdc9c45e6d7d2605449aca8a17478b42"
+  }
+}

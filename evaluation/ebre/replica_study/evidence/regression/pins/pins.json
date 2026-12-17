@@ -1,0 +1,17 @@
+{
+  "core": "9ed03a1c2c6bf8e72cc99aa408bf791f878884a13b60e8587453345a15977158",
+  "runner": "26a3397162c204660792f171699498861e317bd9c859ff042f890e1bf2a032cf",
+  "entries": 638,
+  "interfaces": 12,
+  "revision": "bac31e755bc81a1eef7d068687cc1340ce53ee72",
+  "adapter": "f8525f071244b16e8828fcdd12f868e1a83816376bd8e71dc2d9808ea4c062d4",
+  "changed_source_refused": true,
+  "transformations": [
+    "PORTABLE bindings.ts bf604776165dd63c212a08df9bb54e62d720f0dc0b0a47898a720f7589f8664a",
+    "PORTABLE store.ts 346c78879f9286cc43a7c3076c0ff65a09c7d6a12d48ea0aa597e05c666cae08"
+  ],
+  "suite_exit": 1,
+  "passed": 52,
+  "failed": 1,
+  "original_history_supplied": false
+}

@@ -1,0 +1,167 @@
+AI mode: fallback only - OPENAI_API_KEY missing
+Connected to MongoDB
+{"mongo":"8.0.26","bun":"1.4.5"}
+{"block":-1,"workers":2,"op":"stage","ms":[172.53489999999965,170.8798999999999],"wall":173.1145000000006,"cpu_us":265000,"bun_rss_bytes":111763456,"mongo_resident_mb":146,"carts":0,"receipts":0}
+{"block":-1,"workers":2,"op":"approve","ms":[260.97289999999975,380.5644999999995],"wall":380.71430000000055,"cpu_us":328000,"bun_rss_bytes":125100032,"mongo_resident_mb":148,"carts":2,"receipts":2}
+{"block":-1,"workers":2,"op":"direct","ms":[107.76959999999963,109.86299999999937],"wall":112.51849999999922,"cpu_us":125000,"bun_rss_bytes":130695168,"mongo_resident_mb":148,"carts":2,"receipts":0}
+{"block":0,"workers":1,"op":"direct","ms":[62.41610000000037,52.29570000000058,55.73120000000017,59.94809999999961,57.14350000000013,52.777500000000146,62.27169999999933,65.78029999999944],"wall":468.6421,"cpu_us":469000,"bun_rss_bytes":130564096,"mongo_resident_mb":149,"carts":8,"receipts":0}
+{"block":0,"workers":1,"op":"stage","ms":[59.643300000000636,77.34610000000066,75.54930000000058,57.04269999999997,49.02340000000004,54.532500000000255,65.15999999999985,59.95300000000043],"wall":498.6284999999998,"cpu_us":406000,"bun_rss_bytes":137015296,"mongo_resident_mb":149,"carts":0,"receipts":0}
+{"block":0,"workers":1,"op":"approve","ms":[110.27799999999934,108.1273000000001,108.94480000000021,98.2501000000002,89.72400000000016,79.78580000000056,85.22900000000027,85.74009999999998],"wall":766.3490000000002,"cpu_us":642000,"bun_rss_bytes":139526144,"mongo_resident_mb":149,"carts":8,"receipts":8}
+{"block":0,"workers":4,"op":"direct","ms":[196.92489999999998,196.66630000000077,196.74039999999968,201.4980000000005,108.70039999999972,111.0648000000001,111.02120000000014,113.6923999999999],"wall":315.9278999999997,"cpu_us":235000,"bun_rss_bytes":136728576,"mongo_resident_mb":149,"carts":8,"receipts":0}
+{"block":0,"workers":4,"op":"stage","ms":[93.22980000000007,93.15740000000005,93.11340000000018,94.10710000000017,81.64800000000014,81.54329999999936,81.51409999999942,83.58650000000034],"wall":178.23270000000048,"cpu_us":296000,"bun_rss_bytes":141598720,"mongo_resident_mb":149,"carts":0,"receipts":0}
+{"block":0,"workers":4,"op":"approve","ms":[170.08730000000014,317.15249999999924,383.1133000000009,235.61419999999998,272.96990000000005,339.3239999999987,195.4310000000005,378.551300000001],"wall":762.0149000000001,"cpu_us":704000,"bun_rss_bytes":145608704,"mongo_resident_mb":149,"carts":8,"receipts":8}
+{"block":0,"workers":8,"op":"direct","ms":[130.53859999999986,130.39789999999994,130.3711999999996,140.98599999999897,143.47759999999835,143.4395000000004,143.35710000000108,143.22310000000107],"wall":143.77570000000014,"cpu_us":187000,"bun_rss_bytes":149737472,"mongo_resident_mb":149,"carts":8,"receipts":0}
+{"block":0,"workers":8,"op":"stage","ms":[164.92380000000048,164.78580000000147,164.76740000000063,164.75780000000123,164.737000000001,164.72379999999976,164.70219999999972,164.69490000000042],"wall":165.0046000000002,"cpu_us":390000,"bun_rss_bytes":170381312,"mongo_resident_mb":149,"carts":0,"receipts":0}
+{"block":0,"workers":8,"op":"approve","ms":[341.1328000000012,580.7569000000003,756.9678000000004,831.2471999999998,460.71300000000156,631.3618999999999,969.9969000000001,686.5928999999996],"wall":970.3914999999997,"cpu_us":1078000,"bun_rss_bytes":157925376,"mongo_resident_mb":150,"carts":8,"receipts":8}
+{"block":1,"workers":8,"op":"stage","ms":[143.59989999999925,147.78449999999975,147.7009999999991,147.70360000000073,147.70039999999972,147.6869999999999,147.6818000000003,143.17749999999978],"wall":148.14350000000013,"cpu_us":265000,"bun_rss_bytes":173256704,"mongo_resident_mb":150,"carts":0,"receipts":0}
+{"block":1,"workers":8,"op":"approve","ms":[892.7186000000002,656.6995000000006,589.5072,453.39700000000084,697.3037000000004,301.15580000000045,534.1904000000013,765.0013999999992],"wall":892.758600000001,"cpu_us":813000,"bun_rss_bytes":162951168,"mongo_resident_mb":150,"carts":8,"receipts":8}
+310 |         }
+311 |     }
+312 |     /** For MongoClient.close() procedures */
+313 |     closeCheckedOutConnections() {
+314 |         for (const conn of this.checkedOut) {
+315 |             conn.onError(new error_1.MongoClientClosedError());
+                               ^
+error: Operation interrupted because client was closed
+ errorLabelSet: Set {},
+
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\cmap\connection_pool.js:315:26)
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\sdam\topology.js:242:27)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:342:24)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:325:35)
+      at doClose (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\drivers\node-mongodb-native\connection.js:205:21)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1278:18)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1240:15)
+      at map (1:11)
+      at disconnect (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\mongoose.js:496:43)
+      at C:\Projects\SkinAI_Agent\tmp\review-app-local\apps\backend\tests\reviewer-profile.ts:117:18
+
+310 |         }
+311 |     }
+312 |     /** For MongoClient.close() procedures */
+313 |     closeCheckedOutConnections() {
+314 |         for (const conn of this.checkedOut) {
+315 |             conn.onError(new error_1.MongoClientClosedError());
+                               ^
+error: Operation interrupted because client was closed
+ errorLabelSet: Set {},
+
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\cmap\connection_pool.js:315:26)
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\sdam\topology.js:242:27)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:342:24)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:325:35)
+      at doClose (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\drivers\node-mongodb-native\connection.js:205:21)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1278:18)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1240:15)
+      at map (1:11)
+      at disconnect (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\mongoose.js:496:43)
+      at C:\Projects\SkinAI_Agent\tmp\review-app-local\apps\backend\tests\reviewer-profile.ts:117:18
+
+310 |         }
+311 |     }
+312 |     /** For MongoClient.close() procedures */
+313 |     closeCheckedOutConnections() {
+314 |         for (const conn of this.checkedOut) {
+315 |             conn.onError(new error_1.MongoClientClosedError());
+                               ^
+error: Operation interrupted because client was closed
+ errorLabelSet: Set {},
+
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\cmap\connection_pool.js:315:26)
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\sdam\topology.js:242:27)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:342:24)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:325:35)
+      at doClose (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\drivers\node-mongodb-native\connection.js:205:21)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1278:18)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1240:15)
+      at map (1:11)
+      at disconnect (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\mongoose.js:496:43)
+      at C:\Projects\SkinAI_Agent\tmp\review-app-local\apps\backend\tests\reviewer-profile.ts:117:18
+
+310 |         }
+311 |     }
+312 |     /** For MongoClient.close() procedures */
+313 |     closeCheckedOutConnections() {
+314 |         for (const conn of this.checkedOut) {
+315 |             conn.onError(new error_1.MongoClientClosedError());
+                               ^
+error: Operation interrupted because client was closed
+ errorLabelSet: Set {},
+
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\cmap\connection_pool.js:315:26)
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\sdam\topology.js:242:27)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:342:24)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:325:35)
+      at doClose (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\drivers\node-mongodb-native\connection.js:205:21)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1278:18)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1240:15)
+      at map (1:11)
+      at disconnect (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\mongoose.js:496:43)
+      at C:\Projects\SkinAI_Agent\tmp\review-app-local\apps\backend\tests\reviewer-profile.ts:117:18
+
+310 |         }
+311 |     }
+312 |     /** For MongoClient.close() procedures */
+313 |     closeCheckedOutConnections() {
+314 |         for (const conn of this.checkedOut) {
+315 |             conn.onError(new error_1.MongoClientClosedError());
+                               ^
+error: Operation interrupted because client was closed
+ errorLabelSet: Set {},
+
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\cmap\connection_pool.js:315:26)
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\sdam\topology.js:242:27)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:342:24)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:325:35)
+      at doClose (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\drivers\node-mongodb-native\connection.js:205:21)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1278:18)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1240:15)
+      at map (1:11)
+      at disconnect (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\mongoose.js:496:43)
+      at C:\Projects\SkinAI_Agent\tmp\review-app-local\apps\backend\tests\reviewer-profile.ts:117:18
+
+310 |         }
+311 |     }
+312 |     /** For MongoClient.close() procedures */
+313 |     closeCheckedOutConnections() {
+314 |         for (const conn of this.checkedOut) {
+315 |             conn.onError(new error_1.MongoClientClosedError());
+                               ^
+error: Operation interrupted because client was closed
+ errorLabelSet: Set {},
+
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\cmap\connection_pool.js:315:26)
+      at closeCheckedOutConnections (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\sdam\topology.js:242:27)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:342:24)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongodb@7.1.1\node_modules\mongodb\lib\mongo_client.js:325:35)
+      at doClose (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\drivers\node-mongodb-native\connection.js:205:21)
+      at _close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1278:18)
+      at close (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\connection.js:1240:15)
+      at map (1:11)
+      at disconnect (C:\Projects\SkinAI_Agent\tmp\review-app-local\node_modules\.bun\mongoose@9.4.1\node_modules\mongoose\lib\mongoose.js:496:43)
+      at C:\Projects\SkinAI_Agent\tmp\review-app-local\apps\backend\tests\reviewer-profile.ts:117:18
+
+[mongo] disconnected — driver will retry if possible
+33 |   async function post(path:string, body:object) {
+34 |     const response = await fetch(new URL("/api/"+path,server.url), {method:"POST",
+35 |       headers:{Cookie:SESSION_COOKIE_NAME+"="+token, "Content-Type":"application/json",
+36 |         Origin:"http://localhost:3000"},body:JSON.stringify(body)});
+37 |     const result = await response.json();
+38 |     assert.equal(response.status,200,result.message);
+                ^
+AssertionError: Too many requests to the API.
+
+429 !== 200
+
+ generatedMessage: false,
+     actual: 429,
+   expected: 200,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at post (C:\Projects\SkinAI_Agent\tmp\review-app-local\apps\backend\tests\reviewer-profile.ts:38:12)
+      at execute (C:\Projects\SkinAI_Agent\tmp\review-app-local\apps\backend\tests\reviewer-profile.ts:51:20)
+      at burst (C:\Projects\SkinAI_Agent\tmp\review-app-local\apps\backend\tests\reviewer-profile.ts:71:30)
+
+Bun v1.4.5 (Windows x64)

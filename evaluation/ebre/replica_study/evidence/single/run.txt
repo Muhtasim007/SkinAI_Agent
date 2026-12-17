@@ -1,0 +1,8 @@
+AI mode: fallback only - OPENAI_API_KEY missing
+Connected to MongoDB
+{"check":"database ready","version":"8.0.26","mode":"standalone"}
+{"check":"missing key blocks staging"}
+{"check":"proposal creates no cart effect"}
+{"check":"unsupported transactions leave proposal and cart unchanged"}
+{"checks":4,"mode":"standalone","passed":true}
+[mongo] disconnected — driver will retry if possible
