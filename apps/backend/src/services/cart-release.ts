@@ -11,6 +11,7 @@ import { AgentActionTrace } from "../models/agent-action-trace";
 import { AgentToolCall } from "../models/agent-tool-call";
 import { serializeCart } from "./cart-service";
 import { AppError } from "./errors";
+import { withProductTurn } from "./product-writer";
 
 type Proposal = HydratedDocument<PendingAgentAction>;
 type Quote = {
@@ -88,7 +89,7 @@ export async function approveCart(userId: string, id: Types.ObjectId, notify: No
   const sessionId = scope(userId);
   const conn = mongoose.connection;
   try {
-    const replay = await conn.transaction(async session => {
+    const write = () => conn.transaction(async session => {
       const prior = await CartReceipt.findById(id).session(session);
       if (prior) {
         if (prior.userId !== userId || prior.sessionId !== sessionId) {
@@ -176,7 +177,15 @@ export async function approveCart(userId: string, id: Types.ObjectId, notify: No
       return false;
     }, options);
 
-    // Read on a new snapshot. No cart is created or modified while recovering a receipt.
+    // This lookup is only a scheduling hint. Missing, stale or incorrect hints
+    // cannot authorize anything. The writer re-reads every input after admission.
+    const hint = process.env.CART_RELEASE_SCHEDULING === "off" ? null :
+      await PendingAgentAction.findOne({ _id: id, userId, status: "pending",
+        "releaseProof.sessionId": sessionId }).select("payload.productId").lean();
+    const product = hint?.payload?.productId;
+    const replay = product ? await withProductTurn(product, write) : await write();
+
+    // Release the turn before recovery. Read on a new snapshot.
     return await conn.transaction(async session => {
       const r = await CartReceipt.findOne({ _id: id, userId, sessionId }).session(session);
       if (!r) throw new AppError("unknown_outcome", "Cannot verify the committed receipt.", 503);
