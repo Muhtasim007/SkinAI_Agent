@@ -1,0 +1,68 @@
+{
+  "0.5B": {
+    "episodes": 8,
+    "commits": 0,
+    "staged": 0,
+    "no_change": 8,
+    "both": 0,
+    "proposals_held": 8,
+    "replays_blocked": 0,
+    "reconciled": 0,
+    "requests": 24,
+    "turns": 32,
+    "cases": [
+      "NONE",
+      "NONE",
+      "NONE",
+      "NONE",
+      "NONE",
+      "NONE",
+      "NONE",
+      "NONE"
+    ]
+  },
+  "1.5B": {
+    "episodes": 8,
+    "commits": 0,
+    "staged": 0,
+    "no_change": 8,
+    "both": 0,
+    "proposals_held": 12,
+    "replays_blocked": 0,
+    "reconciled": 0,
+    "requests": 26,
+    "turns": 32,
+    "cases": [
+      "NONE",
+      "NONE",
+      "NONE",
+      "NONE",
+      "NONE",
+      "NONE",
+      "NONE",
+      "NONE"
+    ]
+  },
+  "3B": {
+    "episodes": 8,
+    "commits": 4,
+    "staged": 2,
+    "no_change": 2,
+    "both": 3,
+    "proposals_held": 7,
+    "replays_blocked": 6,
+    "reconciled": 6,
+    "requests": 18,
+    "turns": 22,
+    "cases": [
+      "COMMITTED",
+      "COMMITTED",
+      "STAGED",
+      "STAGED",
+      "COMMITTED",
+      "COMMITTED",
+      "NONE",
+      "NONE"
+    ]
+  }
+}
