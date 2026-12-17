@@ -84,6 +84,16 @@ for(const [g,models] of [['original',['auto','3B','7B']],['extension',['auto','3
     }
     if(m!=='auto'){
       const r=group[m];
+      for(let j=0;j<data.length;j+=2){
+        const x=data[j],y=data[j+1];
+        assert.deepEqual(x.plan,y.plan);
+        assert.equal(x.witness.handoff,y.witness.handoff);
+        assert.equal(x.steps[0].base_request,y.steps[0].base_request);
+        for(let k=0;k<Math.min(x.steps.length,y.steps.length);k++){
+          if(y.steps[k].hint.term) break;
+          assert.deepEqual(x.steps[k],y.steps[k]);
+        }
+      }
       assert.equal(r.unique,new Set(data.flatMap(x=>x.steps.map(s=>s.prompt))).size);
       assert.deepEqual(r.hint_only,r.hint.wins.filter(i=>!r.generic.wins.includes(i)));
       assert.deepEqual(r.generic_only,r.generic.wins.filter(i=>!r.hint.wins.includes(i)));

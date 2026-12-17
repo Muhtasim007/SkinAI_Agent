@@ -3,6 +3,7 @@ node_modules/
 
 # build/cache
 .next/
+.next-before-*/
 out/
 dist/
 build/

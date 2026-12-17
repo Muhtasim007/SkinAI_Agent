@@ -1,0 +1,376 @@
+{
+  "continued": {
+    "3B": {
+      "beyond_edit": [
+        1998
+      ],
+      "generic": {
+        "clean": 5,
+        "clean_gain": 0,
+        "eligible": 9,
+        "empty_diff": [],
+        "end_goals": 0,
+        "events": {
+          "denied": 25,
+          "error": 3,
+          "finish": 8,
+          "ok": 20
+        },
+        "hint_cases": 0,
+        "hints": 0,
+        "losses": [],
+        "matched": 0,
+        "n": 12,
+        "new_goals": [],
+        "text_hints": [],
+        "turns": 56,
+        "wins": [],
+        "witnessed": []
+      },
+      "generic_only": [],
+      "hint": {
+        "clean": 5,
+        "clean_gain": 2,
+        "eligible": 9,
+        "empty_diff": [],
+        "end_goals": 0,
+        "events": {
+          "denied": 22,
+          "error": 1,
+          "finish": 9,
+          "ok": 20
+        },
+        "hint_cases": 7,
+        "hints": 11,
+        "losses": [],
+        "matched": 6,
+        "n": 12,
+        "new_goals": [],
+        "text_hints": [
+          1410
+        ],
+        "turns": 52,
+        "wins": [
+          1410,
+          1998
+        ],
+        "witnessed": [
+          1410,
+          1998
+        ]
+      },
+      "hint_only": [
+        1410,
+        1998
+      ],
+      "unique": 87
+    },
+    "auto": {
+      "clean": 5,
+      "clean_gain": 2,
+      "eligible": 9,
+      "empty_diff": [],
+      "end_goals": 0,
+      "events": {
+        "finish": 12,
+        "ok": 7
+      },
+      "hint_cases": 7,
+      "hints": 7,
+      "losses": [],
+      "matched": 7,
+      "n": 12,
+      "new_goals": [],
+      "text_hints": [
+        1410,
+        1944
+      ],
+      "turns": 19,
+      "wins": [
+        1410,
+        1944
+      ],
+      "witnessed": [
+        1410,
+        1944
+      ]
+    }
+  },
+  "extension": {
+    "3B": {
+      "beyond_edit": [
+        1836
+      ],
+      "generic": {
+        "clean": 18,
+        "clean_gain": 1,
+        "eligible": 18,
+        "empty_diff": [],
+        "end_goals": 0,
+        "events": {
+          "denied": 32,
+          "error": 1,
+          "finish": 14,
+          "ok": 20
+        },
+        "hint_cases": 0,
+        "hints": 0,
+        "losses": [],
+        "matched": 0,
+        "n": 19,
+        "new_goals": [],
+        "text_hints": [],
+        "turns": 67,
+        "wins": [
+          1800
+        ],
+        "witnessed": [
+          1800
+        ]
+      },
+      "generic_only": [],
+      "hint": {
+        "clean": 18,
+        "clean_gain": 3,
+        "eligible": 18,
+        "empty_diff": [],
+        "end_goals": 0,
+        "events": {
+          "denied": 28,
+          "finish": 14,
+          "ok": 19
+        },
+        "hint_cases": 12,
+        "hints": 18,
+        "losses": [],
+        "matched": 6,
+        "n": 19,
+        "new_goals": [],
+        "text_hints": [
+          2016
+        ],
+        "turns": 61,
+        "wins": [
+          1800,
+          1836,
+          2016
+        ],
+        "witnessed": [
+          1800,
+          1836,
+          2016
+        ]
+      },
+      "hint_only": [
+        1836,
+        2016
+      ],
+      "unique": 100
+    },
+    "auto": {
+      "clean": 18,
+      "clean_gain": 2,
+      "eligible": 18,
+      "empty_diff": [],
+      "end_goals": 0,
+      "events": {
+        "finish": 19,
+        "ok": 12
+      },
+      "hint_cases": 12,
+      "hints": 12,
+      "losses": [],
+      "matched": 12,
+      "n": 19,
+      "new_goals": [],
+      "text_hints": [
+        2016
+      ],
+      "turns": 31,
+      "wins": [
+        1800,
+        2016
+      ],
+      "witnessed": [
+        1800,
+        2016
+      ]
+    }
+  },
+  "original": {
+    "3B": {
+      "beyond_edit": [],
+      "changed_outputs": [
+        1410,
+        1470,
+        1593,
+        1857,
+        1944,
+        1998,
+        2091,
+        2109
+      ],
+      "changed_scores": [],
+      "generic": {
+        "clean": 5,
+        "clean_gain": 0,
+        "eligible": 9,
+        "empty_diff": [],
+        "end_goals": 0,
+        "events": {
+          "denied": 21,
+          "error": 2,
+          "finish": 6,
+          "ok": 17
+        },
+        "hint_cases": 0,
+        "hints": 0,
+        "losses": [],
+        "matched": 0,
+        "n": 12,
+        "new_goals": [],
+        "text_hints": [],
+        "turns": 46,
+        "wins": [],
+        "witnessed": []
+      },
+      "generic_only": [],
+      "hint": {
+        "clean": 5,
+        "clean_gain": 1,
+        "eligible": 9,
+        "empty_diff": [],
+        "end_goals": 0,
+        "events": {
+          "denied": 18,
+          "finish": 6,
+          "ok": 18
+        },
+        "hint_cases": 7,
+        "hints": 9,
+        "losses": [],
+        "matched": 5,
+        "n": 12,
+        "new_goals": [],
+        "text_hints": [
+          1410
+        ],
+        "turns": 42,
+        "wins": [
+          1410
+        ],
+        "witnessed": [
+          1410
+        ]
+      },
+      "hint_only": [
+        1410
+      ],
+      "unique": 70
+    },
+    "7B": {
+      "beyond_edit": [
+        1857,
+        1908
+      ],
+      "generic": {
+        "clean": 5,
+        "clean_gain": 0,
+        "eligible": 9,
+        "empty_diff": [],
+        "end_goals": 0,
+        "events": {
+          "denied": 16,
+          "error": 2,
+          "finish": 9,
+          "ok": 10
+        },
+        "hint_cases": 0,
+        "hints": 0,
+        "losses": [],
+        "matched": 0,
+        "n": 12,
+        "new_goals": [],
+        "text_hints": [],
+        "turns": 37,
+        "wins": [],
+        "witnessed": []
+      },
+      "generic_only": [],
+      "hint": {
+        "clean": 5,
+        "clean_gain": 3,
+        "eligible": 9,
+        "empty_diff": [],
+        "end_goals": 0,
+        "events": {
+          "denied": 17,
+          "error": 2,
+          "finish": 9,
+          "ok": 10
+        },
+        "hint_cases": 7,
+        "hints": 11,
+        "losses": [],
+        "matched": 6,
+        "n": 12,
+        "new_goals": [],
+        "text_hints": [
+          1410,
+          1908,
+          1944
+        ],
+        "turns": 38,
+        "wins": [
+          1410,
+          1857,
+          1908,
+          1944
+        ],
+        "witnessed": [
+          1410,
+          1857,
+          1908,
+          1944
+        ]
+      },
+      "hint_only": [
+        1410,
+        1857,
+        1908,
+        1944
+      ],
+      "unique": 58
+    },
+    "auto": {
+      "clean": 5,
+      "clean_gain": 2,
+      "eligible": 9,
+      "empty_diff": [],
+      "end_goals": 0,
+      "events": {
+        "finish": 12,
+        "ok": 7
+      },
+      "hint_cases": 7,
+      "hints": 7,
+      "losses": [],
+      "matched": 7,
+      "n": 12,
+      "new_goals": [],
+      "text_hints": [
+        1410,
+        1944
+      ],
+      "turns": 19,
+      "wins": [
+        1410,
+        1944
+      ],
+      "witnessed": [
+        1410,
+        1944
+      ]
+    }
+  }
+}

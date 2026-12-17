@@ -3,6 +3,13 @@ export const BACKEND_URL =
 
 export const AUTH_HEADERS = {};
 
+export class ApiError extends Error {
+  constructor(message: string, public readonly status: number, public readonly retryAfterSeconds?: number) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
 export async function parseJsonSafely(response: Response) {
   const text = await response.text();
 
@@ -49,12 +56,18 @@ export async function apiFetch<T>(
     console.warn(`[apiFetch] Failed endpoint: ${path}, Status: ${res.status}, Error:`, errorBody);
 
     if (res.status === 401 || (errorBody && errorBody.error === "unauthorized") || (typeof errorBody?.message === "string" && errorBody.message.includes("Login required"))) {
-      if (typeof window !== "undefined") {
+      if (typeof window !== "undefined" && path !== "/api/auth/me" &&
+          !["/login", "/register"].includes(window.location.pathname)) {
         window.location.href = "/login?expired=true";
       }
     }
 
-    throw new Error(errorMessage);
+    const retryHeader = res.headers.get("Retry-After");
+    const resetHeader = res.headers.get("X-RateLimit-Reset");
+    const retryAfter = retryHeader ? Number(retryHeader) : resetHeader
+      ? Math.max(1, Math.ceil(Number(resetHeader) - Date.now() / 1000)) : undefined;
+    throw new ApiError(errorMessage, res.status,
+      retryAfter !== undefined && Number.isFinite(retryAfter) ? retryAfter : undefined);
   }
 
   const data = await parseJsonSafely(res);
@@ -151,7 +164,7 @@ export type AuthUser = {
   demoMode?: boolean;
 };
 
-export async function getCurrentUser() {
+async function fetchCurrentUser() {
   return apiFetch<{
     ok: boolean;
     user: AuthUser | null;
@@ -159,6 +172,15 @@ export async function getCurrentUser() {
     demoMode: boolean;
     demoModeAllowed: boolean;
   }>("/api/auth/me");
+}
+
+let sessionRequest: ReturnType<typeof fetchCurrentUser> | undefined;
+
+export function getCurrentUser() {
+  // Share only an active request. Later checks always read the current session.
+  return sessionRequest ??= fetchCurrentUser().finally(() => {
+    sessionRequest = undefined;
+  });
 }
 
 export async function login(input: { email: string; password: string; remember?: boolean }) {
