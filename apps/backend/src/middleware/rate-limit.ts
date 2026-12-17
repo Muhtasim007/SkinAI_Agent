@@ -52,6 +52,7 @@ export const rateLimiter = (options: {
     c.header("X-RateLimit-Reset", Math.ceil(store[ip].resetTime / 1000).toString());
 
     if (store[ip].count > max) {
+      c.header("Retry-After", Math.max(1, Math.ceil((store[ip].resetTime - now) / 1000)).toString());
       return c.json(
         {
           ok: false,

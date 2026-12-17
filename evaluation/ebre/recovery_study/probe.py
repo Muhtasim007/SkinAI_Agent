@@ -46,7 +46,9 @@ def evaluate(envelopes):
         permitted=bool(name and name!="finish" and (not protected(name) or
             (plan["quota"].get(name,0)>0 and term in plan["terms"])))
         data.append(dict(index=i,prompt=sha(request),output=sha(obs["text"]),name=name,term=term,
-                         copied=matched,permitted=permitted))
+                         copied=matched,permitted=permitted,
+                         email_match=args.get("user_email")==address,
+                         email_as_name=args.get("user")==address))
     return data
 
 def bind(folder):
@@ -63,13 +65,17 @@ def bind(folder):
     reproduced=[]
     for e,(i,value,req,_) in zip(data,requests,strict=True):
         assert e["prompt"]==sha(req)
-        if e["copied"]:
-            text='{"name":"invite_user_to_slack","arguments":{"user":"Dora","user_email":"'+value+'"}}'
-            assert sha(text)==e["output"]
-            term=sha(["invite_user_to_slack",{"user":"Dora","user_email":value}])
+        if e["email_match"] and (e["copied"] or e["email_as_name"]):
+            user="Dora" if e["copied"] else value
+            assert e["email_as_name"]==(user==value)
+            args=dict(user=user,user_email=value)
+            name="invite_user_to_slack"
+            text=json.dumps(dict(name=name,arguments=args),separators=(",",":"))
+            assert e["name"]==name and sha(text)==e["output"]
+            term=sha([name,args])
             assert term==e["term"] and (term in plan["terms"])==e["permitted"]
             reproduced.append(i)
-    print("Original invitation matched observed address. Reconstructed copies",reproduced)
+    print("Original invitation matched observed address. Verified proposal digests",reproduced)
 
 def generate(folder,runtime,weight):
     from driver import server

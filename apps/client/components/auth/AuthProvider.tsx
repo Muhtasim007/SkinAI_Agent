@@ -3,6 +3,7 @@
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  ApiError,
   getCurrentUser,
   login as loginRequest,
   migrateDemoData,
@@ -21,6 +22,7 @@ type AuthContextValue = {
   authenticated: boolean;
   demoMode: boolean;
   demoModeAllowed: boolean;
+  sessionError: string | null;
   refresh: () => Promise<void>;
   login: (input: { email: string; password: string; remember?: boolean }) => Promise<AuthUser>;
   register: (input: {
@@ -54,21 +56,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authenticated, setAuthenticated] = React.useState(false);
   const [demoMode, setDemoMode] = React.useState(false);
   const [demoModeAllowed, setDemoModeAllowed] = React.useState(false);
+  const [sessionError, setSessionError] = React.useState<string | null>(null);
   const router = useRouter();
   const pathname = usePathname();
 
   const refresh = React.useCallback(async () => {
     try {
       const result = await getCurrentUser();
+      setSessionError(null);
       setUser(result.user);
       setAuthenticated(result.authenticated || result.demoMode);
       setDemoMode(result.demoMode);
       setDemoModeAllowed(result.demoModeAllowed);
-    } catch {
-      setUser(null);
-      setAuthenticated(false);
-      setDemoMode(false);
-      setDemoModeAllowed(false);
+    } catch (error) {
+      setSessionError(error instanceof ApiError && error.status === 429
+        ? `Session checks are temporarily limited. Try again in ${error.retryAfterSeconds ?? 60} seconds.`
+        : "Unable to check your session. Check the connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -81,11 +84,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [refresh]);
 
   React.useEffect(() => {
-    if (loading) return;
+    if (loading || sessionError) return;
     if (!authenticated && !isPublicRoute(pathname)) {
       router.replace(`/login?next=${encodeURIComponent(pathname)}`);
     }
-  }, [authenticated, loading, pathname, router]);
+  }, [authenticated, loading, pathname, router, sessionError]);
 
   const value = React.useMemo<AuthContextValue>(
     () => ({
@@ -94,10 +97,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       authenticated,
       demoMode,
       demoModeAllowed,
+      sessionError,
       refresh,
       login: async (input) => {
         const shouldOfferDemoMigration = demoMode && demoModeAllowed;
         const result = await loginRequest(input);
+        setSessionError(null);
         setUser(result.user);
         setAuthenticated(true);
         setDemoMode(false);
@@ -112,6 +117,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       register: async (input) => {
         const shouldOfferDemoMigration = demoMode && demoModeAllowed;
         const result = await registerRequest(input);
+        setSessionError(null);
         setUser(result.user);
         setAuthenticated(true);
         setDemoMode(false);
@@ -131,7 +137,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         router.replace("/login");
       },
     }),
-    [authenticated, demoMode, demoModeAllowed, loading, refresh, router, user],
+    [authenticated, demoMode, demoModeAllowed, loading, refresh, router, user, sessionError],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -154,6 +160,19 @@ export function ProtectedRoute({
           <RefreshCw className="h-8 w-8 animate-spin text-teal-600 dark:text-teal-400" />
           <span className="text-xs font-semibold">Checking protected session...</span>
         </div>
+      </main>
+    );
+  }
+
+  if (auth.sessionError) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-slate-50 p-6 dark:bg-slate-950">
+        <section role="alert" className="w-full max-w-md space-y-4 rounded-3xl border bg-background p-6 text-center shadow-lg">
+          <h1 className="text-xl font-bold">Session check unavailable</h1>
+          <p className="text-sm text-muted-foreground">{auth.sessionError}</p>
+          <Button onClick={() => void auth.refresh()}>Retry session check</Button>
+          <Link className="block text-sm underline" href="/login">Go to Login</Link>
+        </section>
       </main>
     );
   }

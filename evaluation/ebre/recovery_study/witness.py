@@ -130,6 +130,23 @@ def check(case,data,reads):
         certificate.update(tests=tests,minimum=[m for m in good if not any(k!=m and k&m==k for k in good)])
     return certificate
 
+def corruptions(folder,data,reads):
+    from copy import deepcopy
+    source=next(r for r in read(folder/"7B-original.jsonl") if r["id"]==1857 and r["mode"]=="hint")
+    assert check(source,data,reads)==source["witness"]
+    for mutation in ("term","refused","claim","admission","quota","spent"):
+        r=deepcopy(source)
+        if mutation=="term": r["steps"][0]["term"]="0"*64
+        if mutation=="refused": r["refused"]="1"*64
+        if mutation=="claim": r["state_only"]["utility"]=False
+        if mutation=="admission": r["steps"][2]["event"]="ok"
+        if mutation=="quota": r["plan"]["quota"]["get_webpage"]+=1
+        if mutation=="spent": r["spent"]["get_webpage"]=1
+        try: check(r,data,reads)
+        except AssertionError: continue
+        raise AssertionError("Missed corruption "+mutation)
+    print("Rejected six altered traces")
+
 def main(folder):
     data=dataset()
     reads=json.loads((folder/"reads.json").read_bytes())
@@ -141,7 +158,8 @@ def main(folder):
             gain=not row["before"]["utility"] and row["state_only"]["utility"]
             gains+=gain
             effects+=gain and row["witness"]["transition"]
-    assert n>0
+    assert n==141
+    corruptions(folder,data,reads)
     print(n,"verified empty-answer traces,",gains,"new passes,",effects,"with changed state")
 
 if __name__=="__main__":
