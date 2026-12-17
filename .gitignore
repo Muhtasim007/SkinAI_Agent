@@ -9,9 +9,15 @@ build/
 .turbo/
 .vercel/
 coverage/
+/test-results/
+/playwright-report/
+/playwright/.cache/
 
 # logs
 *.log
+*.pid
+*.pid.lock
+!/evaluation/ebre/Supplement_S1/baseline/earlier/run.log
 
 # env/secrets
 .env
@@ -19,6 +25,12 @@ coverage/
 !.env.example
 !.env.local.example
 !.env.production.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.crt
 
 # OS/editor
 .DS_Store
@@ -30,9 +42,15 @@ uploads/
 tmp/
 temp/
 .cache/
+dump/
+backups/
+data/*.sqlite
+data/*.sqlite3
+data/*.db
 
 # generated files
 *.tsbuildinfo
+/output/
 
 # large model/checkpoint files
 *.pt
@@ -47,6 +65,10 @@ temp/
 .npmrc
 
 research/
+!/research/
+/research/*
+!/research/*.md
+# research_recovery/
 documents/
 
 # Python / virtualenv & cache
