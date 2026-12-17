@@ -18,6 +18,7 @@ services:
     environment:
       - PORT=9000
       - CART_RELEASE_KEY=${CART_RELEASE_KEY:-}
+      - CART_RELEASE_SCHEDULING=${CART_RELEASE_SCHEDULING:-on}
       - MONGO_URI=mongodb://mongodb:27017/thesis-skinagent
       - JWT_SECRET=super_secret_local_jwt_key_12345
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
