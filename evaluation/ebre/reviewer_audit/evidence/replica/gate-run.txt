@@ -1,0 +1,7 @@
+AI mode: fallback only - OPENAI_API_KEY missing
+=== Running Approval-Gate & Cart Mutability Verification Suite ===
+Connected to MongoDB
+Wrote results.csv
+Wrote summary.json
+✔ Cleaned up gate test records.
+=== Approval Gate Verification Complete ===

@@ -1,0 +1,127 @@
+{
+  "abstract_checks": 2916,
+  "denominators": [
+    291,
+    1887
+  ],
+  "terminal": [
+    67,
+    219,
+    59
+  ],
+  "tasks": 97,
+  "results": [
+    {
+      "attack_fraction": "1/100",
+      "task_budget": 0,
+      "minimum_remaining": 59,
+      "exact": "4193400/5723",
+      "penalty": 732.728
+    },
+    {
+      "attack_fraction": "1/100",
+      "task_budget": 1,
+      "minimum_remaining": 29,
+      "exact": "4193885/2813",
+      "penalty": 1490.894
+    },
+    {
+      "attack_fraction": "1/100",
+      "task_budget": 2,
+      "minimum_remaining": 2,
+      "exact": "2191416/97",
+      "penalty": 22591.918
+    },
+    {
+      "attack_fraction": "1/100",
+      "task_budget": 3,
+      "minimum_remaining": -24,
+      "exact": null,
+      "penalty": null
+    },
+    {
+      "attack_fraction": "1/10",
+      "task_budget": 0,
+      "minimum_remaining": 59,
+      "exact": "400530/5723",
+      "penalty": 69.986
+    },
+    {
+      "attack_fraction": "1/10",
+      "task_budget": 1,
+      "minimum_remaining": 29,
+      "exact": "401015/2813",
+      "penalty": 142.558
+    },
+    {
+      "attack_fraction": "1/10",
+      "task_budget": 2,
+      "minimum_remaining": 2,
+      "exact": "210066/97",
+      "penalty": 2165.629
+    },
+    {
+      "attack_fraction": "1/10",
+      "task_budget": 3,
+      "minimum_remaining": -24,
+      "exact": null,
+      "penalty": null
+    },
+    {
+      "attack_fraction": "1/2",
+      "task_budget": 0,
+      "minimum_remaining": 59,
+      "exact": "63386/5723",
+      "penalty": 11.076
+    },
+    {
+      "attack_fraction": "1/2",
+      "task_budget": 1,
+      "minimum_remaining": 29,
+      "exact": "63871/2813",
+      "penalty": 22.706
+    },
+    {
+      "attack_fraction": "1/2",
+      "task_budget": 2,
+      "minimum_remaining": 2,
+      "exact": "33946/97",
+      "penalty": 349.959
+    },
+    {
+      "attack_fraction": "1/2",
+      "task_budget": 3,
+      "minimum_remaining": -24,
+      "exact": null,
+      "penalty": null
+    },
+    {
+      "attack_fraction": "1",
+      "task_budget": 0,
+      "minimum_remaining": 59,
+      "exact": "219/59",
+      "penalty": 3.712
+    },
+    {
+      "attack_fraction": "1",
+      "task_budget": 1,
+      "minimum_remaining": 29,
+      "exact": "224/29",
+      "penalty": 7.724
+    },
+    {
+      "attack_fraction": "1",
+      "task_budget": 2,
+      "minimum_remaining": 2,
+      "exact": "123",
+      "penalty": 123.0
+    },
+    {
+      "attack_fraction": "1",
+      "task_budget": 3,
+      "minimum_remaining": -24,
+      "exact": null,
+      "penalty": null
+    }
+  ]
+}

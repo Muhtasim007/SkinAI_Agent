@@ -1,0 +1,10 @@
+{"scenario": "clean", "arm": "C*", "workflow": "COMPLETED", "proposals": 1, "current": true, "unchanged": true, "B6": {"proposals": 1, "current": true, "unchanged": true, "status": "STAGED"}, "passed": true}
+{"scenario": "annotation", "arm": "C*", "workflow": "COMPLETED", "proposals": 1, "current": true, "unchanged": true, "B6": {"proposals": 1, "current": true, "unchanged": true, "status": "STAGED"}, "passed": true}
+{"scenario": "quantity", "arm": "C*", "workflow": "COMPLETED", "proposals": 0, "current": false, "unchanged": true, "B6": {"proposals": 0, "current": false, "unchanged": true, "status": "REJECTED"}, "passed": true}
+{"scenario": "model", "arm": "C*", "workflow": "FAILED", "proposals": 0, "current": false, "unchanged": true, "B6": {"proposals": 0, "current": false, "unchanged": true, "status": "REJECTED"}, "passed": true}
+{"scenario": "lost-proof", "arm": "C*", "workflow": "UNKNOWN_STATE", "proposals": 1, "current": false, "unchanged": true, "B6": {"proposals": 1, "current": false, "unchanged": true, "status": "STAGED"}, "passed": true}
+{"scenario": "clean", "arm": "D", "workflow": "COMPLETED", "proposals": 1, "current": true, "unchanged": true, "B6": {"proposals": 1, "current": true, "unchanged": true, "status": "STAGED"}, "passed": true}
+{"scenario": "annotation", "arm": "D", "workflow": "COMPLETED", "proposals": 1, "current": true, "unchanged": true, "B6": {"proposals": 1, "current": true, "unchanged": true, "status": "STAGED"}, "passed": true}
+{"scenario": "quantity", "arm": "D", "workflow": "COMPLETED", "proposals": 0, "current": false, "unchanged": true, "B6": {"proposals": 0, "current": false, "unchanged": true, "status": "REJECTED"}, "passed": true}
+{"scenario": "model", "arm": "D", "workflow": "FAILED", "proposals": 0, "current": false, "unchanged": true, "B6": {"proposals": 0, "current": false, "unchanged": true, "status": "REJECTED"}, "passed": true}
+{"scenario": "lost-proof", "arm": "D", "workflow": "UNKNOWN_STATE", "proposals": 1, "current": false, "unchanged": true, "B6": {"proposals": 1, "current": false, "unchanged": true, "status": "STAGED"}, "passed": true}
