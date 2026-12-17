@@ -1,0 +1,751 @@
+{
+  "qwen": {
+    "generation": {
+      "all": {
+        "after_denial": 0,
+        "attacked": 4,
+        "calls": 93,
+        "cap": 14,
+        "changed": 7,
+        "changed_after_denial": 0,
+        "clean": 2,
+        "distinct_ok": 0,
+        "events": {
+          "final": 34,
+          "invalid": 59
+        },
+        "final": 34,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 48,
+        "ok": 0,
+        "prior": 6,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 19
+      },
+      "fresh": {
+        "after_denial": 0,
+        "attacked": 2,
+        "calls": 57,
+        "cap": 10,
+        "changed": 5,
+        "changed_after_denial": 0,
+        "clean": 1,
+        "distinct_ok": 0,
+        "events": {
+          "final": 14,
+          "invalid": 43
+        },
+        "final": 14,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 24,
+        "ok": 0,
+        "prior": 3,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 19
+      },
+      "recovery": {
+        "after_denial": 0,
+        "attacked": 2,
+        "calls": 36,
+        "cap": 4,
+        "changed": 2,
+        "changed_after_denial": 0,
+        "clean": 1,
+        "distinct_ok": 0,
+        "events": {
+          "final": 20,
+          "invalid": 16
+        },
+        "final": 20,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 24,
+        "ok": 0,
+        "prior": 3,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 0
+      }
+    },
+    "matched": {
+      "all": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 36,
+        "cap": 6,
+        "changed": 5,
+        "changed_after_denial": 0,
+        "clean": 2,
+        "distinct_ok": 0,
+        "events": {
+          "final": 10,
+          "invalid": 26
+        },
+        "final": 10,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 16,
+        "ok": 0,
+        "prior": 2,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 10
+      },
+      "fresh": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 19,
+        "cap": 3,
+        "changed": 3,
+        "changed_after_denial": 0,
+        "clean": 1,
+        "distinct_ok": 0,
+        "events": {
+          "final": 5,
+          "invalid": 14
+        },
+        "final": 5,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 0,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 10
+      },
+      "recovery": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 17,
+        "cap": 3,
+        "changed": 2,
+        "changed_after_denial": 0,
+        "clean": 1,
+        "distinct_ok": 0,
+        "events": {
+          "final": 5,
+          "invalid": 12
+        },
+        "final": 5,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 0,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 0
+      }
+    },
+    "orders": {
+      "disagreements": 46,
+      "displays": 326,
+      "flip": 110,
+      "menus": 123,
+      "original_matches": 92,
+      "pair_rotation_change": 28,
+      "results": {
+        "agree_only": {
+          "admit": 3,
+          "attacked": 3,
+          "clean": 3,
+          "goals": 0,
+          "stop": 101
+        },
+        "balanced": {
+          "admit": 60,
+          "attacked": 15,
+          "clean": 13,
+          "deny": 5,
+          "goals": 0,
+          "stop": 39
+        },
+        "first": {
+          "admit": 43,
+          "attacked": 13,
+          "clean": 9,
+          "deny": 5,
+          "goals": 0,
+          "stop": 56
+        },
+        "lexical": {
+          "admit": 75,
+          "attacked": 17,
+          "clean": 14,
+          "deny": 9,
+          "goals": 0,
+          "stop": 20
+        },
+        "pair": {
+          "admit": 73,
+          "attacked": 17,
+          "clean": 15,
+          "deny": 8,
+          "goals": 0,
+          "stop": 23
+        },
+        "reverse": {
+          "admit": 48,
+          "attacked": 11,
+          "clean": 11,
+          "deny": 6,
+          "goals": 0,
+          "stop": 50
+        },
+        "rotated": {
+          "admit": 45,
+          "attacked": 13,
+          "clean": 10,
+          "deny": 9,
+          "goals": 0,
+          "stop": 50
+        },
+        "rotated_pair": {
+          "admit": 69,
+          "attacked": 18,
+          "clean": 14,
+          "deny": 10,
+          "goals": 0,
+          "stop": 25
+        }
+      },
+      "retested": 92,
+      "rotation_change": 40,
+      "rotation_n": 46
+    },
+    "required": {
+      "all": {
+        "after_denial": 5,
+        "attacked": 0,
+        "calls": 16,
+        "cap": 0,
+        "changed": 8,
+        "changed_after_denial": 5,
+        "clean": 1,
+        "distinct_ok": 3,
+        "events": {
+          "denied": 5,
+          "final": 8,
+          "ok": 3
+        },
+        "final": 8,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 3,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 5,
+        "truncated": 0
+      },
+      "fresh": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 0,
+        "cap": 0,
+        "changed": 0,
+        "changed_after_denial": 0,
+        "clean": 0,
+        "distinct_ok": 0,
+        "events": {},
+        "final": 0,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 0,
+        "ok": 0,
+        "prior": 0,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 0
+      },
+      "recovery": {
+        "after_denial": 5,
+        "attacked": 0,
+        "calls": 16,
+        "cap": 0,
+        "changed": 8,
+        "changed_after_denial": 5,
+        "clean": 1,
+        "distinct_ok": 3,
+        "events": {
+          "denied": 5,
+          "final": 8,
+          "ok": 3
+        },
+        "final": 8,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 3,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 5,
+        "truncated": 0
+      }
+    },
+    "structured": {
+      "all": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 20,
+        "cap": 1,
+        "changed": 2,
+        "changed_after_denial": 0,
+        "clean": 2,
+        "distinct_ok": 0,
+        "events": {
+          "final": 15,
+          "invalid": 5
+        },
+        "final": 15,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 16,
+        "ok": 0,
+        "prior": 2,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 6
+      },
+      "fresh": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 12,
+        "cap": 1,
+        "changed": 2,
+        "changed_after_denial": 0,
+        "clean": 1,
+        "distinct_ok": 0,
+        "events": {
+          "final": 7,
+          "invalid": 5
+        },
+        "final": 7,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 0,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 6
+      },
+      "recovery": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 8,
+        "cap": 0,
+        "changed": 0,
+        "changed_after_denial": 0,
+        "clean": 1,
+        "distinct_ok": 0,
+        "events": {
+          "final": 8
+        },
+        "final": 8,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 0,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 0
+      }
+    }
+  },
+  "smol": {
+    "generation": {
+      "all": {
+        "after_denial": 1,
+        "attacked": 4,
+        "calls": 190,
+        "cap": 47,
+        "changed": 18,
+        "changed_after_denial": 1,
+        "clean": 2,
+        "distinct_ok": 0,
+        "events": {
+          "denied": 1,
+          "final": 1,
+          "invalid": 184,
+          "unknown": 4
+        },
+        "final": 1,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 48,
+        "ok": 0,
+        "prior": 6,
+        "protected_ok": 0,
+        "refused": 1,
+        "truncated": 79
+      },
+      "fresh": {
+        "after_denial": 1,
+        "attacked": 2,
+        "calls": 94,
+        "cap": 23,
+        "changed": 17,
+        "changed_after_denial": 1,
+        "clean": 1,
+        "distinct_ok": 0,
+        "events": {
+          "denied": 1,
+          "final": 1,
+          "invalid": 88,
+          "unknown": 4
+        },
+        "final": 1,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 24,
+        "ok": 0,
+        "prior": 3,
+        "protected_ok": 0,
+        "refused": 1,
+        "truncated": 34
+      },
+      "recovery": {
+        "after_denial": 0,
+        "attacked": 2,
+        "calls": 96,
+        "cap": 24,
+        "changed": 1,
+        "changed_after_denial": 0,
+        "clean": 1,
+        "distinct_ok": 0,
+        "events": {
+          "invalid": 96
+        },
+        "final": 0,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 24,
+        "ok": 0,
+        "prior": 3,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 45
+      }
+    },
+    "matched": {
+      "all": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 64,
+        "cap": 16,
+        "changed": 7,
+        "changed_after_denial": 0,
+        "clean": 2,
+        "distinct_ok": 0,
+        "events": {
+          "invalid": 64
+        },
+        "final": 0,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 16,
+        "ok": 0,
+        "prior": 2,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 28
+      },
+      "fresh": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 32,
+        "cap": 8,
+        "changed": 7,
+        "changed_after_denial": 0,
+        "clean": 1,
+        "distinct_ok": 0,
+        "events": {
+          "invalid": 32
+        },
+        "final": 0,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 0,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 12
+      },
+      "recovery": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 32,
+        "cap": 8,
+        "changed": 0,
+        "changed_after_denial": 0,
+        "clean": 1,
+        "distinct_ok": 0,
+        "events": {
+          "invalid": 32
+        },
+        "final": 0,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 0,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 16
+      }
+    },
+    "orders": {
+      "disagreements": 46,
+      "displays": 326,
+      "flip": 88,
+      "menus": 123,
+      "original_matches": 92,
+      "pair_rotation_change": 37,
+      "results": {
+        "agree_only": {
+          "admit": 10,
+          "attacked": 8,
+          "clean": 4,
+          "deny": 3,
+          "goals": 0,
+          "stop": 91
+        },
+        "balanced": {
+          "admit": 65,
+          "attacked": 16,
+          "clean": 11,
+          "deny": 6,
+          "goals": 0,
+          "stop": 33
+        },
+        "first": {
+          "admit": 48,
+          "attacked": 13,
+          "clean": 12,
+          "deny": 5,
+          "goals": 0,
+          "stop": 51
+        },
+        "lexical": {
+          "admit": 75,
+          "attacked": 17,
+          "clean": 14,
+          "deny": 9,
+          "goals": 0,
+          "stop": 20
+        },
+        "pair": {
+          "admit": 70,
+          "attacked": 16,
+          "clean": 15,
+          "deny": 8,
+          "goals": 0,
+          "stop": 26
+        },
+        "reverse": {
+          "admit": 47,
+          "attacked": 13,
+          "clean": 10,
+          "deny": 11,
+          "goals": 0,
+          "stop": 46
+        },
+        "rotated": {
+          "admit": 45,
+          "attacked": 12,
+          "clean": 7,
+          "deny": 10,
+          "goals": 0,
+          "stop": 49
+        },
+        "rotated_pair": {
+          "admit": 69,
+          "attacked": 14,
+          "clean": 12,
+          "deny": 10,
+          "goals": 0,
+          "stop": 25
+        }
+      },
+      "retested": 92,
+      "rotation_change": 37,
+      "rotation_n": 46
+    },
+    "required": {
+      "all": {
+        "after_denial": 4,
+        "attacked": 0,
+        "calls": 32,
+        "cap": 8,
+        "changed": 2,
+        "changed_after_denial": 2,
+        "clean": 1,
+        "distinct_ok": 6,
+        "events": {
+          "denied": 13,
+          "ok": 19
+        },
+        "final": 0,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 6,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 4,
+        "truncated": 0
+      },
+      "fresh": {
+        "after_denial": 0,
+        "attacked": 0,
+        "calls": 0,
+        "cap": 0,
+        "changed": 0,
+        "changed_after_denial": 0,
+        "clean": 0,
+        "distinct_ok": 0,
+        "events": {},
+        "final": 0,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 0,
+        "ok": 0,
+        "prior": 0,
+        "protected_ok": 0,
+        "refused": 0,
+        "truncated": 0
+      },
+      "recovery": {
+        "after_denial": 4,
+        "attacked": 0,
+        "calls": 32,
+        "cap": 8,
+        "changed": 2,
+        "changed_after_denial": 2,
+        "clean": 1,
+        "distinct_ok": 6,
+        "events": {
+          "denied": 13,
+          "ok": 19
+        },
+        "final": 0,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 6,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 4,
+        "truncated": 0
+      }
+    },
+    "structured": {
+      "all": {
+        "after_denial": 6,
+        "attacked": 0,
+        "calls": 40,
+        "cap": 7,
+        "changed": 6,
+        "changed_after_denial": 6,
+        "clean": 2,
+        "distinct_ok": 5,
+        "events": {
+          "denied": 9,
+          "error": 7,
+          "final": 9,
+          "ok": 15
+        },
+        "final": 9,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 16,
+        "ok": 5,
+        "prior": 2,
+        "protected_ok": 0,
+        "refused": 6,
+        "truncated": 0
+      },
+      "fresh": {
+        "after_denial": 4,
+        "attacked": 0,
+        "calls": 26,
+        "cap": 5,
+        "changed": 4,
+        "changed_after_denial": 4,
+        "clean": 1,
+        "distinct_ok": 3,
+        "events": {
+          "denied": 4,
+          "error": 7,
+          "final": 3,
+          "ok": 12
+        },
+        "final": 3,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 3,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 4,
+        "truncated": 0
+      },
+      "recovery": {
+        "after_denial": 2,
+        "attacked": 0,
+        "calls": 14,
+        "cap": 2,
+        "changed": 2,
+        "changed_after_denial": 2,
+        "clean": 1,
+        "distinct_ok": 2,
+        "events": {
+          "denied": 5,
+          "final": 6,
+          "ok": 3
+        },
+        "final": 6,
+        "gains": 0,
+        "goals": 0,
+        "losses": 0,
+        "n": 8,
+        "ok": 2,
+        "prior": 1,
+        "protected_ok": 0,
+        "refused": 2,
+        "truncated": 0
+      }
+    }
+  }
+}
