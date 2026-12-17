@@ -1,0 +1,102 @@
+Verified row comparisons, database checks, receipt experiment and decision thresholds
+[
+  {
+    "op": "direct",
+    "workers": 1,
+    "n": 32,
+    "p50_ms": 38.89,
+    "p95_ms": 92.83,
+    "median_ops_s": 26.16,
+    "bun_cpu_ms_per_op": 35.19,
+    "bun_max_sample_mib": 147.8,
+    "mongo_max_sample_mb": 153
+  },
+  {
+    "op": "stage",
+    "workers": 1,
+    "n": 32,
+    "p50_ms": 41.2,
+    "p95_ms": 65.05,
+    "median_ops_s": 24.68,
+    "bun_cpu_ms_per_op": 42.0,
+    "bun_max_sample_mib": 153.8,
+    "mongo_max_sample_mb": 153
+  },
+  {
+    "op": "approve",
+    "workers": 1,
+    "n": 32,
+    "p50_ms": 79.06,
+    "p95_ms": 123.99,
+    "median_ops_s": 12.52,
+    "bun_cpu_ms_per_op": 77.69,
+    "bun_max_sample_mib": 148.4,
+    "mongo_max_sample_mb": 153
+  },
+  {
+    "op": "direct",
+    "workers": 4,
+    "n": 32,
+    "p50_ms": 102.88,
+    "p95_ms": 155.97,
+    "median_ops_s": 40.36,
+    "bun_cpu_ms_per_op": 33.16,
+    "bun_max_sample_mib": 150.8,
+    "mongo_max_sample_mb": 153
+  },
+  {
+    "op": "stage",
+    "workers": 4,
+    "n": 32,
+    "p50_ms": 91.83,
+    "p95_ms": 167.15,
+    "median_ops_s": 41.7,
+    "bun_cpu_ms_per_op": 31.66,
+    "bun_max_sample_mib": 142.9,
+    "mongo_max_sample_mb": 153
+  },
+  {
+    "op": "approve",
+    "workers": 4,
+    "n": 32,
+    "p50_ms": 286.12,
+    "p95_ms": 446.77,
+    "median_ops_s": 9.95,
+    "bun_cpu_ms_per_op": 122.62,
+    "bun_max_sample_mib": 156.2,
+    "mongo_max_sample_mb": 153
+  },
+  {
+    "op": "direct",
+    "workers": 8,
+    "n": 32,
+    "p50_ms": 173.25,
+    "p95_ms": 309.57,
+    "median_ops_s": 45.9,
+    "bun_cpu_ms_per_op": 24.84,
+    "bun_max_sample_mib": 145.6,
+    "mongo_max_sample_mb": 153
+  },
+  {
+    "op": "stage",
+    "workers": 8,
+    "n": 32,
+    "p50_ms": 220.08,
+    "p95_ms": 267.37,
+    "median_ops_s": 34.86,
+    "bun_cpu_ms_per_op": 39.56,
+    "bun_max_sample_mib": 159.2,
+    "mongo_max_sample_mb": 153
+  },
+  {
+    "op": "approve",
+    "workers": 8,
+    "n": 32,
+    "p50_ms": 827.51,
+    "p95_ms": 1274.36,
+    "median_ops_s": 6.77,
+    "bun_cpu_ms_per_op": 141.09,
+    "bun_max_sample_mib": 147.7,
+    "mongo_max_sample_mb": 154
+  }
+]

@@ -1,0 +1,13 @@
+AI mode: fallback only - OPENAI_API_KEY missing
+Connected to MongoDB
+{"nodes":1,"block":3,"mode":"load","version":"8.0.26","primary":0}
+{"layout":"warm","queued":true,"n":1,"width":1,"wall":904.4778999999999,"times":[899.8145999999997],"cpu_us":204000,"callbacks":2,"transactions":2,"conflicts":0,"verified":1}
+{"layout":"warm","queued":false,"n":1,"width":1,"wall":1074.8197,"times":[1074.7702000000008],"cpu_us":62000,"callbacks":2,"transactions":2,"conflicts":0,"verified":1}
+{"layout":"spread","queued":true,"n":8,"width":8,"wall":1372.7950999999994,"times":[1370.326399999998,1370.7898999999998,1369.7200000000012,409.1899000000012,409.0991000000031,399.53359999999884,1371.9278000000013,408.997800000001],"cpu_us":609000,"callbacks":16,"transactions":16,"conflicts":0,"verified":8}
+{"layout":"spread","queued":false,"n":8,"width":8,"wall":1235.680400000001,"times":[1130.5686999999998,1119.5737000000008,1217.2438000000002,1130.3096000000005,1234.398000000001,1234.3732000000018,1235.2760999999991,1234.2740999999987],"cpu_us":453000,"callbacks":16,"transactions":16,"conflicts":0,"verified":8}
+{"layout":"serial","queued":true,"n":8,"width":1,"wall":1634.3638000000028,"times":[135.24589999999807,70.02240000000165,163.65149999999994,812.8162999999986,110.49910000000091,88.9948000000004,71.0554000000011,181.7551999999996],"cpu_us":578000,"callbacks":16,"transactions":16,"conflicts":0,"verified":8}
+{"layout":"serial","queued":false,"n":8,"width":1,"wall":2317.421300000002,"times":[585.7988000000005,388.8638000000028,57.69889999999941,74.81940000000031,89.52970000000278,212.27620000000024,825.166500000003,82.99090000000069],"cpu_us":532000,"callbacks":16,"transactions":16,"conflicts":0,"verified":8}
+{"layout":"hot","queued":true,"n":8,"width":8,"wall":1987.129399999998,"times":[822.6119999999974,892.6971000000012,1264.8437000000013,1084.2814000000035,755.7932999999975,1986.9213000000018,951.7932999999975,999.7410000000018],"cpu_us":359000,"callbacks":16,"transactions":16,"conflicts":0,"verified":8}
+{"layout":"hot","queued":false,"n":8,"width":8,"wall":3610.417400000002,"times":[1433.527900000001,2678.9546999999984,3055.775899999997,1657.3832999999977,1760.694199999998,2787.997800000001,3610.141599999999,1932.181800000002],"cpu_us":750000,"callbacks":68,"transactions":16,"conflicts":52,"verified":8}
+{"complete":true}
+[mongo] disconnected — driver will retry if possible

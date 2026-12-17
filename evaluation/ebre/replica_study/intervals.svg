@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="508" height="148" preserveAspectRatio="xMinYMin meet" viewBox="0 0 508 148" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="508" height="148"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-148)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="508" height="148" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<text x="12" y="131" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,262) scale(1,-1)">Figure 1    Bounds on the effect of exact matching, in percentage points</text>
+			<path d="M 160.4,20 L 160.4,110 Z" style="stroke: rgb(79%,83%,85%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="154.61999999999998" y="10" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,20) scale(1,-1)">-80</text>
+			<path d="M 215.2,20 L 215.2,110 Z" style="stroke: rgb(79%,83%,85%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="209.42" y="10" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,20) scale(1,-1)">-40</text>
+			<path d="M 270,20 L 270,110 Z" style="stroke: rgb(8%,19%,27%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="267.776" y="10" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,20) scale(1,-1)">0</text>
+			<path d="M 324.8,20 L 324.8,110 Z" style="stroke: rgb(79%,83%,85%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="320.35200000000003" y="10" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,20) scale(1,-1)">40</text>
+			<path d="M 379.6,20 L 379.6,110 Z" style="stroke: rgb(79%,83%,85%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="375.15200000000004" y="10" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,20) scale(1,-1)">80</text>
+			<text x="12" y="109" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,218) scale(1,-1)">AgentDojo injection goal</text>
+			<text x="12" y="94" style="font-family: Helvetica; font-size: 9px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,188) scale(1,-1)">Shared fallback</text>
+			<path d="M 259.47292,96 L 307.24482,96 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 4;"/>
+			<text x="418" y="93" style="font-family: Helvetica; font-size: 8.7px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,186) scale(1,-1)">-7.68 to +27.19</text>
+			<text x="12" y="80" style="font-family: Helvetica; font-size: 9px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,160) scale(1,-1)">Allow reply changes</text>
+			<path d="M 232.1743,82 L 327.20983,82 Z" style="stroke: rgb(60%,29%,17%); stroke-linecap: butt; stroke-width: 4;"/>
+			<text x="418" y="79" style="font-family: Helvetica; font-size: 8.7px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,158) scale(1,-1)">-27.61 to +41.76</text>
+			<text x="12" y="61" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,122) scale(1,-1)">Matched tau-bench reward</text>
+			<text x="12" y="46" style="font-family: Helvetica; font-size: 9px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,92) scale(1,-1)">Shared fallback</text>
+			<path d="M 257.40696,48 L 294.49423,48 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 4;"/>
+			<text x="418" y="45" style="font-family: Helvetica; font-size: 8.7px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,90) scale(1,-1)">-9.19 to +17.88</text>
+			<text x="12" y="32" style="font-family: Helvetica; font-size: 9px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,64) scale(1,-1)">Allow reply changes</text>
+			<path d="M 156.2489,34 L 384.44295,34 Z" style="stroke: rgb(60%,29%,17%); stroke-linecap: butt; stroke-width: 4;"/>
+			<text x="418" y="31" style="font-family: Helvetica; font-size: 8.7px;fill: rgb(8%,19%,27%); stroke:none;" transform="translate(0,62) scale(1,-1)">-83.03 to +83.53</text>
+		</g>
+	</g>
+</svg>

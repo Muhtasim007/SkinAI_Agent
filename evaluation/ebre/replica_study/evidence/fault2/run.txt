@@ -1,0 +1,15 @@
+AI mode: fallback only - OPENAI_API_KEY missing
+Connected to MongoDB
+{"nodes":3,"block":0,"mode":"fault","version":"8.0.26","primary":0}
+[mongo] disconnected — driver will retry if possible
+[mongo] reconnected
+{"phase":"before","old":0,"next":1,"election_ms":11501.454600000001}
+{"fault":"before","first":200,"second":200,"replay":true,"copies":3,"callbacks":5,"transactions":4}
+[mongo] disconnected — driver will retry if possible
+[mongo] reconnected
+{"phase":"after","old":1,"next":2,"election_ms":10984.5674}
+{"fault":"after","first":200,"second":200,"replay":true,"copies":3,"callbacks":4,"transactions":4}
+{"waiting":"catalog","status":409,"changes":0}
+{"waiting":"revoked","status":403,"changes":0}
+{"complete":true}
+[mongo] disconnected — driver will retry if possible

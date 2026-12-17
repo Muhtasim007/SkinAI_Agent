@@ -1,0 +1,116 @@
+[
+  {
+    "case": "duplicate",
+    "event": "edit",
+    "immediate": {
+      "states": 52,
+      "edges": 99,
+      "outcomes": 3
+    },
+    "fifo": {
+      "states": 52,
+      "edges": 87,
+      "outcomes": 3
+    },
+    "negative_control": [
+      "enqueue 0",
+      "edit",
+      "stale commit 0"
+    ]
+  },
+  {
+    "case": "duplicate",
+    "event": "revoke",
+    "immediate": {
+      "states": 52,
+      "edges": 99,
+      "outcomes": 3
+    },
+    "fifo": {
+      "states": 52,
+      "edges": 87,
+      "outcomes": 3
+    },
+    "negative_control": [
+      "enqueue 0",
+      "revoke",
+      "stale commit 0"
+    ]
+  },
+  {
+    "case": "competing",
+    "event": "edit",
+    "immediate": {
+      "states": 52,
+      "edges": 99,
+      "outcomes": 3
+    },
+    "fifo": {
+      "states": 52,
+      "edges": 87,
+      "outcomes": 3
+    },
+    "negative_control": [
+      "enqueue 0",
+      "edit",
+      "stale commit 0"
+    ]
+  },
+  {
+    "case": "competing",
+    "event": "revoke",
+    "immediate": {
+      "states": 52,
+      "edges": 99,
+      "outcomes": 3
+    },
+    "fifo": {
+      "states": 52,
+      "edges": 87,
+      "outcomes": 3
+    },
+    "negative_control": [
+      "enqueue 0",
+      "revoke",
+      "stale commit 0"
+    ]
+  },
+  {
+    "case": "independent",
+    "event": "edit",
+    "immediate": {
+      "states": 52,
+      "edges": 97,
+      "outcomes": 4
+    },
+    "fifo": {
+      "states": 52,
+      "edges": 85,
+      "outcomes": 4
+    },
+    "negative_control": [
+      "enqueue 0",
+      "edit",
+      "stale commit 0"
+    ]
+  },
+  {
+    "case": "independent",
+    "event": "revoke",
+    "immediate": {
+      "states": 44,
+      "edges": 92,
+      "outcomes": 2
+    },
+    "fifo": {
+      "states": 44,
+      "edges": 80,
+      "outcomes": 2
+    },
+    "negative_control": [
+      "enqueue 0",
+      "revoke",
+      "stale commit 0"
+    ]
+  }
+]
