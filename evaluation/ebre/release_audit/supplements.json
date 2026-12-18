@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Supplement_S1.zip",
+    "sha256": "62847bd23c0ce12fdf8812193c4d69d8073fcf387e426d911f946e5912d1135e",
+    "entries": 139
+  },
+  {
+    "name": "Supplement_S2.zip",
+    "sha256": "d734a63d0a773a4a6c24de42b81efeee798b825d6d3a51dd7e8bddf36d7724d9",
+    "entries": 71
+  },
+  {
+    "name": "Supplement_S3.zip",
+    "sha256": "8bba6e337c3d6808ff5a02e1927e56245cb62b759a3a70e65d0ac9922851f423",
+    "entries": 85
+  },
+  {
+    "name": "Supplement_S4.zip",
+    "sha256": "ae6fb9dccf31723ba50b09ff00e177174a822a7043e82b993340266eed9225c6",
+    "entries": 313
+  },
+  {
+    "name": "Supplement_S5.zip",
+    "sha256": "e8cafad86363a1312eb64ab4696cc56776904cf72aaaf0b4fbe9212c3f84d405",
+    "entries": 88
+  },
+  {
+    "name": "Supplement_S6.zip",
+    "sha256": "3d656b99c687112de6a2abddedd607be342628bad931f8d4907354a1bbd434e5",
+    "entries": 37
+  },
+  {
+    "name": "Supplement_S7.zip",
+    "sha256": "79a00cc4d84a8441096d64aa1e436395703e1d14ad84070f6d0edba6d2167193",
+    "entries": 63
+  },
+  {
+    "name": "Supplement_S8.zip",
+    "sha256": "dd04360f671135805dd2720190a7d8925449eab8e6bcc457733a7bf293c4ba64",
+    "entries": 99
+  },
+  {
+    "name": "Supplement_S9.zip",
+    "sha256": "bab7a1047f45e1af82b21db18c5c464aa929c626e7d744420dd39b9be4d3d7b9",
+    "entries": 125
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "mode": "full",
+    "states": 25,
+    "transitions": 45,
+    "witnesses": {
+      "refuse": [
+        "atomic commit",
+        "damage tag",
+        "lost reply and restart",
+        "refuse"
+      ],
+      "verified": [
+        "atomic commit",
+        "lost reply and restart",
+        "recover history",
+        "verified"
+      ],
+      "changed": [
+        "atomic commit",
+        "cart edit",
+        "lost reply and restart",
+        "recover history",
+        "changed"
+      ]
+    },
+    "violation": null
+  },
+  {
+    "mode": "forget_durable_fence",
+    "violation": "duplicate write",
+    "trace": [
+      "atomic commit",
+      "lost reply and restart",
+      "duplicate commit"
+    ]
+  },
+  {
+    "mode": "trust_damaged_receipt",
+    "violation": "unauthenticated claim",
+    "trace": [
+      "atomic commit",
+      "damage tag",
+      "ack",
+      "verified"
+    ]
+  },
+  {
+    "mode": "history_is_current",
+    "violation": "stale claim",
+    "trace": [
+      "atomic commit",
+      "cart edit",
+      "ack",
+      "verified"
+    ]
+  }
+]

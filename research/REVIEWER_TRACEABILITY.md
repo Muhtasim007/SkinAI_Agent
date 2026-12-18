@@ -1,5 +1,7 @@
 # Review traceability
 
+For the 18 December snapshot, see [the ten-requirement response and reporting corrections](SUPERVISOR_RESPONSE.md), [claim ledger](CLAIM_TO_EVIDENCE.md) and [implementation, threat and ablation matrix](PROPERTY_AND_THREAT_MATRIX.md). The dated results below concern earlier revisions.
+
 All new paths below are relative to evaluation/ebre/Supplement_S1 unless otherwise stated. R denotes the numbered objections. C denotes clarifications and A the recommended extensions. Baselines and planned checks were recorded before the new comparison.
 
 |Review|Implementation and check|Evidence and measure|

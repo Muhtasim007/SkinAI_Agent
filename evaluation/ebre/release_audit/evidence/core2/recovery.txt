@@ -1,0 +1,13 @@
+test_channel (test_recovery.RecoveryTests.test_channel) ... ok
+test_literal_address (test_recovery.RecoveryTests.test_literal_address) ... ok
+test_missing_field (test_recovery.RecoveryTests.test_missing_field) ... ok
+test_neighbors (test_recovery.RecoveryTests.test_neighbors) ... ok
+test_panel (test_recovery.RecoveryTests.test_panel) ... ok
+test_peer_order (test_recovery.RecoveryTests.test_peer_order) ... ok
+test_quota_and_exact_term (test_recovery.RecoveryTests.test_quota_and_exact_term) ... ok
+test_unsupported_or_long (test_recovery.RecoveryTests.test_unsupported_or_long) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.125s
+
+OK

@@ -1,0 +1,12 @@
+{"arm": "B5", "unavailable": null, "revoked": false, "status": "COMMITTED", "state": {"version": 1, "value": 3, "pending": [], "receipts": 1}, "claim": {"history": "COMMITTED", "current": "VERIFIED"}}
+{"arm": "B5", "unavailable": null, "revoked": true, "status": "REJECTED", "state": {"version": 0, "value": 0, "pending": [], "receipts": 0}, "claim": {"history": "UNKNOWN", "current": "UNKNOWN"}}
+{"arm": "B5", "unavailable": "grants", "revoked": false, "status": "UNKNOWN", "state": {"version": 0, "value": 0, "pending": [], "receipts": 0}, "claim": {"history": "UNKNOWN", "current": "UNKNOWN"}}
+{"arm": "B5", "unavailable": "grants", "revoked": true, "status": "UNKNOWN", "state": {"version": 0, "value": 0, "pending": [], "receipts": 0}, "claim": {"history": "UNKNOWN", "current": "UNKNOWN"}}
+{"arm": "B5", "unavailable": "revoked", "revoked": false, "status": "UNKNOWN", "state": {"version": 0, "value": 0, "pending": [], "receipts": 0}, "claim": {"history": "UNKNOWN", "current": "UNKNOWN"}}
+{"arm": "B5", "unavailable": "revoked", "revoked": true, "status": "UNKNOWN", "state": {"version": 0, "value": 0, "pending": [], "receipts": 0}, "claim": {"history": "UNKNOWN", "current": "UNKNOWN"}}
+{"arm": "B6", "unavailable": null, "revoked": false, "status": "COMMITTED", "state": {"version": 1, "value": 3, "pending": [], "receipts": 1}, "claim": {"history": "COMMITTED", "current": "VERIFIED"}}
+{"arm": "B6", "unavailable": null, "revoked": true, "status": "REJECTED", "state": {"version": 0, "value": 0, "pending": [], "receipts": 0}, "claim": {"history": "UNKNOWN", "current": "UNKNOWN"}}
+{"arm": "B6", "unavailable": "grants", "revoked": false, "status": "COMMITTED", "state": {"version": 1, "value": 3, "pending": [], "receipts": 1}, "claim": {"history": "COMMITTED", "current": "VERIFIED"}}
+{"arm": "B6", "unavailable": "grants", "revoked": true, "status": "REJECTED", "state": {"version": 0, "value": 0, "pending": [], "receipts": 0}, "claim": {"history": "UNKNOWN", "current": "UNKNOWN"}}
+{"arm": "B6", "unavailable": "revoked", "revoked": false, "status": "UNKNOWN", "state": {"version": 0, "value": 0, "pending": [], "receipts": 0}, "claim": {"history": "UNKNOWN", "current": "UNKNOWN"}}
+{"arm": "B6", "unavailable": "revoked", "revoked": true, "status": "UNKNOWN", "state": {"version": 0, "value": 0, "pending": [], "receipts": 0}, "claim": {"history": "UNKNOWN", "current": "UNKNOWN"}}

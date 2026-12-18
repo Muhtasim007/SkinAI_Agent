@@ -1,0 +1,5 @@
+evidence/** -text whitespace=cr-at-eol
+supplements.json -text whitespace=cr-at-eol
+MANUSCRIPT.md text eol=lf
+RESULTS.md text eol=lf
+policy-intervals.svg text eol=lf

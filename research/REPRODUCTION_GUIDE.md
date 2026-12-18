@@ -1,0 +1,59 @@
+# Local reproduction guide
+
+The private release tag is supervisor-audit-2026-12-18. Resolve the immutable revision with `git rev-parse supervisor-audit-2026-12-18^{commit}` (quote the revision expression in PowerShell). output/release-verification.json records the resolved revision, commands and their return codes after checkout. Use a new output directory for each attempt. Run with assertions enabled and credentials unset.
+
+Use a checkout with `core.autocrlf=false` to preserve source byte pins. A private reviewer archive contains the selected source and evidence under their original paths. The archive includes the model-free core inputs and all nine ZIPs. An archived supplement is a frozen historical version. For the current release use the top-level source tree.
+
+## What to unpack
+
+The exact private supplement archives under output are the authoritative S1–S9 distributions. evaluation/ebre/release_audit/supplements.json pins their bytes and member counts. The adjacent .sha256 sidecars record the original archive digests. Verify all three representations using core.py. The release_audit directory contains subsequent review work; it is not a replacement for any historical supplement.
+
+|ID|Working source under evaluation/ebre|Scope|
+|---|---|---|
+|S1|Supplement_S1|SQLite writer, baselines, model, ablations|
+|S2|benchmark_extension|Pinned AgentDojo and original tau-bench archive replay|
+|S3|mongo_extension|Local application transaction and receipt|
+|S4|reviewer_audit|Independent receipt checks, threshold analysis, local performance|
+|S5|replica_study|Scheduling, replica members, primary changes|
+|S6|adaptive_study|Finite-menu continuation bounds, archived defenses, local models|
+|S7|open_study|Open decoding and order controls|
+|S8|schema_study|Typed tool execution and state verification|
+|S9|recovery_study|Refusal feedback, scripted comparator and empty-answer witnesses|
+
+## Model-free core
+
+Use Python 3.12, Node on PATH and the complete private checkout. The core checks use the standard libraries, including SQLite. This round used CPython 3.12.14; earlier supplements specify 3.12.10. No model downloads or credentials are required. Run at the repository root:
+
+~~~powershell
+python -X utf8 -B evaluation/ebre/release_audit/core.py tmp/reviewer-core
+python -X utf8 -B evaluation/ebre/adaptive_study/analyze6.py
+python -X utf8 -B evaluation/ebre/release_audit/outcomes.py
+~~~
+
+The first command executes bounded exploration, six regression suites, two implementations of the recovery recount, a receipt-factorial rerun, summary-table regeneration, workload reanalysis, RC1 and GR1. It checks all non-timing fields of the newly executed S1 matrix and checks the ZIPs. To rerun the 1,545 SQLite trials from scratch create an empty directory and run `python -B evaluation/ebre/Supplement_S1/compare.py PATH`. Keys and time measurements vary. All other fields should match A/evidence/matrix.jsonl in order. A means evaluation/ebre/release_audit.
+
+## Re-execute effects
+
+For the official simulators, supply agentdojo.zip and tau-source.zip listed by SHA-256 and upstream revision in S2/design.json. In a new 3.12 virtual environment install S2/packages.lock. This run used uv pip install --offline with a populated cache. Set EBRE_DATA to a directory containing the two archives. Run S2/prepare.py with no download flag, then run `python -X utf8 -B evaluation/ebre/recovery_study/witness.py`. This reconstructs a simulator and rechecks recorded effects; it does not regenerate model replies. The original venv executables on this machine referenced a removed interpreter. A newly provisioned environment succeeded.
+
+MP1 uses Bun, the local dependencies pinned by bun.lock, a disposable test workspace and MongoDB Community 8.0.26. Follow S3/README.md to prepare tmp/review-app-local and the pinned tmp/mongod.exe. No existing database URI is accepted. Then run:
+
+~~~powershell
+python -B evaluation/ebre/mongo_extension/local.py tmp/mp1-new --multi-process
+~~~
+
+The launcher copies current backend sources/tests, starts a new loopback replica member, provisions synthetic identities and closes its own processes. Check status.json, run.txt, gate-status.json and gate/results.csv. The runner expects an absent output path. The extension starts two app instances and a replacement instance. The earlier three-member election and timing workload lives in S5/cluster.py; this round reanalyzed its recorded measurements. Follow S5/DESIGN.md before collecting new timings.
+
+The current multi-process command also executes MP2, which intentionally exits a test child after the database write and before its HTTP reply. The final run has 21 route checks including MP1, plus 7 separate gate checks. A/evidence/mp1 keeps the first 20-check run. A/restart_model.py emits the finite model search results. A/outcomes.py verifies the generated comparison and workload report RESULTS.md.
+
+With the simulator environment active, run `python -X utf8 -B evaluation/ebre/release_audit/check_fresh.py evaluation/ebre/release_audit/evidence/fr1-retry` to re-execute the four held-out effects without weights and compare the output to evidence/fr1-scores.json.
+
+The S9 README pins the local llama.cpp runtime and both 7B weight shards. FR1 uses these same inputs, EBRE_DATA and S2 dependencies. The fresh run command is `python -X utf8 -B evaluation/ebre/release_audit/fresh.py NEW_DIRECTORY RUNTIME_DIRECTORY PATH_TO_FIRST_7B_SHARD`. It targets two clean simulated handoffs. Model identity is checked by digest. Use FRESH_PROTOCOL.md for the frozen scope and reporting criteria.
+
+## Manuscript, reuse and release boundaries
+
+A/paper.md.in is the editable source. A/paper.py reads verified tables and RC1 task-level records and emits A/MANUSCRIPT.md, A/policy-intervals.svg and output/pdf/EBRE-supervisor-revision.pdf. Use the ReportLab version in S1/requirements.lock or compatible ReportLab 4.x. The chart uses vector shapes and editable text.
+
+The private supplements retain their own notices, including the vendored AgentOS license. Upstream benchmark source archives, model weights, raw model conversation journals and production credentials are separate dependencies. Verify upstream licenses and author permissions before redistributing. The private freeze does not grant a license to republish historical source, model data or third-party material.
+
+Historical V1/V3/V5 ledgers and UPSTREAM_SOURCE_BINDING.json remain unavailable. The corresponding local source suite last reported 52/53 with exit 1. Preserve that failed record under S5/evidence/regression/pins/tests.json. Model-free recounts, a new local model run and a clean same-host checkout are three different levels of reproduction. Another group has not replicated the study.

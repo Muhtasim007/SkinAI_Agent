@@ -1,0 +1,4 @@
+True True 8 0 0
+False True 8 2 1
+True False 8 0 2
+False False 8 2 4

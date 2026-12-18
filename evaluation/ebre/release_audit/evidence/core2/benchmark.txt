@@ -1,0 +1,5 @@
+Frozen inputs, audit records, archive inventory and finite check passed
+tau {'address_only': 1710, 'other_text': 5, 'other_json': 1}
+Checked restricted 96-record subgroup
+Confirmed joint endpoint and four adverse transitions
+Regenerated 9 CSV tables and diagnostics from five row files
