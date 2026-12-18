@@ -1,5 +1,7 @@
 # Audit against the ten supervisor requirements
 
+The pipeline follow-up starts from the private supervisor-audit-2026-12-18 release. For items 04, 05 and 09, the updated response distinguishes full execution of two official AgentDojo defenses, archived tau-bench loop replay and two local model sizes from a complete external enforcement comparison or third-party replication. The original intake table below remains historical.
+
 Baseline checkout 144cb74, clean at intake. The historical summaries, nine study directories, current cart writer, archived benchmark records and cumulative recovery manuscript were inspected before selecting new work. The companion response gives the final dispositions. Prior dated audits describe their own versions.
 
 |ID / concern|Existing implementation, tests and records under evaluation/ebre/|Gap at intake and criterion for closure|Intake assessment|

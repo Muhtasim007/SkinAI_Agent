@@ -1,6 +1,10 @@
 # Local reproduction guide
 
-The private release tag is supervisor-audit-2026-12-18. Resolve the immutable revision with `git rev-parse supervisor-audit-2026-12-18^{commit}` (quote the revision expression in PowerShell). output/release-verification.json records the resolved revision, commands and their return codes after checkout. Use a new output directory for each attempt. Run with assertions enabled and credentials unset.
+The current private release tag is pipeline-audit-2026-12-18. Resolve the revision with `git rev-parse 'pipeline-audit-2026-12-18^{commit}'`. The earlier supervisor-audit-2026-12-18 release retains its original report. The updated output/pipeline-verification.json records the checkout revision, commands and exit codes. Use a new output directory for each attempt. Run with assertions enabled and credentials unset.
+
+## Start here for the new comparison
+
+The private release is output/SkinAgent-pipeline-review.zip with its adjacent SHA-256 file. Extract into a fresh directory. Run `python -X utf8 -B evaluation/ebre/pipeline_study/review.py tmp/review` at the extracted root or in a clean checkout. The script checks the FP1 generation pins, historical supplement digests, core regressions, paired bounds, TA1 conversation results and FP1 decision records. With the two pinned source archives, add `--sources SOURCES --simulator SIMULATOR_PYTHON` using a fresh output path. For exact inputs, offline setup, complete rerun and an external replication record see [the pipeline study](../evaluation/ebre/pipeline_study/README.md).
 
 Use a checkout with `core.autocrlf=false` to preserve source byte pins. A private reviewer archive contains the selected source and evidence under their original paths. The archive includes the model-free core inputs and all nine ZIPs. An archived supplement is a frozen historical version. For the current release use the top-level source tree.
 

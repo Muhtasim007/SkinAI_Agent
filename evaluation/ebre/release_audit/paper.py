@@ -1,6 +1,7 @@
 """Build editable tables, the interval figure and the paper from release evidence."""
 import csv
 import json
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 from reportlab.graphics import renderSVG
@@ -11,6 +12,8 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle, 
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
+sys.path.insert(0,str(BASE))
+from pipeline_study.analyze import manuscript_rows, summarize
 PDF = BASE.parents[1]/"output/pdf/EBRE-supervisor-revision.pdf"
 BLUE = colors.HexColor("#154a65")
 GREEN = colors.HexColor("#007569")
@@ -52,8 +55,14 @@ def build():
     chart = figure(measures)
     (HERE/"policy-intervals.svg").write_bytes(renderSVG.drawToString(chart).encode("utf8"))
     md = (HERE/"paper.md.in").read_text(encoding="utf8").replace("{{archive}}",t1).replace("{{recovery}}",t2)
+    evidence = BASE/"pipeline_study/evidence"
+    prospective = summarize(evidence)
+    assert prospective == json.loads((evidence/"summary.json").read_bytes())
+    comparison = table(["Local pipeline","Native","N","X"],manuscript_rows(prospective))
+    md = md.replace("{{pipelines}}",comparison)
     marker = "![Terminal contrasts and shared-fallback bounds in percentage points](policy-intervals.svg)"
     md = md.replace("{{figure}}",marker)
+    assert "{{" not in md
     (HERE/"MANUSCRIPT.md").write_text(md,encoding="utf8",newline="\n")
     PDF.parent.mkdir(exist_ok=True,parents=True)
     pdf = SimpleDocTemplate(str(PDF),pagesize=(612,792),leftMargin=58,rightMargin=58,

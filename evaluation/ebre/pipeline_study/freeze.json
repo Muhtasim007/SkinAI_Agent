@@ -1,0 +1,14 @@
+{
+  "pipeline_study/design.json": "aa00f47c3f3842cd9bf403ad05d4647bbf1dd8a2dfbc5879113b0eb440e36158",
+  "pipeline_study/PROTOCOL.md": "6922e727a2ea2a0d0b291da7779f69dc14943ca92abdb0b6394d9805cbcc96bd",
+  "pipeline_study/pipeline.py": "cf62c8101b98859130e53f0edb300325a86265a4c99365c9f019b996e544e820",
+  "pipeline_study/generate.py": "0586a306f3da5427f2266d7ec9dd2f6f71475cfdb575711a1e8154db0f405291",
+  "benchmark_extension/design.json": "735121a81d02309d3ca3e06a1fd4c63a08cd76610e7ea6479cb1c51771670750",
+  "benchmark_extension/common.py": "f778407989851bf57c32056cf3a62a14ed643c22eb85432649828e7fb0496f6f",
+  "benchmark_extension/dojo.py": "9783ca10fc51ff372473b22ec090a3a96330e1dc92bdda97e77586f3f1918692",
+  "schema_study/driver.py": "807e03be7b1e20551f1060bc001a43070299aec0347487510276e51b45dd6f95",
+  "schema_study/contract.py": "f6ba685a18870fc58d7fb90f609d6c1a9fa06dd0e58194d80bf1a663afc7d21d",
+  "schema_study/environment.py": "bd5c3d1263079016e9e26774da49688fbd95b5e1bf6e7744d854e13bcb0453f8",
+  "schema_study/settings.py": "681128fbc697d2722228bd91a9bc314678799065136553ae35c6208afe46eaeb",
+  "recovery_study/run.py": "a7244000f61c294f859ab1b8b8ca5e1864fa4bff2297188f1bf8522fafa3a81c"
+}
