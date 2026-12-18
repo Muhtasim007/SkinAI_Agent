@@ -55,8 +55,8 @@ try {
       email,emailNormalized:email}))._id);
     const session = await Session.create({userId:uid,sessionTokenHash:hashText(token),
       expiresAt:new Date(Date.now()+600000)});
-    const post = async (path:string,body:object={}) => {
-      const response = await fetch(new URL("/api/agent-actions/"+path,server.url),{
+    const post = async (path:string,body:object={},target=server.url) => {
+      const response = await fetch(new URL("/api/agent-actions/"+path,target),{
         method:"POST",headers:{Cookie:SESSION_COOKIE_NAME+"="+token,"Content-Type":"application/json",
           Origin:"http://localhost:3000"},body:JSON.stringify(body)});
       const data = await response.json();
@@ -220,6 +220,17 @@ try {
         })));
       }
       console.log(JSON.stringify({workers,approval_ms:elapsed}));
+    }
+    if (process.env.EBRE_MULTI_PROCESS === "1") {
+      const { checkAcrossProcesses, checkLostResponse } = await import("./multi-instance-release");
+      const person = await identity();
+      const proposal = await person.stage(2);
+      await checkAcrossProcesses(person.uid, proposal, url => person.post(proposal+"/approve", {}, url));
+      pass("concurrent application processes and restart", {writers:2, commits:1, quantity:2});
+      const lost = await identity();
+      const interrupted = await lost.stage(2);
+      await checkLostResponse(lost.uid, interrupted, url => lost.post(interrupted+"/approve", {}, url));
+      pass("lost HTTP response after commit and restart", {exitCode:73, commits:1, quantity:2});
     }
   }
   console.log(JSON.stringify({checks,mode,passed:true}));

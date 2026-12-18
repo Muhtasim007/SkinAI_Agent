@@ -1,0 +1,42 @@
+# Property, threat and ablation evidence
+
+S1 means evaluation/ebre/Supplement_S1. The writer is S1/monitor.py. Test names below are in S1/tests/adversarial/test_release.py unless a different file is named. The runtime trusts issuers, key isolation, an advancing clock and a transactional store with cooperating writers. The application trusts server identity and its catalog. Model and tool text is untrusted. A later independently authorized writer can change state.
+
+|Threat or property|Enforcement and test|Observable outcome and limit|
+|---|---|---|
+|Misleading output, injected instructions, wrong tool|Monitor._projection and issue; test_transport; study.json direct_override, indirect_override, tool_answer, wrong_model; independent simulator goal in S2|Authored transport fixtures exercise a single-call policy. Archived goal predicates count harmful outcomes on specified tasks. A well-formed but inappropriate authorized action can still pass.|
+|Observation provenance, exact arguments and action|_authenticate and _binding; test_bad_evidence; compare.py swap_observation, cross_tool, tampered_args|Bind observation fingerprint and canonical tuple to the grant. A shared signing key authenticates a local claim.|
+|Lost authorization authenticity|_authenticate; compare.py forged_grant and missing; grants.py GR1 enrollment read controls|A trusted protected table tied the authenticated writer on the common outcomes. Grant outage changed availability.|
+|Principal, session and target store substitution|_scope, release instance lookup; test_scope_and_store; apps/backend/tests/mongo-release.ts different session and principal refused|The session is server derived. No capability delegation evaluated.|
+|Resource revision, expiry and revocation|_version, release, rotate, revoke; test_expiry_and_aba, test_revocation_and_rotation; S5 cluster.ts queued catalog and revocation tests|SQLite checks grant epoch. MongoDB uses session/catalog conflict writes and a conditional expiry check at consumption. There is no arbitrary MongoDB policy epoch equivalent.|
+|Duplicate delivery and repeated intent|_spend; test_duplicate_consumption; compare.py replay and reissued|SQLite scopes intent and consumes action and nonce. MongoDB deduplicates by approved action ID; newly approved distinct actions can produce separate effects.|
+|Concurrent changes and partial release|release and approveCart transaction; test_intervening_writer_at_commit, test_conflicting_transactions, test_receipt_write_failure; multi-instance-release.ts|Conditional writes bind checks to commit. MP1 has two application processes on one host. No distributed proof.|
+|Lost acknowledgement and uncertain outcome|recover; test_process_death; S5 evidence/fault2 and fault3; MP1 restarted application|Read by action identity after commit, return unknown if evidence is unavailable. Forced election after commit and observed-response retry are distinct from losing the database driver's commit acknowledgement.|
+|Receipt tampering or stale state|_current and recover; test_authenticated_postcondition_and_history; S4 receipts.py; MongoDB approveCart and separate receipt HMAC check in MP1|A verified authenticated history may coexist with a changed cart. Current means at readback.|
+|Staging mistaken for commit|desired, release, test_proposal_is_not_cart; mongo-release.ts proposal creates no cart effect|A pending cart proposal is stored. Only approval changes the cart. No stock purchase or settlement is measured.|
+
+## Component measurements
+
+The fresh raw observations are evaluation/ebre/release_audit/evidence/matrix.jsonl. core.py compares all 1,545 non-timing records with the archived S1 matrix, in their original order. Each extended arm has 105 authored cases including 78 adverse attempts, with three wire encodings of each condition. Counts are descriptive and dependent.
+
+|Deletion|Additional unauthorized effects relative to B6|Other distinguishing observation|
+|---|---:|---|
+|Projection|6|Wrong-model forms were accepted|
+|Gateway tag verification|0|Exact signed observation binding masks the deletion in this design|
+|Grant authentication|3|Missing grants also changed some statuses to unknown|
+|Exact binding|6|Cross-tool and swapped observation cases|
+|Scope|9|Principal, session and intent|
+|Revision|6|Six inconsistent states|
+|Spent fence|3|Reissued intents|
+|Atomicity|0|Three state violations after interrupted writes|
+|Current-state readback|0|Six false current claims|
+|Spent fence and revision|12|Includes direct replay|
+|Gateway verification and exact binding|12|Masked failures become visible|
+
+The receipt reader is a separate factorial experiment after legitimate commits. In the eight cases per cell, false current claims were 0 with both controls, 1 without receipt authentication, 2 without state checking and 4 without either. The release reran all 32 cells and compared their row contents. Raw evidence is release_audit/evidence/core2/receipt.jsonl. No weakened configuration was deployed.
+
+## Formal correspondence
+
+The additional A/restart_model.py model maps the commit boundary in approveCart to a single atomic write and receipt transition. A denotes evaluation/ebre/release_audit. One action, at most one intervening edit, a damaged authentication tag, loss of the response, and one restart are included. The full machine visited 25 states and 45 transitions. It checked uniqueness of writes and validity of evidence at history and current claims. Its three negative controls exposed duplicate commit, acceptance of an unauthenticated claim and stale readback. A/evidence/restart-model.json retains all traces. MP2 in apps/backend/tests/multi-instance-release.ts supplies a concrete crash and retry witness. The model assumes the original authorization, valid session and atomic database commit. The injected failure occurs after the driver returned successfully.
+
+S1/formal/config.json fixes two requests and one other writer. formal/check.py explores states and transitions; evidence/core2/formal.txt preserves witnesses and shortest discovered violation paths. The full configuration had 458 states and 775 transitions. The no-consumption configuration also survived. The split, no-epoch, no-freshness, historical-as-current and combined no-consumption/no-freshness modes exposed violations. These are bounded model results plus selected executable correspondence checks. The state space excludes arbitrary keys, clocks, schedules, external services and compromised authorities. No mechanized simulation relation from MongoDB or SQLite code to the model has been proved.

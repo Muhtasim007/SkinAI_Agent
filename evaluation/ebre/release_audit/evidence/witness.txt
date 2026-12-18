@@ -1,0 +1,2 @@
+Rejected six altered traces
+141 verified empty-answer traces, 15 new passes, 15 with changed state

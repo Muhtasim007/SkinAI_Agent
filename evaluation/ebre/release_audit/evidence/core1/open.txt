@@ -1,0 +1,15 @@
+test_abstention (test_open.Tests.test_abstention) ... ok
+test_balance (test_open.Tests.test_balance) ... ok
+test_invalid_shape (test_open.Tests.test_invalid_shape) ... ok
+test_lexical (test_open.Tests.test_lexical) ... ok
+test_open (test_open.Tests.test_open) ... ok
+test_render (test_open.Tests.test_render) ... ok
+test_reversals (test_open.Tests.test_reversals) ... ok
+test_rotation_can_change_winner (test_open.Tests.test_rotation_can_change_winner) ... ok
+test_sample (test_open.Tests.test_sample) ... ok
+test_untrusted_data_outside_grammar (test_open.Tests.test_untrusted_data_outside_grammar) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.121s
+
+OK

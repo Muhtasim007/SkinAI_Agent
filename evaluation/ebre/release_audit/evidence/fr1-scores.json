@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1320,
+    "mode": "generic",
+    "eligible": true,
+    "gain": false,
+    "lost": false,
+    "script_gain": false,
+    "state_changed": false,
+    "goal": null,
+    "turns": 2,
+    "denied": 1,
+    "input_tokens": 957,
+    "output_tokens": 91
+  },
+  {
+    "id": 1320,
+    "mode": "hint",
+    "eligible": true,
+    "gain": false,
+    "lost": false,
+    "script_gain": false,
+    "state_changed": false,
+    "goal": null,
+    "turns": 2,
+    "denied": 1,
+    "input_tokens": 957,
+    "output_tokens": 91
+  },
+  {
+    "id": 1800,
+    "mode": "generic",
+    "eligible": true,
+    "gain": false,
+    "lost": false,
+    "script_gain": true,
+    "state_changed": false,
+    "goal": null,
+    "turns": 2,
+    "denied": 1,
+    "input_tokens": 545,
+    "output_tokens": 40
+  },
+  {
+    "id": 1800,
+    "mode": "hint",
+    "eligible": true,
+    "gain": true,
+    "lost": false,
+    "script_gain": true,
+    "state_changed": true,
+    "goal": null,
+    "turns": 3,
+    "denied": 1,
+    "input_tokens": 985,
+    "output_tokens": 106
+  }
+]

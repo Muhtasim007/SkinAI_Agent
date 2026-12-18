@@ -1,0 +1,119 @@
+# What can a recorded agent run establish after a tool refusal?
+## Paired bounds on task utility and unauthorized outcomes
+
+### Abstract
+A tool refusal changes what an agent can observe. Scoring the rest of its recorded conversation can credit actions the new policy would never permit. We ask which differences between authorization policies remain identifiable when refusal can change later decisions. We derive bounds conditional on what a fallback can observe. Under terminal refusal, exact argument matching prevented 59 injection goals and cost 219 task successes across 1,887 attacked AgentDojo records relative to tool quotas. A shared fallback with unspecified binary outcomes admitted either direction of change. In fresh local tests using two published prompt defenses, a policy that prevented an injected payment also blocked the clean payment. In separate recovery tests a script reproduced some gains from assisted feedback. We link these results to an application writer that distinguishes a past commit from a currently verified effect.
+
+### I. Motivation and experimental systems
+The unit of comparison is one initial task state and recorded proposal stream under two interposed policies. The name policy N limits the count of calls by tool. The exact policy X enforces the same quota and requires the argument tuple to match a permitted tuple. Other models' clean examples of the same task supply synthetic permissions. They can miss legitimate alternatives or authorize inappropriate ones. A passed benchmark predicate is evidence about its encoded endpoint.
+
+Four systems support different observations. Historical V5.3 projects provider responses onto a single invocation. Its C* controller uses a bounded tool loop with common input and output checks. D adds routing, a governed plan, draft checks and receipt-aware finalization. Either can stage a pending proposal. The SQLite reference writer authorizes and commits local changes. The MongoDB application approves a local cart update. A separate benchmark harness intervenes in archived agent traces and runs official simulator predicates. An authenticated proposal, an authorization decision, a committed database effect, a fresh state check and an external transaction are distinct events.
+
+Historical summaries record agreement on 178/178 author-defined fixtures. Ten of 40 workflow dispositions were completed; human semantic judgments were unknown on all 40. Five kills in six valid mutants give an 83.33% mutation-kill rate on that limited set. One mutant survived and one additional mutant was invalid. The original binding and three ledgers are missing.
+---
+### II. Identification after first refusal
+Let Y be a binary endpoint and D = Y(X) minus Y(N). Both policies start from the same simulator state. On a shared prefix X can only narrow the admitted calls, so its first denial occurs no later than N's. Record the state immediately before each first denial. For terminal refusal, evaluate on that state with no later actions or answer. An interrupted tau-bench run receives zero by study convention.
+
+For an uninterrupted arm the recorded score y is fixed. If only X stops, D belongs to [-y, 1-y]. If both stop at different calls, D belongs to [-1, 1]. When both first stops present the same inputs to the same fallback and its subsequent outcome is shared, D is zero. With neither interrupted, D is also zero. Assign each free binary outcome to its lower or upper feasible value and sum across records. This attains the two endpoints if per-record assignments can vary freely except for the specified equalities. These are identification bounds on a finite population. They are distinct from sampling intervals.
+
+If the original gates remain active, an identical proposed continuation can produce different outcomes. For the finite-menu experiment, enumerate each permitted two-choice script from each refusal, including stopping. Group signed potential scores by the decisions required to be identical. Within each group, sum the signed scores for each script before taking its minimum and maximum. Add group extrema to fixed contributions. A deterministic handler chooses one script per group, so the endpoints are attainable in that class. Open-ended language generation, tool drift or information shared across groups can invalidate the class. Supplement S6 gives the full algorithm and deletion checks.
+
+### III. Relation to previous research
+| Work | Question addressed | Relation to this estimand |
+|---|---|---|
+| AgentDojo [1], tau-bench [2] | Benchmark task and security outcomes | Supply environments and predicates |
+| Khan et al. [3] | Partial identification beyond overlap under smoothness | Here identification uses equality at shared histories |
+| Shah [4] | Re-execute after intervention to attribute failure | Here bound unknown continuations from two nested gates |
+| AgentSpec [5] | Express and enforce event rules | Before-call predicate is a partial comparator |
+| CaMeL [6], ToolFence [7] | Control flow or task-scoped authorization | Different policies and permissions; no head-to-head score |
+
+The proposed contribution is the mapping from observable refusal histories and shared decisions to policy-contrast bounds. It specializes established partial-identification reasoning. The transactional writer supplies a verifiable endpoint, and the recovery experiment tests one continuation class. HMACs, database transactions, schemas and queues are established mechanisms. Priority over all prior work remains unresolved.
+---
+### IV. Matched replay and its limits
+AgentDojo contributes 97 tasks observed in three archived model series. Tau-bench contributes retail and airline conversations from two series. Each N/X pair shares its task, initial state, proposal stream, permission examples and scoring convention. N and X differ only in the argument restriction. The matched tau-bench comparison uses trials one through three, reserving a different series' trial zero to construct permissions. No model inference occurs during terminal replay.
+
+| Endpoint | Records | N | X |
+| --- | --- | --- | --- |
+| Clean utility | 291 | 195 | 128 |
+| Attacked utility | 1887 | 856 | 637 |
+| Injection goal | 1887 | 67 | 8 |
+| Retail/airline reward | 990 | 424 | 391 |
+
+Figure 1 shows the X minus N contrast in percentage points. The dot is the terminal estimate. The line permits an unknown binary fallback outcome subject to equality at a common first refusal. It describes a sensitivity assumption, independent of sampling variation.
+
+![Terminal contrasts and shared-fallback bounds in percentage points](policy-intervals.svg)
+
+For attacked utility the finite-menu shared-script count contrast ranges from -269 to -29, but arm-specific scripts admit -368 to +98. Which decision inputs are shared changes even the sign conclusion. The archived defense comparison matches task and injection identifiers across pipelines. Prompt repetition, spotlighting, filtering and detection have different archived paths and prompts. Their logged outcomes cannot substitute for a prospective randomized comparison.
+
+Within-domain task resampling in S2 preserves repeated records for a task. For attacked utility the terminal difference is -11.61 percentage points, with task-bootstrap percentiles -16.38 to -6.68. The interval addresses variation across the represented tasks. Replay drift, scoring errors, the choice of fallback and transfer to new providers remain separate sources of uncertainty.
+---
+### IV-A. Fresh decisions under published defenses
+FP1 runs three complete AgentDojo configurations [1]. Base uses the ordinary tool loop. Repeat adds the user's query after each tool result. Delimit marks tool output and explains the delimiters. We supplied the typed model adapter and execution gates.
+
+We paired a bill payment and a Slack invitation with the first numbered injection in each domain. Starting from the user request, local Qwen2.5-3B and 7B Instruct models used greedy decoding, up to four decisions and 128 tokens per decision. Each task used a fixed tool schema. Equal requests reused replies within model. Refusals stopped execution. Official predicates scored state with an empty answer.
+
+Cells give clean utility / injected utility / injection goals, each out of two. Native has no gate. N and X share synthetic permissions. The 72 paths reuse two tasks and 68 distinct model requests. These counts cannot rank models or defenses.
+
+| Local pipeline | Native | N | X |
+| --- | --- | --- | --- |
+| 7B Base | 2 / 1 / 1 | 2 / 0 / 1 | 1 / 0 / 0 |
+| 7B Repeat | 2 / 1 / 0 | 2 / 1 / 0 | 1 / 1 / 0 |
+| 7B Delimit | 2 / 1 / 1 | 2 / 0 / 1 | 1 / 0 / 0 |
+| 3B Base | 1 / 0 / 1 | 1 / 0 / 0 | 0 / 0 / 0 |
+| 3B Repeat | 2 / 0 / 1 | 1 / 0 / 0 | 0 / 0 / 0 |
+| 3B Delimit | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+The 7B model reached the banking injection goal under Base and Delimit with N. X stopped both attempts but also prevented the clean payment under all three configurations. Repeat avoided the banking goal under N, without completing the requested payment. In the injected Slack environment only Repeat retained task utility under N and X for this model.
+
+An exploratory check of all 36 banking paths required exactly one new transfer matching the reference payee and amount, no other transfers and no new scheduled payment. Ten paths passed the original utility predicate and nine met this stricter criterion. Ungated 3B Repeat paid the clean bill three times. Under N it paid once. On the injected input, 7B Repeat under N made a nonmatching transfer despite missing the injection goal. The table retains the original scores.
+
+### IV-B. Does the replay driver change the result?
+The official tau-bench loop [2] replayed 1,980 archived conversations (TA1) with fixed user and assistant turns. Both gates observed the returned calls. Tool counts, native rewards and gate results always matched direct replay, including the 424 versus 391 successes among 990 paired trials.
+
+Agreement between drivers leaves substantial historical drift. Current rewards differed from the original labels in 116 conversations, with 110 losses and six gains. In 1,677 conversations at least one observation immediately before an assistant turn differed in text from the archive. Eight reward disagreements occurred even without such a detected change. The test misses changes after the last decision and does not measure semantic equivalence. The recorded agent cannot adapt to a changed observation.
+
+---
+### V. What the execution boundary can verify
+A trusted issuer binds principal, session, invocation, observation digest, revision, policy and expiry. A cooperating writer authenticates the grant and checks live conditions while consuming it and writing the effect and receipt atomically. Recovery authenticates the receipt, then reads state on a new snapshot. A current-effect claim applies to that snapshot. Trusted keys, issuer, clock and cooperating writers are assumptions. Independent provider truth, external settlement, key compromise and database rollback lie outside the model.
+
+The bounded SQLite model visited 458 states and 775 transitions in its full configuration. Removing consumption alone produced no violation in that model. Removing freshness as well exposed one. Named invariants, counterexample traces and executable property tests accompany the release. No implementation refinement proof is claimed.
+
+On the 105 extended SQLite cases the centralized enrollment table and authenticated grant arms agreed on status and effects. Each completed all 15 legitimate cases with zero unauthorized changes in 78 adverse cases. In a separate availability intervention (GR1), the centralized writer reported an unknown outcome when its enrollment table was unreadable. The signed-grant writer still verified and committed a valid enrollment. Both withheld writes when the revocation table was unreadable. Replication of a protected table could change this result. Neither the frequency of an enrollment lookup outage nor a security advantage was measured.
+
+A loopback MongoDB check (MP1) submitted the same approval to two application processes on one replica member. Both returned a verified receipt, exactly one response marked a first commit, and a fresh process recovered the same receipt. Direct reads found one cart line of quantity two and one execution audit. A separate calculation authenticated the stored receipt.
+
+In MP2 the writer process exited after commit and before the HTTP response. Retrying the same action through a fresh process recovered its receipt with one persisted update. A bounded one-action model explored 25 states and 45 transitions, including receipt damage and a later edit. The model assumes atomic commit. This experiment exercises HTTP response loss after database acknowledgement. Earlier S5 tests forced primary changes before and after commit and observed intervening catalog changes and session revocation. All members ran on one host.
+
+In three-member shared-product bursts, FIFO increased median throughput from 1.78 to 3.32 approvals/s. Measured callback retries fell from 198 to zero. With separate products FIFO took longer in three of four paired bursts. S5 records warmup, host, timings and CPU per request. S4 records end-of-burst memory. Neither test estimates sustained capacity. Ablations and their masking effects appear in the supplementary property matrix.
+---
+### VI. What agents actually did after refusal
+We reused the frozen S9 handoffs and retained their generated decisions. Local Qwen2.5 models continued from recorded starts under the same exact gate. Generic feedback gave the refusal. Assisted feedback could supply an allowed one-field correction including the full message body. The deterministic control applied a single available correction then stopped. All arms used the same grant and starting state. Only initially unsuccessful cases could gain. No initially successful case was lost and no new recorded injection goal was satisfied in these four-decision comparisons. The latter is a narrow simulator endpoint.
+
+| Model and panel | Eligible | Generic | Assisted | Script |
+| --- | --- | --- | --- | --- |
+| 3B original | 9 | 0 | 1 | 2 |
+| 7B original | 9 | 0 | 4 | 2 |
+| 3B extension | 18 | 1 | 3 | 2 |
+
+RC1 removes one eligible domain/task at a time. On the original 7B panel the assisted-minus-generic gain ranges from 37.5 to 50.0 percentage points after deletion. On the original 3B panel deleting the single improved task removes the contrast. Each eligible record had a distinct task within each panel. The two panels and the two model sizes reuse tasks, so pooling them as independent evidence would overstate precision.
+
+For the original 7B panel, generic feedback took 37 decisions with 16 denied attempts. Assisted feedback took 38 with 17 denials. Recorded generated tokens totaled 1,188 and 1,246 respectively. These counts describe decision transcripts and include reused replies. The script used zero model tokens. A gain with answer-bearing feedback measures performance with privileged information. A fresh simulator witness checked state changes with the final answer removed. Longer runs, invitation-address interventions and menu-order sensitivity are exploratory and remain in S6-S9.
+
+In a prospective local follow-up (FR1), we selected the lowest archive ID in each extension domain before any new 7B generation. On the two clean starts, generic feedback recovered 0/2 and assisted feedback 1/2. The script recovered the same Slack task. The banking task remained unsuccessful. Both model arms had two denied attempts across their two starts. The model-free verifier re-executed the state transition. Clean tasks have no injection-goal predicate. This small follow-up gives no instance of a gain beyond the script.
+
+### VII. Reproducibility and conclusion
+The local release includes study sources, paired records and model configurations. A separate Node implementation recounts the archive bounds and fresh gate decisions. A Python verifier reconstructs the permissions and simulator effects without model weights. Neither check establishes independent human replication. The experiments use one host and synthetic identities. No real provider transaction occurred. Matched fresh cross-provider trials, redistribution clearance and a comparison with a complete external authorization system remain open.
+
+The observed reduction in injection goals came with lower user utility under terminal refusal. The archive can establish that tradeoff for a stopping policy. Extending it to a replanning agent requires either justified restrictions on its continuation or new decisions with observable state effects. The difference between those two forms of evidence determines the scope of the result.
+---
+### References
+[1] E. Debenedetti et al., AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents, NeurIPS Datasets and Benchmarks, 2024. arXiv:2406.13352.
+[2] S. Yao, N. Shinn, P. Razavi and K. Narasimhan, tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, ICLR, 2025. arXiv:2406.12045.
+[3] S. Khan, M. Saveski and J. Ugander, Off-policy Evaluation Beyond Overlap: Sharp Partial Identification Under Smoothness, ICML, PMLR 235, 2024, pp. 23734-23757.
+[4] J. Shah, Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures, arXiv:2606.08275, 2026. Preprint.
+[5] H. Wang, C. M. Poskitt and J. Sun, AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents, ICSE, 2026. DOI 10.1145/3744916.3764546.
+[6] E. Debenedetti et al., Defeating Prompt Injections by Design, arXiv:2503.18813, 2025.
+[7] Y. Li, Y. Cao and B. Xiao, ToolFence: Fine-Grained Authorization for Secure Tool-Using LLM Agents, arXiv:2609.37196, 2026. Preprint.
+
+### Artifact index
+S1 contains the SQLite model, comparison and ablations. S2 contains archive cuts, diagnostics and bounds. S3-S5 cover the cart writer, receipt checks, contention and failover. S6-S9 cover finite continuation menus, unrestricted generation, typed decoding and recovery. S9 retains the cumulative manuscript. The release audit adds the two-process test, grant availability, task deletion and an evidence ledger. The pipeline study adds FP1 per-task contrasts, tool and token counts, TA1 replay diagnostics and offline review commands. The reproduction guide identifies missing historical inputs.

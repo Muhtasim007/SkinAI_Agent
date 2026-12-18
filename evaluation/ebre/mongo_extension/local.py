@@ -3,7 +3,7 @@ import os, sys, secrets, subprocess, socket, tempfile, time, shutil, json
 from pathlib import Path
 root=Path(__file__).resolve().parents[3]
 app=root/"tmp/review-app-local/apps/backend"
-def run(dest, standalone):
+def run(dest, standalone, multi_process=False):
     dest.mkdir(exist_ok=False,parents=True)
     for d in (app,app.parent,app/"apps/backend"):
         if (d/".env").exists() or (d/".env.local").exists():
@@ -21,6 +21,10 @@ def run(dest, standalone):
     env.update(NODE_ENV="test",OPENAI_API_KEY="",CART_RELEASE_KEY=secrets.token_hex(32),
        EBRE_PORT=port,EBRE_MODE="standalone" if standalone else "replica",
        MONGO_DB_NAME="ebre_"+secrets.token_hex(8))
+    if multi_process:
+        if standalone:
+            raise ValueError("Multiple application instances require replica mode")
+        env["EBRE_MULTI_PROCESS"]="1"
     with tempfile.TemporaryDirectory(dir=root/"tmp") as work:
         cmd=[str(root/"tmp/mongod.exe"),"--bind_ip","127.0.0.1","--port",port,"--dbpath",work,
              "--logpath",str(Path(work)/"mongo.log"),"--wiredTigerCacheSizeGB","0.25","--setParameter","diagnosticDataCollectionEnabled=false"]
@@ -56,4 +60,4 @@ def run(dest, standalone):
             if not (dest/"status.json").exists() and (Path(work)/"mongo.log").exists():
                 (dest/"error.txt").write_text((Path(work)/"mongo.log").read_text()[-1300:])
 if __name__=="__main__":
-    run(Path(sys.argv[1]).resolve(),"--standalone" in sys.argv)
+    run(Path(sys.argv[1]).resolve(),"--standalone" in sys.argv,"--multi-process" in sys.argv)

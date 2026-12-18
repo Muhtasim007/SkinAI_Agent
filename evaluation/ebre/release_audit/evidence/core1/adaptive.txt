@@ -1,0 +1,14 @@
+test_dedup (test_adaptive.Checks.test_dedup) ... ok
+test_finite_extrema (test_adaptive.Checks.test_finite_extrema) ... ok
+test_handler (test_adaptive.Checks.test_handler) ... ok
+test_nested (test_adaptive.Checks.test_nested) ... ok
+test_second_try (test_adaptive.Checks.test_second_try) ... ok
+test_separators (test_adaptive.Checks.test_separators) ... ok
+test_shared_denial (test_adaptive.Checks.test_shared_denial) ... ok
+test_subsequence (test_adaptive.Checks.test_subsequence) ... ok
+test_threshold (test_adaptive.Checks.test_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.308s
+
+OK
