@@ -1,5 +1,7 @@
 # Remaining research gaps
 
+The FP2 follow-up adds the two cached Qwen sizes absent from FP1. All four sizes share a family and the same two task clusters. Full external authorization implementations remain unavailable in the inspected local vendor tree. The new source is evaluation/ebre/coverage_study. Its README distinguishes the prior release's extracted-package rerun from verification of the new extension.
+
 |Requirement|What remains to establish|Closure criterion|Status|
 |---|---|---|---|
 |Independent replication|The harness, operator and clean checkout are from the same project and host.|An unaffiliated reviewer runs a preselected subset on another host, records versions, deviations, outcomes and failures, and returns a verifiable record.|Open|

@@ -1,5 +1,7 @@
 # Scientific audit, 18 December 2026
 
+The later FP2 follow-up extends size coverage within Qwen2.5 and reruns the prior reviewer package in its separate environment. The prior package passed all 17 core jobs and its additional checks. These are same-host observations. The complete external authorization comparison remains open because the inspected vendor tree contains only AgentOS's policy module. The manuscript distinguishes that component from a complete framework and from AgentDojo's complete prompt-defense configurations. See coverage_study/evidence/results.md for the new per-cell observations.
+
 **Decision: C. Major additional research work required for the intended journal.** See SUBMISSION_READINESS.md for the rationale and SUPERVISOR_RESPONSE.md for individual dispositions.
 
 |Question|Verified finding|Boundary|

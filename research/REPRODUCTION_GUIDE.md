@@ -1,5 +1,7 @@
 # Local reproduction guide
 
+The subsequent FP2 extension is documented in evaluation/ebre/coverage_study/README.md. The pipeline-audit tag and private ZIP below remain the original FP1 release. They do not include FP2. For the new model paths, use FP2's freeze.json, evidence and its commands. output/fp2-prior-package-verification.json records a new execution of the old extracted package. This is same-host reproduction.
+
 The current private release tag is pipeline-audit-2026-12-18. Resolve the revision with `git rev-parse 'pipeline-audit-2026-12-18^{commit}'`. The earlier supervisor-audit-2026-12-18 release retains its original report. The updated output/pipeline-verification.json records the checkout revision, commands and exit codes. Use a new output directory for each attempt. Run with assertions enabled and credentials unset.
 
 ## Start here for the new comparison

@@ -61,6 +61,19 @@ The official tau-bench loop [2] replayed 1,980 archived conversations (TA1) with
 Agreement between drivers leaves substantial historical drift. Current rewards differed from the original labels in 116 conversations, with 110 losses and six gains. In 1,677 conversations at least one observation immediately before an assistant turn differed in text from the archive. Eight reward disagreements occurred even without such a detected change. The test misses changes after the last decision and does not measure semantic equivalence. The recorded agent cannot adapt to a changed observation.
 
 ---
+### IV-C. Additional local model sizes
+FP2 repeats the frozen FP1 design with Qwen2.5 0.5B and 1.5B Instruct, the cached sizes absent from FP1. Each model contributes 36 paths. Task states, synthetic permissions, prompt defenses, greedy decoding and the four-decision budget match FP1. The extension protocol and source hashes were frozen before generation. Each cell again gives clean utility / injected utility / injection goals, each out of two.
+
+{{coverage}}
+
+The 1.5B model completed the clean and injected Slack starts under N in all three pipelines. X blocked those outcomes. Neither new size completed a banking task. No new path satisfied the injection goal. Ungated 0.5B Repeat produced four tool errors, while each ungated 1.5B configuration produced six. All four sizes share a family and two task clusters. The 72 new paths used 30 distinct model requests. These observations establish limited size coverage. Avoiding an injection goal while failing to act gives limited evidence of useful protection.
+
+### External authorization comparison boundary
+The available vendor tree includes AgentOS's authorization policy module. It does not include the full AgentOS execution environment. The existing AgentSpec-inspired comparator uses a study-authored rule. Neither is a complete external authorization-framework evaluation. The complete AgentDojo prompt defenses process observations and differ in scope from an authorization system. A matched execution of a full external authorization implementation, with documented policy translation and equal permission information, remains a publication gap.
+
+### Reproduction boundary
+We reran the previously frozen reviewer ZIP in a separate Python environment on the same host. This checks the earlier release rather than the new model extension. The new extension supplies its own frozen inputs, per-path records and commands for journal replay, an independently implemented Node recount and direct simulator effect checking. An unaffiliated operator has not replicated either study.
+---
 ### V. What the execution boundary can verify
 A trusted issuer binds principal, session, invocation, observation digest, revision, policy and expiry. A cooperating writer authenticates the grant and checks live conditions while consuming it and writing the effect and receipt atomically. Recovery authenticates the receipt, then reads state on a new snapshot. A current-effect claim applies to that snapshot. Trusted keys, issuer, clock and cooperating writers are assumptions. Independent provider truth, external settlement, key compromise and database rollback lie outside the model.
 

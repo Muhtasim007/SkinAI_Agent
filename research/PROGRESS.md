@@ -1,5 +1,11 @@
 # Research progress
 
+## FP2 follow-up, 20 December 2026
+
+The sandbox shell could not start (CreateProcessWithLogonW error 3). An approved local PowerShell process outside the sandbox succeeded. The cached vendor tree held only AgentOS's authorization policy component. No complete external authorization framework was available. The FP2 protocol therefore preserves that gap and extends the matched local pipeline design to cached Qwen2.5 0.5B and 1.5B weights. Generation sources were frozen before inference and inherited FP1 budgets and tasks. Both runs completed 36 paths. Private journal replay matched all paths using eight and 22 distinct prompts. Direct state replay reconstructed 14 and 60 calls, rejecting seven corruptions for each size. Node independently matched the per-path decisions and summary cells. The 1.5B model completed both Slack starts under N across all defenses, while X blocked them. Neither new size completed banking. No new injection goals were satisfied. Tool errors remain in the results.
+
+The earlier extracted reviewer ZIP passed a new full rerun in its separate Python environment, including 17 core jobs, six unit suites with 52 tests, direct effects, the fixed tau-bench sample, S9 witnesses and FR1. Its record is output/fp2-prior-package-verification.json. It verifies the earlier release only. The new extension has a separate checker and raw evidence under evaluation/ebre/coverage_study. Updated the editable manuscript, PDF, evidence ledger, supervisor response, reproduction guide and readiness assessment. Same-host checks do not establish independent operator replication. Another family, a complete external authorization system and authentic missing historical ledgers remain open dependencies.
+
 ## Pipeline follow-up, 18 December 2026
 
 Started at be08165. Froze the FP1 protocol, adapter and inputs before local generation. The complete commands are in evaluation/ebre/pipeline_study/README.md. The 7B and 3B runs each completed 36 paths. Both private journal checks reproduced every path with 35 and 33 distinct prompts respectively. Upstream repetition emitted its expected warning about the location of the user query. The separate Node recount matched the five S2 aggregate rows and 18 new cells. Direct simulator replay checked 80 and 63 calls and rejected seven deliberate corruptions per model.

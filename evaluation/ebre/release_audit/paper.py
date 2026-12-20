@@ -60,6 +60,14 @@ def build():
     assert prospective == json.loads((evidence/"summary.json").read_bytes())
     comparison = table(["Local pipeline","Native","N","X"],manuscript_rows(prospective))
     md = md.replace("{{pipelines}}",comparison)
+    import importlib.util
+    coverage = BASE/'coverage_study'
+    spec = importlib.util.spec_from_file_location('coverage_analysis',coverage/'analyze.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    extension = module.summarize(coverage/'evidence')
+    assert extension == json.loads((coverage/'evidence/summary.json').read_bytes())
+    md = md.replace('{{coverage}}',table(['Local pipeline','Native','N','X'],module.manuscript_rows(extension)))
     marker = "![Terminal contrasts and shared-fallback bounds in percentage points](policy-intervals.svg)"
     md = md.replace("{{figure}}",marker)
     assert "{{" not in md

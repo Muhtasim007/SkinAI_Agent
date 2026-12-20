@@ -1,5 +1,7 @@
 # Submission-readiness decision
 
+FP2 extends model-size coverage to 0.5B and 1.5B under the FP1 design. It does not add a new model family or a full authorization framework. Independent operator replication remains open. The readiness decision below therefore remains unchanged.
+
 **C. Major additional research work required** for a top-tier IEEE Transactions submission. The revised article and evidence package are suitable for a supervisor to reassess the narrowed claim.
 
 The strongest methodological result is the conditional identification of policy contrasts from shared decision histories. The bounds are constructive within their model and reproduce from the archived rows. Terminal rejection lowered both agency risk as measured by the benchmark goal and user utility. On the 105-case strong-baseline comparison the authenticated grant produced no measurable security gain. GR1 identifies one specific availability difference. Neither result justifies a general preference for signed capabilities.

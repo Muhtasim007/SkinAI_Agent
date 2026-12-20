@@ -1,5 +1,7 @@
 # Point-by-point response to the supervisor
 
+The FP2 follow-up adds cached 0.5B and 1.5B models to the same pipeline design. Its evidence and commands are in evaluation/ebre/coverage_study. The rerun of the previous extracted package passed all checks, recorded in output/fp2-prior-package-verification.json. A complete external authorization implementation was unavailable in the local vendor tree. The new manuscript explicitly preserves that gap. Coverage across another model family and independent operator replication remain open.
+
 The manuscript cited below is evaluation/ebre/release_audit/MANUSCRIPT.md. E denotes evaluation/ebre and A denotes E/release_audit. This response supersedes earlier dated assessments for the current snapshot. Scope-specific closure means that the stated criterion was checked. It does not imply journal acceptance.
 
 |Supervisor concern|Change made|Code/test location|Result artifact|Manuscript section|Remaining limitation|Status|
