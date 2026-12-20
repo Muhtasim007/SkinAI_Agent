@@ -1,0 +1,1 @@
+{"cases": 17, "refinements": 5, "human_reviews": 5, "scope": "scripted_refinement_mechanism_zero_model_calls"}

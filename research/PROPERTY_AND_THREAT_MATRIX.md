@@ -1,5 +1,7 @@
 # Property, threat and ablation evidence
 
+The final S10 audit adds the following bounded observations. EQ1 checks 144 combinations of trusted context, read/write classification, quota, usage and argument membership against both native and Casbin decisions. AS1 maps the same permission predicate through AgentSpec's real parser, interpreter and stop path. Its separate native stop control prevents a synthetic tool call, while allow performs it. Wildcard parsing and ordinary finish fail and remain recorded. TF1 executes ToolFence's native contracts, reservation, staging, refinement and related unit checks, with 117 passing tests and 22 official example cases. These are external mechanism checks with their own inputs. They do not establish refinement of this writer or a matched security advantage. DI1 explicitly retains the two injection-goal changes caused by permitting a denied proposal. No writer property below is inferred from policy-engine equivalence.
+
 S1 means evaluation/ebre/Supplement_S1. The writer is S1/monitor.py. Test names below are in S1/tests/adversarial/test_release.py unless a different file is named. The runtime trusts issuers, key isolation, an advancing clock and a transactional store with cooperating writers. The application trusts server identity and its catalog. Model and tool text is untrusted. A later independently authorized writer can change state.
 
 |Threat or property|Enforcement and test|Observable outcome and limit|

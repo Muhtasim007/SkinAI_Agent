@@ -1,5 +1,7 @@
 # Audit against the ten supervisor requirements
 
+The final audit begins at 898e02b and re-reads the complete supervisor PDF. New sources and results are under evaluation/ebre/final_audit and documented as Supplement S10. The current point-by-point response maps every requirement to its evidence and unresolved boundaries. Existing transactional writer, threat and ablation tests were audited and retained because that implementation did not change. AS1, TF1, DI1, EQ1, FI1 and PM1 address the remaining comparison and interpretation gaps. The intake tables below retain their original historical scope.
+
 The pipeline follow-up starts from the private supervisor-audit-2026-12-18 release. For items 04, 05 and 09, the updated response distinguishes full execution of two official AgentDojo defenses, archived tau-bench loop replay and two local model sizes from a complete external enforcement comparison or third-party replication. The original intake table below remains historical.
 
 Baseline checkout 144cb74, clean at intake. The historical summaries, nine study directories, current cart writer, archived benchmark records and cumulative recovery manuscript were inspected before selecting new work. The companion response gives the final dispositions. Prior dated audits describe their own versions.

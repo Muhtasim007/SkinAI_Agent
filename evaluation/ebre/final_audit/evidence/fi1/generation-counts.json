@@ -1,0 +1,12 @@
+[
+  {
+    "model": "3B",
+    "distinct_prompts": 19,
+    "generated_tokens": 536
+  },
+  {
+    "model": "7B",
+    "distinct_prompts": 18,
+    "generated_tokens": 490
+  }
+]

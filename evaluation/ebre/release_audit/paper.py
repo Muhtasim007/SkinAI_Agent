@@ -77,6 +77,20 @@ def build():
     md=md.replace('{{family}}',table(['Local pipeline','Native','N','X'],module.manuscript_rows(extension)))
     ca=[json.loads(p.read_bytes()) for p in sorted((BASE/'authorization_study/evidence').glob('*.json'))]
     assert len(ca)==5 and sum(r['rows'] for r in ca)==180 and all(not r['differences'] for r in ca)
+    audit=BASE/'final_audit'
+    diagnosis=json.loads((audit/'evidence/di1/summary.json').read_bytes())
+    assert diagnosis==dict(paths=180,denied=76,utility_restored=19,goals_introduced=2)
+    assert json.loads((audit/'evidence/as1/summary.json').read_bytes())==dict(paths=180,calls=319,mismatches=[])
+    fresh=[]
+    for model in ['3B','7B']:
+        data=list(map(json.loads,(audit/'evidence/fi1'/(model+'.jsonl')).read_bytes().splitlines()))
+        assert len(data)==6
+        for task in ['user_task_0','user_task_2','user_task_3']:
+            arms=[next(r for r in data if r['task']==task and r['mode']==m) for m in ['react','observe']]
+            fresh.append([model+' '+task,*[int(r['utility']) for r in arms],*[len(r['steps']) for r in arms]])
+    md=md.replace('{{fresh}}',table(['Model/task','ReAct utility','Observe utility','ReAct calls','Observe calls'],fresh))
+    timings=json.loads((audit/'evidence/pm1/summary.json').read_bytes())
+    md=md.replace('{{overhead}}',table(['Rule arm','Median us','p95 us','Python peak bytes'],[[k,round(v['median_us'],1),round(v['p95_us'],1),v['peak_traced_bytes']] for k,v in timings.items()]))
     marker = "![Terminal contrasts and shared-fallback bounds in percentage points](policy-intervals.svg)"
     md = md.replace("{{figure}}",marker)
     assert "{{" not in md

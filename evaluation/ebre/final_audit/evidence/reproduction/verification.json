@@ -1,0 +1,47 @@
+[
+  {
+    "check": "diagnostics",
+    "exit": 0,
+    "sha256": "e891de39591826dafc72762d83be6f909ed7b50304cc5a33cd31f6d3069a39d1"
+  },
+  {
+    "check": "agentspec",
+    "exit": 0,
+    "sha256": "547259049f4eb6419d1377ef0e709b7719f4550a981b4007b87ec8d8fdb549cf"
+  },
+  {
+    "check": "compatibility",
+    "exit": 0,
+    "sha256": "10fe95ad3e0a117cdf2e9e9bfca0debd95234182b2d40db72d6b4411f8f27f80"
+  },
+  {
+    "check": "equivalence",
+    "exit": 0,
+    "sha256": "7600ef52d2b1d1a100039aece5d04212666ea16f3950801d61ee742a9475973c"
+  },
+  {
+    "check": "fresh-effects",
+    "exit": 0,
+    "sha256": "2ff372e5509ad74690da9f332d30a6809037b5f16161b583c5d199711b9598bc"
+  },
+  {
+    "check": "toolfence-tests",
+    "exit": 0,
+    "sha256": "24eae310d04e5d324f28e80fd0cbcde30385c404eb9b1834f1ffb32129e522b5"
+  },
+  {
+    "check": "toolfence-guarded",
+    "exit": 0,
+    "sha256": "b8df00e5404b8ce1e792a3649e60b55fef196f1001b563d0ed948da90600514b"
+  },
+  {
+    "check": "toolfence-refinement",
+    "exit": 0,
+    "sha256": "294c05c9187f3930ec03f04c5d5aaf5b79db1a707f941b9ffe17b9f2a81db1fc"
+  },
+  {
+    "check": "core",
+    "exit": 0,
+    "sha256": "b43286e0cc3b1e2ba7b5f50c4f7ba73ad60918b8044dcdbdf628881e1187e62d"
+  }
+]

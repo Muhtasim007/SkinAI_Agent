@@ -1,0 +1,5 @@
+# TF1 external mechanism audit
+
+Pin public ToolFence_v2 commit e49c1ba746d0a13e48787a5660a5cf5424e33cf7. Before execution, run all 12 upstream unit modules and both official model-free guarded-net and refinement examples. Preserve every failure and skip. Provide pinned AgentDojo sources if imported. Disable network socket connections in the test process and unset service credentials. Record the upstream revision, dependency lock, exact commands and exit codes.
+
+These are the external framework's own mechanism checks. They do not form a matched model-security benchmark against the study writer. Do not convert their pass counts into attack accuracy or compare their denominators with S1. Inspect overlap in controller-owned contracts, evidence staging, receipts, reservations and uncertain-outcome handling to narrow novelty claims. Full ToolFence compilation, model-based judging and cross-benchmark attack evaluation remain outside this audit. No LLMs, provider transactions or paid services are invoked.

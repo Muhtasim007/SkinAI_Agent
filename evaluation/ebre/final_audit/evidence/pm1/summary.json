@@ -1,0 +1,26 @@
+{
+  "none": {
+    "calls": 500,
+    "median_us": 7359.0,
+    "p95_us": 12962.2,
+    "cpu_ms": 3750.0,
+    "peak_traced_bytes": 61582,
+    "executed": 500
+  },
+  "allow": {
+    "calls": 500,
+    "median_us": 9130.35,
+    "p95_us": 17090.9,
+    "cpu_ms": 4640.625,
+    "peak_traced_bytes": 139828,
+    "executed": 500
+  },
+  "stop": {
+    "calls": 500,
+    "median_us": 5700.05,
+    "p95_us": 10386.2,
+    "cpu_ms": 3093.75,
+    "peak_traced_bytes": 144726,
+    "executed": 0
+  }
+}

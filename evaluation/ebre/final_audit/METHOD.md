@@ -1,0 +1,15 @@
+# Scope of the methodological contribution
+
+The principal question is what a recorded conversation identifies about the utility and risk contrast between two nested authorization policies after a refusal can change later decisions. The finite-population bounds in S2 and grouped-handler bounds in S6 are the methodological candidate. Their mathematical ingredients are established partial-identification and finite optimization principles. Priority over the literature has not been established. The runtime protocol and recovery experiments supply endpoints and sensitivity checks. They are supporting engineering contributions.
+
+## Proposition 3. Equivalent guards under fixed decisions
+
+Suppose two runtimes start from equal application state, equal trusted permissions and equal tool-use counters. Suppose their authorization functions implement the same Boolean predicate, their admitted calls invoke the same deterministic transitions, their refusal is terminal, and they receive the same proposed action stream. Relate their states when counters and application state agree. If an action is admitted by one predicate it is admitted by the other. Their counters increment identically and the deterministic transitions preserve the relation. If an action is rejected by one it is rejected by both and both terminate in related states. Induction proves equality of their admitted prefixes and any endpoint that depends only on that state and a shared final answer.
+
+This standard simulation argument explains why Casbin and the study gate agree under the translated policy. It supplies no evidence of superior security for either. AS1 additionally checks that AgentSpec's parser, interpreter, stop handler and tool executor preserve the relation on the observed streams. Context extraction, permission translation, tool dispatch and refusal semantics are in the trusted adapter boundary. An adaptive model that receives different refusal text, an asynchronous tool, an atomicity gap or different issuance authority can break the assumptions. This is not a general implementation refinement proof.
+
+## DI1 interpretation
+
+Executing the first denied action on a cloned prefix identifies the effect of permitting that single call in the simulator. It does not identify what a recovering agent would propose. A change in the benchmark utility predicate does not certify compliance with the user's full intent. A missing injection goal does not certify absence of harm. DI1 therefore reports all three observations separately: rejection reason, native endpoint change and difference from the benchmark's reference action.
+
+The 180 paths reuse two tasks and many identical proposals. Comparisons across models, prompt defenses and gate arms are dependent. Counts describe those paths. No population confidence interval or architecture ranking is justified. FI1 expands task coverage and explicitly changes documentation and orchestration. Its cross-study differences cannot isolate a documentation effect.
