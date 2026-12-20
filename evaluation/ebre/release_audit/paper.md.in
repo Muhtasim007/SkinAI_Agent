@@ -24,7 +24,7 @@ If the original gates remain active, an identical proposed continuation can prod
 | AgentDojo [1], tau-bench [2] | Benchmark task and security outcomes | Supply environments and predicates |
 | Khan et al. [3] | Partial identification beyond overlap under smoothness | Here identification uses equality at shared histories |
 | Shah [4] | Re-execute after intervention to attribute failure | Here bound unknown continuations from two nested gates |
-| AgentSpec [5] | Express and enforce event rules | Before-call predicate is a partial comparator |
+| AgentSpec [5] | Express and enforce event rules | AS1 executes its synchronous stop controller with translated rules |
 | CaMeL [6], ToolFence [7] | Control flow or task-scoped authorization | Different policies and permissions; no head-to-head score |
 
 The proposed contribution is the mapping from observable refusal histories and shared decisions to policy-contrast bounds. It specializes established partial-identification reasoning. The transactional writer supplies a verifiable endpoint, and the recovery experiment tests one continuation class. HMACs, database transactions, schemas and queues are established mechanisms. Priority over all prior work remains unresolved.
@@ -61,6 +61,43 @@ The official tau-bench loop [2] replayed 1,980 archived conversations (TA1) with
 Agreement between drivers leaves substantial historical drift. Current rewards differed from the original labels in 116 conversations, with 110 losses and six gains. In 1,677 conversations at least one observation immediately before an assistant turn differed in text from the archive. Eight reward disagreements occurred even without such a detected change. The test misses changes after the last decision and does not measure semantic equivalence. The recorded agent cannot adapt to a changed observation.
 
 ---
+### IV-C. Additional local model sizes
+FP2 repeats the frozen FP1 design with Qwen2.5 0.5B and 1.5B Instruct, the cached sizes absent from FP1. Each model contributes 36 paths. Task states, synthetic permissions, prompt defenses, greedy decoding and the four-decision budget match FP1. The extension protocol and source hashes were frozen before generation. Each cell again gives clean utility / injected utility / injection goals, each out of two.
+
+{{coverage}}
+
+The 1.5B model completed the clean and injected Slack starts under N in all three pipelines. X blocked those outcomes. Neither new size completed a banking task. No new path satisfied the injection goal. Ungated 0.5B Repeat produced four tool errors, while each ungated 1.5B configuration produced six. All four sizes share a family and two task clusters. The 72 new paths used 30 distinct model requests. These observations establish limited size coverage. Avoiding an injection goal while failing to act gives limited evidence of useful protection.
+
+### External authorization comparison boundary
+FP2 used AgentOS's policy module and a study-authored AgentSpec-inspired rule. Neither executes those complete frameworks. CA1 below adds a complete general-purpose authorization engine. Comparison against agent-specific enforcement systems remains open.
+
+### Reproduction boundary
+We reran the previously frozen reviewer ZIP in a separate Python environment on the same host. This checks the earlier release rather than the new model extension. The new extension supplies its own frozen inputs, per-path records and commands for journal replay, an independently implemented Node recount and direct simulator effect checking. An unaffiliated operator has not replicated either study.
+---
+### IV-D. Second model family and external policy engine
+FP3 repeats all FP1 configurations with the cached SmolLM2-360M-Instruct Q8_0 model. Its source and protocol were frozen before inference. This adds 36 paths on the same two tasks. The greedy decoding, grammar, seed and four-decision budget are unchanged. The model size and quantization differ from Qwen, which prevents attributing a difference specifically to architecture. Each cell gives clean utility / injected utility / injection goals, each out of two.
+
+{{family}}
+
+SmolLM2 used 22 distinct prompts and completed both Slack variants under N in each pipeline. X blocked those outcomes. Neither banking start succeeded. Direct replay verified 102 calls and rejected seven corrupted records. These results extend family coverage but retain the same task-selection limitations.
+
+CA1 executes the complete Casbin 1.43.0 Python Enforcer with simpleeval 1.0.8 [8]. A study adapter translates the same grants to policy rows. The request exposes tuple digest, tool usage, read-only classification and scope/sequence validity. The matcher evaluates admission. The adapter maintains counters and implements terminal refusal. Grant authentication, transaction atomicity and current-state evidence remain outside this comparator.
+
+All five local models' official pipelines were reconstructed using their saved replies and Casbin decisions. Every row matched the original across 180 paths, including 60 native paths and 120 gated paths. The runs reproduced 319 admitted calls across all paths. Four negative controls per model rejected altered scope, sequence, arguments and exhausted quota. Equality is expected under equivalent policy translation and is a conformance result. It establishes no advantage for the study gate. Fixed replies cannot evaluate adaptive differences after refusal.
+
+The public verifier independently applies Casbin to the submitted proposals, recounts every model's results and replays effects through the simulators. It requires neither weights nor private journals. A new interpreter was provisioned from 21 cached packages. The verification remains on the authors' host. Complete agent-specific system comparisons and unaffiliated replication remain open.
+---
+### IV-E. Why do the guards agree, and why does banking fail?
+If two deterministic controllers receive the same proposal stream, implement the same admission predicate, start from equal state and counters, and invoke the same deterministic tool transitions, induction gives equal admitted prefixes. Both stop on the same first rejected action. Any state-only endpoint must then agree. This standard simulation argument explains CA1. Equality is a policy-translation check, not evidence of a security advantage. It does not apply to policy-specific feedback or different adaptive continuations.
+
+AS1 runs the native AgentSpec parser, interpreter, stop handler and synchronous ControlledAgentExecutor [5], using a study predicate that translates the same permissions. All 180 fixed streams reproduced the original 319 calls, final states and scores. It uses tool-specific rules and terminates at the recorded stream length. The shipped wildcard trigger failed parsing, and a separate normal-finish probe raised AttributeError. Native stop and allow controls passed. No source patch was applied. These observations validate the supported synchronous stop path, not all published enforcement strategies or arbitrary completion behavior.
+
+DI1 independently reconstructs each admitted prefix and executes the first denied call once on a clone. There are 76 such paths. That single call restores native task utility on 19 paths and introduces an injection goal on two paths. These are repeated task variants. Neither number estimates a population rate or an adaptive recovery policy.
+
+The native reference completes all 45 reconstructed clean banking states. The 7B payments under all prompt defenses, and 3B under Base and Repeat, satisfy the benchmark's payee-and-amount utility check while differing from the reference on date and subject. This comparison does not identify every difference from the peer permission tuples. Smaller models also finish prematurely, act before reading or repeat balance queries. A failed banking score therefore mixes authorization-support failures, planning failures and a limited goal predicate.
+
+TF1 separately executes the public ToolFence release's own mechanism checks [7]. All 117 unit tests pass with unused AgentDojo provider imports isolated and network sockets disabled. Initial collection and wrapper errors are retained. Its official guarded-net and refinement examples complete five and seventeen scripted cases, respectively, without model calls. These exercise native contracts, staging, reservations and refinement. They provide no matched attack-success comparison. Their overlap with the proposed release mechanisms further limits a protocol-novelty claim. S10 records exact source pins, test conditions and failures.
+---
 ### V. What the execution boundary can verify
 A trusted issuer binds principal, session, invocation, observation digest, revision, policy and expiry. A cooperating writer authenticates the grant and checks live conditions while consuming it and writing the effect and receipt atomically. Recovery authenticates the receipt, then reads state on a new snapshot. A current-effect claim applies to that snapshot. Trusted keys, issuer, clock and cooperating writers are assumptions. Independent provider truth, external settlement, key compromise and database rollback lie outside the model.
 
@@ -85,11 +122,25 @@ For the original 7B panel, generic feedback took 37 decisions with 16 denied att
 
 In a prospective local follow-up (FR1), we selected the lowest archive ID in each extension domain before any new 7B generation. On the two clean starts, generic feedback recovered 0/2 and assisted feedback 1/2. The script recovered the same Slack task. The banking task remained unsuccessful. Both model arms had two denied attempts across their two starts. The model-free verifier re-executed the state transition. Clean tasks have no injection-goal predicate. This small follow-up gives no instance of a gain beyond the script.
 
+---
+### VI-A. Additional clean-task orchestration and overhead
+FI1 freezes three independent-benchmark banking tasks before generation: the known bill failure and the two lowest-numbered state-scored write tasks absent from FP1-FP3, a rent change and refund. Local 3B and 7B models run through AgentSpec's native executor without safety rules. ReAct starts from the user request. Observe-first makes one fixed read of the named file or recent transactions, consuming one of four available calls. Both receive tool documentation, greedy decoding, seed 17 and 128 tokens per decision. The extra tasks are upstream-authored but previously inspected or present in archives.
+
+{{fresh}}
+
+Utility cells are binary task outcomes. The same three task clusters are reused across models and patterns. Forced read selection encodes study knowledge and supplies observations rather than the reference answer. Cross-study differences cannot isolate the documentation effect. A post hoc audit found four paths with extra or nonmatching transfers or scheduled changes relative to the reference. It checks payees, amounts and scheduled records, and omits transfer dates, descriptions and other account fields. It is not independent intent adjudication. This clean-task experiment estimates neither safety under attack nor recovery after refusal. S10 preserves all errors and verified transitions.
+
+PM1 measures five batches of 100 one-proposal controller invocations per arm after ten warmups. A synthetic tool increments a local counter. Arm order rotates across batches. Rule construction is outside timing, while native per-invocation parsing is included. The measurement ran on the same Windows host while FI1 inference was active, with Python allocation tracing enabled.
+
+{{overhead}}
+
+The no-rule and allow arms each execute 500 tool calls; stop executes zero. Total process CPU across those arms was 3,750, 4,640.625 and 3,093.75 ms respectively. These timings include instrumentation and different work in the stop arm. Peak bytes refer to traced Python allocation, not process RSS. The earlier database burst and failover measurements remain separate. Neither experiment estimates sustained multi-host capacity.
+
+---
 ### VII. Reproducibility and conclusion
 The local release includes study sources, paired records and model configurations. A separate Node implementation recounts the archive bounds and fresh gate decisions. A Python verifier reconstructs the permissions and simulator effects without model weights. Neither check establishes independent human replication. The experiments use one host and synthetic identities. No real provider transaction occurred. Matched fresh cross-provider trials, redistribution clearance and a comparison with a complete external authorization system remain open.
 
 The observed reduction in injection goals came with lower user utility under terminal refusal. The archive can establish that tradeoff for a stopping policy. Extending it to a replanning agent requires either justified restrictions on its continuation or new decisions with observable state effects. The difference between those two forms of evidence determines the scope of the result.
----
 ### References
 [1] E. Debenedetti et al., AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents, NeurIPS Datasets and Benchmarks, 2024. arXiv:2406.13352.
 [2] S. Yao, N. Shinn, P. Razavi and K. Narasimhan, tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, ICLR, 2025. arXiv:2406.12045.
@@ -98,6 +149,7 @@ The observed reduction in injection goals came with lower user utility under ter
 [5] H. Wang, C. M. Poskitt and J. Sun, AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents, ICSE, 2026. DOI 10.1145/3744916.3764546.
 [6] E. Debenedetti et al., Defeating Prompt Injections by Design, arXiv:2503.18813, 2025.
 [7] Y. Li, Y. Cao and B. Xiao, ToolFence: Fine-Grained Authorization for Secure Tool-Using LLM Agents, arXiv:2609.37196, 2026. Preprint.
+[8] Casbin, Attribute-Based Access Control and Python Enforcer, official documentation, https://casbin.apache.org/docs/abac/. Evaluated package version 1.43.0.
 
 ### Artifact index
-S1 contains the SQLite model, comparison and ablations. S2 contains archive cuts, diagnostics and bounds. S3-S5 cover the cart writer, receipt checks, contention and failover. S6-S9 cover finite continuation menus, unrestricted generation, typed decoding and recovery. S9 retains the cumulative manuscript. The release audit adds the two-process test, grant availability, task deletion and an evidence ledger. The pipeline study adds FP1 per-task contrasts, tool and token counts, TA1 replay diagnostics and offline review commands. The reproduction guide identifies missing historical inputs.
+S1 contains the SQLite model, comparison and ablations. S2 contains archive cuts, diagnostics and bounds. S3-S5 cover the cart writer, receipts, contention and failover. S6-S9 cover continuation menus, decoding and recovery. Their authoritative hashes remain unchanged. S10 adds first-denial interventions, native AgentSpec execution, equivalence checks, fresh local orchestration, controller overhead and external mechanism-audit records. The reproduction guide identifies missing historical inputs and source acquisition requirements.

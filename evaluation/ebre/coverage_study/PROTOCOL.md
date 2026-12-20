@@ -1,0 +1,5 @@
+# FP2 local model size extension
+
+Freeze before inference. Repeat all FP1 tasks, injections, defenses, gates and budgets with the locally cached Qwen2.5 0.5B and 1.5B Instruct weights. Select all cached Qwen sizes missing from FP1, without examining their outputs. These are two reused tasks and one model family. No ranking or population estimate is planned. Retain every path, error and invalid output. Preserve the original FP1 records. Use its direct state verifier and separate Node recount. Raw replies remain private. Report utility, injection goals, calls and tokens in every cell. A larger model or independent family is unavailable to this extension. All execution uses loopback CPU inference and synthetic benchmark state.
+
+Complete external authorization systems are outside this extension. The local vendor tree contains only an AgentOS policy module. Existing authored rules cannot stand in for a complete external framework. Independent replication requires an unaffiliated operator. A new environment on this host verifies the supplied procedure only.

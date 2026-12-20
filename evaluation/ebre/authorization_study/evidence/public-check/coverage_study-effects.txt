@@ -1,0 +1,3 @@
+0.5B 36 rows, 14 simulated calls, 7 corruptions rejected
+1.5B 36 rows, 60 simulated calls, 7 corruptions rejected
+Banking paths 36 native successes 0 paid once 0

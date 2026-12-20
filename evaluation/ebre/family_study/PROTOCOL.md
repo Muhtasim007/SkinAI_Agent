@@ -1,0 +1,3 @@
+# FP3 second model family
+
+Before inference, select the sole cached non-Qwen weight, SmolLM2-360M-Instruct Q8_0 pinned in adaptive_study/README.md. Repeat every FP1 task, defense and execution gate with the same runtime, greedy decoding, seed, typed grammar and four-decision budget. This gives 36 paths from two underlying tasks. Quantization and size differ from Qwen, so do not interpret any difference as an architecture effect. Preserve errors and unsuccessful paths. Use only loopback CPU inference and synthetic state. Verify every path against the private journal, separately recount in Node and replay admitted simulator actions. No external provider calls or paid APIs.

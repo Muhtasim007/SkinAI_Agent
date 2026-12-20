@@ -1,5 +1,28 @@
 # Point-by-point response to the supervisor
 
+## Final audit from 898e02b
+
+The new Supplement S10 source is evaluation/ebre/final_audit. It preserves S1-S9 unchanged and records DI1, AS1, EQ1, FI1 and PM1. The final release identity is the local supervisor-final-audit-2026-12-20 tag. Resolve its commit when reproducing. Scope-specific verification does not imply journal readiness or independent operator replication.
+
+|Supervisor item|New audit or experiment|Verified disposition and remaining boundary|
+|---|---|---|
+|1 Freeze and source identity|S10 upstream.json, agentspec.lock, fresh-freeze.json and package manifest|Original S1-S9 authoritative hashes remain in release_audit/supplements.json. Historical missing ledgers remain unavailable.|
+|2 Methodological contribution|S10 METHOD.md and PRIOR_WORK.md|Central claim is conditional identification after refusal. Runtime mechanisms are supporting work. Targeted prior-work verification does not establish priority.|
+|3 Formal connection|Existing PROPERTY_AND_THREAT_MATRIX plus EQ1|144 admission cases agree with Casbin and the formula. A fixed-stream simulation argument explains equivalence. General code refinement remains unproved.|
+|4 Published comparator|AS1 native AgentSpec parser, interpreter, stop handler and ControlledAgentExecutor|180 fixed streams and 319 calls match. Study predicate translates existing permissions. Wildcard and ordinary-finish failures are retained. Other enforcement modes and adaptive security superiority remain untested.|
+|5 Generalizability|FI1 fresh local 3B/7B decisions, additional upstream banking tasks and two orchestration patterns|Three task clusters, including the known failure. Forced observations encode study knowledge. No fresh hosted-provider or independent human-held-out study.|
+|6 Realistic execution|Audited existing MP1/MP2 and S5 source and results|Prior multi-process writes, restart, lost HTTP response, catalog/session changes and local elections remain valid within scope. No new production or external provider effect is claimed.|
+|7 Threats and ablations|Reused S1 joint deletions, receipt factorial and threat matrix; added AS1 compatibility/stop controls|No relevant writer implementation changed, so completed fault experiments were not recollected. General adaptive-adversary robustness remains open.|
+|8 Performance and recovery|PM1 raw controller timing/CPU/allocation batches and FI1 clean-task orchestration; retained S4/S5/S9 recovery evidence|PM1 ran with concurrent FI1 inference and allocation tracing. It is not database or sustained capacity. FI1 is not post-refusal recovery.|
+|9 Reproduction and manuscript|S10 reproduce.py, exact source manifest, dependency lock and new private package|A different operator can reproduce without weights. Same-host verification is not unaffiliated replication. AgentSpec source is supplied separately because redistribution permission was not established.|
+|10 Readiness and traceability|Updated claim ledger, final audit, remaining gaps and manuscript|Decision C remains. Adverse and unresolved findings are preserved.|
+
+TF1 adds a second published agent-specific source, ToolFence_v2 at e49c1ba746d0a13e48787a5660a5cf5424e33cf7. Its unchanged 117-test unit suite passes with unused AgentDojo client imports isolated and networking disabled. Its native guarded-net and refinement examples complete five and seventeen scripted cases. Initial collection and study-wrapper failures remain in evidence/tf1. This is an external mechanism audit, not a matched end-to-end attack benchmark. It also demonstrates overlap with the proposed transactional mechanisms and limits a protocol-novelty claim.
+
+The subsequent FP3/CA1 follow-up adds SmolLM2-360M-Instruct and a complete Casbin 1.43.0 policy engine. All 180 reconstructed paths matched the original, with 20 negative controls across five model panels. FP3 supplies 36 new paths, separately recounted and replayed. The new public verifier uses neither weights nor private journals. The engine comparison uses translated rules and a study wrapper for counters and terminal refusal. It does not establish authentication or atomic execution properties for Casbin, nor evaluate a full agent-specific external system. Unaffiliated replication remains open. The new manuscript section IV-D and authorization_study/README.md give the exact scope.
+
+The FP2 follow-up adds cached 0.5B and 1.5B models to the same pipeline design. Its evidence and commands are in evaluation/ebre/coverage_study. The rerun of the previous extracted package passed all checks, recorded in output/fp2-prior-package-verification.json. A complete external authorization implementation was unavailable in the local vendor tree. The new manuscript explicitly preserves that gap. Coverage across another model family and independent operator replication remain open.
+
 The manuscript cited below is evaluation/ebre/release_audit/MANUSCRIPT.md. E denotes evaluation/ebre and A denotes E/release_audit. This response supersedes earlier dated assessments for the current snapshot. Scope-specific closure means that the stated criterion was checked. It does not imply journal acceptance.
 
 |Supervisor concern|Change made|Code/test location|Result artifact|Manuscript section|Remaining limitation|Status|

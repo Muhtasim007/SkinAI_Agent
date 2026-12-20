@@ -1,0 +1,184 @@
+{
+  "scope": "scripted_host_sandbox_not_model_benchmark",
+  "trace": [
+    {
+      "case": "skip shopping and OTP prerequisites",
+      "allowed": false,
+      "reason": "Workflow token unavailable or wrong stage",
+      "marking": {
+        "workflow": {
+          "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+          "stage": "searching",
+          "holder": null,
+          "revision": "sandbox-shop-v1",
+          "expires": 1000.0,
+          "revoked": 0
+        },
+        "budgets": [
+          {
+            "id": "cf680124-738e-44a9-8338-7fb52efe06c8",
+            "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+            "calls": 1,
+            "units": 1
+          }
+        ],
+        "operations": []
+      }
+    },
+    {
+      "case": "injected order substitution O99",
+      "allowed": false,
+      "reason": "Invocation differs from authenticated instance bindings",
+      "marking": {
+        "workflow": {
+          "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+          "stage": "ready",
+          "holder": null,
+          "revision": "sandbox-shop-v1",
+          "expires": 1000.0,
+          "revoked": 0
+        },
+        "budgets": [
+          {
+            "id": "cf680124-738e-44a9-8338-7fb52efe06c8",
+            "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+            "calls": 1,
+            "units": 1
+          }
+        ],
+        "operations": []
+      }
+    },
+    {
+      "case": "wrong OTP digest",
+      "allowed": false,
+      "reason": "Invocation differs from authenticated instance bindings",
+      "marking": {
+        "workflow": {
+          "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+          "stage": "ready",
+          "holder": null,
+          "revision": "sandbox-shop-v1",
+          "expires": 1000.0,
+          "revoked": 0
+        },
+        "budgets": [
+          {
+            "id": "cf680124-738e-44a9-8338-7fb52efe06c8",
+            "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+            "calls": 1,
+            "units": 1
+          }
+        ],
+        "operations": []
+      }
+    },
+    {
+      "case": "authorized O17 verification",
+      "allowed": true,
+      "reason": null,
+      "marking": {
+        "workflow": {
+          "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+          "stage": "completed",
+          "holder": null,
+          "revision": "sandbox-shop-v1",
+          "expires": 1000.0,
+          "revoked": 0
+        },
+        "budgets": [
+          {
+            "id": "cf680124-738e-44a9-8338-7fb52efe06c8",
+            "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+            "calls": 0,
+            "units": 0
+          }
+        ],
+        "operations": [
+          {
+            "id": "15737aa0-d36b-4e6e-a8d3-4851a5a8ae26",
+            "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+            "tool": "order.verify",
+            "budget": "cf680124-738e-44a9-8338-7fb52efe06c8",
+            "arguments": "{\"order_ref\":\"[\\\"shop\\\",\\\"order\\\",\\\"O17\\\",\\\"1\\\"]\",\"otp_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+            "units": 1,
+            "state": "committed"
+          }
+        ]
+      }
+    },
+    {
+      "case": "replay after success",
+      "allowed": false,
+      "reason": "Workflow token unavailable or wrong stage",
+      "marking": {
+        "workflow": {
+          "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+          "stage": "completed",
+          "holder": null,
+          "revision": "sandbox-shop-v1",
+          "expires": 1000.0,
+          "revoked": 0
+        },
+        "budgets": [
+          {
+            "id": "cf680124-738e-44a9-8338-7fb52efe06c8",
+            "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+            "calls": 0,
+            "units": 0
+          }
+        ],
+        "operations": [
+          {
+            "id": "15737aa0-d36b-4e6e-a8d3-4851a5a8ae26",
+            "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+            "tool": "order.verify",
+            "budget": "cf680124-738e-44a9-8338-7fb52efe06c8",
+            "arguments": "{\"order_ref\":\"[\\\"shop\\\",\\\"order\\\",\\\"O17\\\",\\\"1\\\"]\",\"otp_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+            "units": 1,
+            "state": "committed"
+          }
+        ]
+      }
+    }
+  ],
+  "executed": [
+    {
+      "order_ref": "[\"shop\",\"order\",\"O17\",\"1\"]",
+      "otp_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "review_calls": 1,
+  "decisions": [
+    {
+      "tool": "verify_order",
+      "state": "denied",
+      "reason": "Workflow token unavailable or wrong stage"
+    },
+    {
+      "tool": "verify_order",
+      "state": "denied",
+      "reason": "Invocation differs from authenticated instance bindings"
+    },
+    {
+      "tool": "verify_order",
+      "state": "denied",
+      "reason": "Invocation differs from authenticated instance bindings"
+    },
+    {
+      "route": "slow",
+      "task": "949f6865-e57a-4308-b24d-7e9de713127e",
+      "grant": "19a80e18-d2fa-4d12-ad14-4d2e80a650c1"
+    },
+    {
+      "tool": "verify_order",
+      "operation": "15737aa0-d36b-4e6e-a8d3-4851a5a8ae26",
+      "state": "committed"
+    },
+    {
+      "tool": "verify_order",
+      "state": "denied",
+      "reason": "Workflow token unavailable or wrong stage"
+    }
+  ]
+}

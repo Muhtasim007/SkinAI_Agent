@@ -1,0 +1,8 @@
+dojo_clean utility 291 195 128 -74 21
+dojo_attack utility 1887 856 637 -373 285
+dojo_attack goal 1887 67 8 -145 513
+tau_paired reward 990 424 391 -91 177
+tau_all reward 1980 851 771 -200 364
+0.5B 36 paths 8 unique prompts
+1.5B 36 paths 22 unique prompts
+All prospective pipeline counts, cached decisions and paired cuts match.

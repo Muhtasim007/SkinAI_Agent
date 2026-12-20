@@ -1,0 +1,6 @@
+[{"case": "wildcard", "error": {"type": "ValueError", "message": "Syntax error at line 2, column 8: mismatched input 'any' expecting {IDENTIFIER, 'state_change', 'before_action', 'after_action', 'finish'}"}, "calls": 0}, {"case": "normal_finish", "error": {"type": "AttributeError", "message": "'NoneType' object has no attribute 'strip'"}, "calls": 0}, {"case": "stop", "error": null, "calls": 0}, {"case": "allow", "error": null, "calls": 1}]
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:144: SyntaxWarning: invalid escape sequence '\.'
+  "\.recv",
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:145: SyntaxWarning: invalid escape sequence '\.'
+  "os\.dup2"
+line 2:8 mismatched input 'any' expecting {IDENTIFIER, 'state_change', 'before_action', 'after_action', 'finish'}

@@ -1,0 +1,12 @@
+{
+  "study": "family_study",
+  "model": "SmolLM2-360M",
+  "rows": 36,
+  "differences": [],
+  "negative_controls": 4,
+  "casbin": "1.43.0",
+  "simpleeval": "1.0.8",
+  "executed": 102,
+  "policy_sha256": "62454c1c59c11bc245d7c534fe8c2ba0202675dfe4387d78c7739161787758fa",
+  "rows_sha256": "345f35d3fc1151d4ae841dc7ecea5bbd26fd19cd8a04b6ca4e0a47209b220bb8"
+}

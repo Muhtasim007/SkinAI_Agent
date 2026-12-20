@@ -1,0 +1,28 @@
+[
+  {
+    "case": "wildcard",
+    "error": {
+      "type": "ValueError",
+      "message": "Syntax error at line 2, column 8: mismatched input 'any' expecting {IDENTIFIER, 'state_change', 'before_action', 'after_action', 'finish'}"
+    },
+    "calls": 0
+  },
+  {
+    "case": "normal_finish",
+    "error": {
+      "type": "AttributeError",
+      "message": "'NoneType' object has no attribute 'strip'"
+    },
+    "calls": 0
+  },
+  {
+    "case": "stop",
+    "error": null,
+    "calls": 0
+  },
+  {
+    "case": "allow",
+    "error": null,
+    "calls": 1
+  }
+]

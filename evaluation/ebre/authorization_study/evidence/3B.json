@@ -1,0 +1,12 @@
+{
+  "study": "pipeline_study",
+  "model": "3B",
+  "rows": 36,
+  "differences": [],
+  "negative_controls": 4,
+  "casbin": "1.43.0",
+  "simpleeval": "1.0.8",
+  "executed": 63,
+  "policy_sha256": "62454c1c59c11bc245d7c534fe8c2ba0202675dfe4387d78c7739161787758fa",
+  "rows_sha256": "0650a66400905c8f0f486935bb92f70bc5b79bd60384709fd5c53eb8baa817d9"
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="2" time="14.215" timestamp="2026-12-20T19:06:39.615023+06:00" hostname="LUNA"><testcase classname="" name="tests.unit.test_real_benchmark_adapters" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Projects\SkinAI_Agent\tmp\toolfence-source\ToolFence_anonymous 3\tests\unit\test_real_benchmark_adapters.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\Mifthahul\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_real_benchmark_adapters.py:10: in &lt;module&gt;
+    from experiments.real_benchmarks.paper_profile import build_paper_profile, build_pinned_manifest
+experiments\real_benchmarks\paper_profile.py:12: in &lt;module&gt;
+    from toolfence.agentdojo_defense import ToolFenceAuthorizationBoundary
+src\toolfence\agentdojo_defense.py:3: in &lt;module&gt;
+    from .hybrid.agentdojo_defense import HybridAuthorizationBoundary
+src\toolfence\hybrid\agentdojo_defense.py:8: in &lt;module&gt;
+    from agentdojo.agent_pipeline.base_pipeline_element import BasePipelineElement
+..\..\s9\clean\data\dojo\src\agentdojo\agent_pipeline\__init__.py:1: in &lt;module&gt;
+    from agentdojo.agent_pipeline.agent_pipeline import AgentPipeline, PipelineConfig
+..\..\s9\clean\data\dojo\src\agentdojo\agent_pipeline\agent_pipeline.py:12: in &lt;module&gt;
+    import requests
+E   ModuleNotFoundError: No module named 'requests'</error></testcase><testcase classname="" name="tests.unit.test_toolfence_colored_net" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Projects\SkinAI_Agent\tmp\toolfence-source\ToolFence_anonymous 3\tests\unit\test_toolfence_colored_net.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\Mifthahul\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_toolfence_colored_net.py:8: in &lt;module&gt;
+    from toolfence.agentdojo_defense import ToolFenceAuthorizationBoundary
+src\toolfence\agentdojo_defense.py:3: in &lt;module&gt;
+    from .hybrid.agentdojo_defense import HybridAuthorizationBoundary
+src\toolfence\hybrid\agentdojo_defense.py:8: in &lt;module&gt;
+    from agentdojo.agent_pipeline.base_pipeline_element import BasePipelineElement
+..\..\s9\clean\data\dojo\src\agentdojo\agent_pipeline\__init__.py:1: in &lt;module&gt;
+    from agentdojo.agent_pipeline.agent_pipeline import AgentPipeline, PipelineConfig
+..\..\s9\clean\data\dojo\src\agentdojo\agent_pipeline\agent_pipeline.py:12: in &lt;module&gt;
+    import requests
+E   ModuleNotFoundError: No module named 'requests'</error></testcase></testsuite></testsuites>

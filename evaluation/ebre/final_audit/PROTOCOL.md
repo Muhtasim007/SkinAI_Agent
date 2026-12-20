@@ -1,0 +1,7 @@
+# Follow-up design after 898e02b
+
+DI1 examines all 180 existing FP1-FP3 paths without new inference. Reconstruct each environment and admitted prefix from the pinned independent benchmark. Verify every recorded state hash. Execute each first denied proposal once on a cloned state and score native utility and injection goal with an empty answer. Record tool error, predicate change and comparison with the native reference. This is a one-step diagnostic, not recovery or authorization ground truth. Inspect clean banking reference argument differences and whether a model read the bill. Preserve every record and failure.
+
+AS1 uses upstream AgentSpec commit e6fa3902e2cfb9681f454b355691b771f70543f8. Execute its parser, rule interpreter, stop enforcement and complete ControlledAgentExecutor with a study predicate registered under its existing predicate11 token. A LangChain Runnable supplies recorded proposals, while native tools execute on real simulator copies. Compare every admitted call and final state against the existing N/X arms for all five local models. The study predicate translates the same permissions. Fixed decisions identify orchestration conformance, not fresh adaptive superiority. No cloud clients or provider inference.
+
+Further fresh inference will use a separate frozen design. Prior datasets, budgets, artifacts and failures are retained. Independent operator replication and real provider transactions are unavailable. Existing S1-S9 results are audited and reused unless a new failure or implementation change warrants rerunning them.

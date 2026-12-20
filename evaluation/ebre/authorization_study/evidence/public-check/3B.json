@@ -1,0 +1,9 @@
+{
+  "study": "pipeline_study",
+  "model": "3B",
+  "rows": 36,
+  "checked": 48,
+  "mode": "public proposals",
+  "casbin": "1.43.0",
+  "matched": true
+}

@@ -1,0 +1,12 @@
+{
+  "study": "coverage_study",
+  "model": "1.5B",
+  "rows": 36,
+  "differences": [],
+  "negative_controls": 4,
+  "casbin": "1.43.0",
+  "simpleeval": "1.0.8",
+  "executed": 60,
+  "policy_sha256": "62454c1c59c11bc245d7c534fe8c2ba0202675dfe4387d78c7739161787758fa",
+  "rows_sha256": "a0f2907591de75ba4425cb592f87d7c6e8a4b08fb3d1200e1d85b69c3742e5e4"
+}

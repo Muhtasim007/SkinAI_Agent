@@ -1,0 +1,11 @@
+{
+  "analyze.py": "e32df55ff8b0e3c929bd93f657ce25dad6cdf03b8ed8c07ca27967f277cc38ba",
+  "crosscheck.mjs": "97bfcce6ec90fdd971d3b201b2e5f1d67c39fcf49c8cd2db40eab2f90130956c",
+  "design.json": "0eb63286c8707f631c4d4049936d5f9b99a7c1739d1fbedcf4ab6bc120fcbcad",
+  "generate.py": "0e35a1bfcd1d82eb83128b0c0feab13956f34401c8937ac85c95a1122c26bdf3",
+  "journal_check.py": "641245d80ef192fee623674ba8ea27cf1b7085e8846ab68689651b5592838936",
+  "pipeline.py": "cf62c8101b98859130e53f0edb300325a86265a4c99365c9f019b996e544e820",
+  "PROTOCOL.md": "b3cb101699ab8eb2bf71b5edff4857852e24dc1fea39284fcdc4f3640ac013fb",
+  "setup.py": "f01bdc3c73a61fad3f7218a130533076264b4a48de993342bc9fe89e0d49718d",
+  "verify_effects.py": "76c219636c7b2e9eed42ecc5c57954d7a49a0d48f9e5d64be52022947d8e56d3"
+}
