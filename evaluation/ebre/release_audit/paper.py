@@ -68,6 +68,15 @@ def build():
     extension = module.summarize(coverage/'evidence')
     assert extension == json.loads((coverage/'evidence/summary.json').read_bytes())
     md = md.replace('{{coverage}}',table(['Local pipeline','Native','N','X'],module.manuscript_rows(extension)))
+    family=BASE/'family_study'
+    spec=importlib.util.spec_from_file_location('family_analysis',family/'analyze.py')
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    extension=module.summarize(family/'evidence')
+    assert extension==json.loads((family/'evidence/summary.json').read_bytes())
+    md=md.replace('{{family}}',table(['Local pipeline','Native','N','X'],module.manuscript_rows(extension)))
+    ca=[json.loads(p.read_bytes()) for p in sorted((BASE/'authorization_study/evidence').glob('*.json'))]
+    assert len(ca)==5 and sum(r['rows'] for r in ca)==180 and all(not r['differences'] for r in ca)
     marker = "![Terminal contrasts and shared-fallback bounds in percentage points](policy-intervals.svg)"
     md = md.replace("{{figure}}",marker)
     assert "{{" not in md

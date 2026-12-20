@@ -1,5 +1,13 @@
 # Research progress
 
+## FP3 and CA1 follow-up, 20 December 2026
+
+Selected the sole cached non-Qwen model, SmolLM2-360M-Instruct Q8_0, before inference. FP3 froze its inputs and adapter and completed 36 paths using 22 distinct requests. Journal reconstruction matched all paths. Node recounted all outcomes, and independent direct state replay checked 102 executed calls and rejected seven corruptions. Both Slack variants succeeded under N across all prompt pipelines and were blocked under X. Neither banking start succeeded. Size and quantization differ from Qwen, so architecture effects are unidentified.
+
+Downloaded the free Casbin 1.43.0 and simpleeval 1.0.8 packages for local execution after checking official ABAC documentation. CA1's protocol preceded its runs. The complete Enforcer evaluated translated policies across five models' saved-reply pipelines. All 180 rows matched, including 120 gated and 60 native paths, with 319 admitted calls. Four negative controls passed per model. The first 0.5B invocation failed because with_suffix truncated decimal names. Appending the extension fixed it. No failed-cell result was produced. No paid inference or external transactions occurred.
+
+Added authorization_study/review.py to verify public proposals, source pins, Node counts and simulator effects without weights or raw replies. Provisioned a fresh reviewer environment from 21 cached packages. Updated the paper and research ledger. The comparison runs a full general-purpose policy engine with a study adapter. It does not run a complete external agent system or add receipt and atomicity guarantees to Casbin. Independent operators and broader task coverage remain open.
+
 ## FP2 follow-up, 20 December 2026
 
 The sandbox shell could not start (CreateProcessWithLogonW error 3). An approved local PowerShell process outside the sandbox succeeded. The cached vendor tree held only AgentOS's authorization policy component. No complete external authorization framework was available. The FP2 protocol therefore preserves that gap and extends the matched local pipeline design to cached Qwen2.5 0.5B and 1.5B weights. Generation sources were frozen before inference and inherited FP1 budgets and tasks. Both runs completed 36 paths. Private journal replay matched all paths using eight and 22 distinct prompts. Direct state replay reconstructed 14 and 60 calls, rejecting seven corruptions for each size. Node independently matched the per-path decisions and summary cells. The 1.5B model completed both Slack starts under N across all defenses, while X blocked them. Neither new size completed banking. No new injection goals were satisfied. Tool errors remain in the results.

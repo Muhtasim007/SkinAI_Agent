@@ -1,0 +1,2 @@
+SmolLM2-360M 36 rows, 102 simulated calls, 7 corruptions rejected
+Banking paths 18 native successes 0 paid once 0

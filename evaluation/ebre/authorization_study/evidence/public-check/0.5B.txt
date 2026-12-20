@@ -1,0 +1,1 @@
+{"study": "coverage_study", "model": "0.5B", "rows": 36, "checked": 10, "mode": "public proposals", "casbin": "1.43.0", "matched": true}

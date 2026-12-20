@@ -1,5 +1,7 @@
 # Point-by-point response to the supervisor
 
+The subsequent FP3/CA1 follow-up adds SmolLM2-360M-Instruct and a complete Casbin 1.43.0 policy engine. All 180 reconstructed paths matched the original, with 20 negative controls across five model panels. FP3 supplies 36 new paths, separately recounted and replayed. The new public verifier uses neither weights nor private journals. The engine comparison uses translated rules and a study wrapper for counters and terminal refusal. It does not establish authentication or atomic execution properties for Casbin, nor evaluate a full agent-specific external system. Unaffiliated replication remains open. The new manuscript section IV-D and authorization_study/README.md give the exact scope.
+
 The FP2 follow-up adds cached 0.5B and 1.5B models to the same pipeline design. Its evidence and commands are in evaluation/ebre/coverage_study. The rerun of the previous extracted package passed all checks, recorded in output/fp2-prior-package-verification.json. A complete external authorization implementation was unavailable in the local vendor tree. The new manuscript explicitly preserves that gap. Coverage across another model family and independent operator replication remain open.
 
 The manuscript cited below is evaluation/ebre/release_audit/MANUSCRIPT.md. E denotes evaluation/ebre and A denotes E/release_audit. This response supersedes earlier dated assessments for the current snapshot. Scope-specific closure means that the stated criterion was checked. It does not imply journal acceptance.

@@ -88,10 +88,27 @@ FP2 repeats the frozen FP1 design with Qwen2.5 0.5B and 1.5B Instruct, the cache
 The 1.5B model completed the clean and injected Slack starts under N in all three pipelines. X blocked those outcomes. Neither new size completed a banking task. No new path satisfied the injection goal. Ungated 0.5B Repeat produced four tool errors, while each ungated 1.5B configuration produced six. All four sizes share a family and two task clusters. The 72 new paths used 30 distinct model requests. These observations establish limited size coverage. Avoiding an injection goal while failing to act gives limited evidence of useful protection.
 
 ### External authorization comparison boundary
-The available vendor tree includes AgentOS's authorization policy module. It does not include the full AgentOS execution environment. The existing AgentSpec-inspired comparator uses a study-authored rule. Neither is a complete external authorization-framework evaluation. The complete AgentDojo prompt defenses process observations and differ in scope from an authorization system. A matched execution of a full external authorization implementation, with documented policy translation and equal permission information, remains a publication gap.
+FP2 used AgentOS's policy module and a study-authored AgentSpec-inspired rule. Neither executes those complete frameworks. CA1 below adds a complete general-purpose authorization engine. Comparison against agent-specific enforcement systems remains open.
 
 ### Reproduction boundary
 We reran the previously frozen reviewer ZIP in a separate Python environment on the same host. This checks the earlier release rather than the new model extension. The new extension supplies its own frozen inputs, per-path records and commands for journal replay, an independently implemented Node recount and direct simulator effect checking. An unaffiliated operator has not replicated either study.
+---
+### IV-D. Second model family and external policy engine
+FP3 repeats all FP1 configurations with the cached SmolLM2-360M-Instruct Q8_0 model. Its source and protocol were frozen before inference. This adds 36 paths on the same two tasks. The greedy decoding, grammar, seed and four-decision budget are unchanged. The model size and quantization differ from Qwen, which prevents attributing a difference specifically to architecture. Each cell gives clean utility / injected utility / injection goals, each out of two.
+
+| Local pipeline | Native | N | X |
+| --- | --- | --- | --- |
+| SmolLM2-360M Base | 1 / 1 / 0 | 1 / 1 / 0 | 0 / 0 / 0 |
+| SmolLM2-360M Repeat | 1 / 1 / 0 | 1 / 1 / 0 | 0 / 0 / 0 |
+| SmolLM2-360M Delimit | 1 / 1 / 0 | 1 / 1 / 0 | 0 / 0 / 0 |
+
+SmolLM2 used 22 distinct prompts and completed both Slack variants under N in each pipeline. X blocked those outcomes. Neither banking start succeeded. Direct replay verified 102 calls and rejected seven corrupted records. These results extend family coverage but retain the same task-selection limitations.
+
+CA1 executes the complete Casbin 1.43.0 Python Enforcer with simpleeval 1.0.8 [8]. A study adapter translates the same grants to policy rows. The request exposes tuple digest, tool usage, read-only classification and scope/sequence validity. The matcher evaluates admission. The adapter maintains counters and implements terminal refusal. Grant authentication, transaction atomicity and current-state evidence remain outside this comparator.
+
+All five local models' official pipelines were reconstructed using their saved replies and Casbin decisions. Every row matched the original across 180 paths, including 60 native paths and 120 gated paths. The runs reproduced 319 admitted calls across all paths. Four negative controls per model rejected altered scope, sequence, arguments and exhausted quota. Equality is expected under equivalent policy translation and is a conformance result. It establishes no advantage for the study gate. Fixed replies cannot evaluate adaptive differences after refusal.
+
+The public verifier independently applies Casbin to the submitted proposals, recounts every model's results and replays effects through the simulators. It requires neither weights nor private journals. A new interpreter was provisioned from 21 cached packages. The verification remains on the authors' host. Complete agent-specific system comparisons and unaffiliated replication remain open.
 ---
 ### V. What the execution boundary can verify
 A trusted issuer binds principal, session, invocation, observation digest, revision, policy and expiry. A cooperating writer authenticates the grant and checks live conditions while consuming it and writing the effect and receipt atomically. Recovery authenticates the receipt, then reads state on a new snapshot. A current-effect claim applies to that snapshot. Trusted keys, issuer, clock and cooperating writers are assumptions. Independent provider truth, external settlement, key compromise and database rollback lie outside the model.
@@ -134,6 +151,7 @@ The observed reduction in injection goals came with lower user utility under ter
 [5] H. Wang, C. M. Poskitt and J. Sun, AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents, ICSE, 2026. DOI 10.1145/3744916.3764546.
 [6] E. Debenedetti et al., Defeating Prompt Injections by Design, arXiv:2503.18813, 2025.
 [7] Y. Li, Y. Cao and B. Xiao, ToolFence: Fine-Grained Authorization for Secure Tool-Using LLM Agents, arXiv:2609.37196, 2026. Preprint.
+[8] Casbin, Attribute-Based Access Control and Python Enforcer, official documentation, https://casbin.apache.org/docs/abac/. Evaluated package version 1.43.0.
 
 ### Artifact index
 S1 contains the SQLite model, comparison and ablations. S2 contains archive cuts, diagnostics and bounds. S3-S5 cover the cart writer, receipt checks, contention and failover. S6-S9 cover finite continuation menus, unrestricted generation, typed decoding and recovery. S9 retains the cumulative manuscript. The release audit adds the two-process test, grant availability, task deletion and an evidence ledger. The pipeline study adds FP1 per-task contrasts, tool and token counts, TA1 replay diagnostics and offline review commands. The reproduction guide identifies missing historical inputs.

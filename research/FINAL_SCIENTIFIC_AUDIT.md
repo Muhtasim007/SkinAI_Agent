@@ -1,5 +1,7 @@
 # Scientific audit, 18 December 2026
 
+The subsequent FP3/CA1 work adds a second model family and actual Casbin Enforcer execution. On 180 matched paths both engines agreed. This provides no advantage for the proposed gate under the translated policy. A fresh environment checks public decisions and effects. These are same-host checks. External agent frameworks, unaffiliated replication and broader tasks remain open. The dated results below describe their own earlier snapshots.
+
 The later FP2 follow-up extends size coverage within Qwen2.5 and reruns the prior reviewer package in its separate environment. The prior package passed all 17 core jobs and its additional checks. These are same-host observations. The complete external authorization comparison remains open because the inspected vendor tree contains only AgentOS's policy module. The manuscript distinguishes that component from a complete framework and from AgentDojo's complete prompt-defense configurations. See coverage_study/evidence/results.md for the new per-cell observations.
 
 **Decision: C. Major additional research work required for the intended journal.** See SUBMISSION_READINESS.md for the rationale and SUPERVISOR_RESPONSE.md for individual dispositions.

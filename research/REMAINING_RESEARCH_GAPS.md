@@ -1,5 +1,7 @@
 # Remaining research gaps
 
+CA1 now runs the complete Casbin Python policy engine with an explicit study adapter and matched local grants. All 180 paths agree with the study gate under equivalent rules. This is policy conformance, with no measured security advantage. Complete agent-specific enforcement systems remain an open comparison. FP3 adds SmolLM2 as a second family with differing size and quantization. The two selected task clusters remain the primary coverage limitation. Public proposal and simulator verification is available through authorization_study/review.py. Unaffiliated replication remains open.
+
 The FP2 follow-up adds the two cached Qwen sizes absent from FP1. All four sizes share a family and the same two task clusters. Full external authorization implementations remain unavailable in the inspected local vendor tree. The new source is evaluation/ebre/coverage_study. Its README distinguishes the prior release's extracted-package rerun from verification of the new extension.
 
 |Requirement|What remains to establish|Closure criterion|Status|

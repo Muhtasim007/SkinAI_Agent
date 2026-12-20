@@ -1,5 +1,7 @@
 # Local reproduction guide
 
+For FP3 and the complete Casbin engine comparison, use evaluation/ebre/family_study and authorization_study. A fresh Python 3.12 environment needs the benchmark packages.lock plus casbin==1.43.0 and simpleeval==1.0.8. All installation can use a populated offline cache. Run `python -X utf8 -B evaluation/ebre/authorization_study/review.py NEW_DIRECTORY --data PINNED_SOURCE_DIRECTORY`. This verifies all five models' public decisions, counts and simulator effects plus 17 core jobs. No model weights or private journals are needed. The prior frozen ZIPs predate these extensions. Independent operator replication remains open.
+
 The subsequent FP2 extension is documented in evaluation/ebre/coverage_study/README.md. The pipeline-audit tag and private ZIP below remain the original FP1 release. They do not include FP2. For the new model paths, use FP2's freeze.json, evidence and its commands. output/fp2-prior-package-verification.json records a new execution of the old extracted package. This is same-host reproduction.
 
 The current private release tag is pipeline-audit-2026-12-18. Resolve the revision with `git rev-parse 'pipeline-audit-2026-12-18^{commit}'`. The earlier supervisor-audit-2026-12-18 release retains its original report. The updated output/pipeline-verification.json records the checkout revision, commands and exit codes. Use a new output directory for each attempt. Run with assertions enabled and credentials unset.

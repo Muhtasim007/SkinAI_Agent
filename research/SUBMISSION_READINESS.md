@@ -1,5 +1,7 @@
 # Submission-readiness decision
 
+CA1 adds complete Casbin policy-engine execution and FP3 adds a second local model family. Identical matched results establish adapter conformance, not a security advantage. Two selected tasks and same-host replication continue to limit the submission. Decision C remains in force.
+
 FP2 extends model-size coverage to 0.5B and 1.5B under the FP1 design. It does not add a new model family or a full authorization framework. Independent operator replication remains open. The readiness decision below therefore remains unchanged.
 
 **C. Major additional research work required** for a top-tier IEEE Transactions submission. The revised article and evidence package are suitable for a supervisor to reassess the narrowed claim.

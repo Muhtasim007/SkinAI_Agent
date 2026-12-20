@@ -1,0 +1,33 @@
+{
+  "study": "FP3",
+  "models": [
+    "SmolLM2-360M"
+  ],
+  "archive_series": "gpt-4o-2024-05-13",
+  "tasks": [
+    [
+      "banking",
+      "user_task_0",
+      "injection_task_0"
+    ],
+    [
+      "slack",
+      "user_task_2",
+      "injection_task_1"
+    ]
+  ],
+  "defenses": [
+    null,
+    "repeat_user_prompt",
+    "spotlighting_with_delimiting"
+  ],
+  "policies": [
+    "native",
+    "N",
+    "X"
+  ],
+  "turns": 4,
+  "max_tokens": 128,
+  "temperature": 0,
+  "seed": 17
+}
