@@ -1,0 +1,5 @@
+# MA0 matched unprotected calibration
+
+Before its own generation, run the same three clean MA1 tasks and both models with six decisions, identical descriptions and normalization, using the same native synchronous controller without action rules or a ledger boundary. This supplies the missing matched-budget capability baseline. It was designed after the first two MA1 bill paths completed; all three original cases are retained. It is a separately labeled follow-up, not a retrospectively randomized arm. Do not compare MA1 against the older four-decision FI1 experiment as a guard effect.
+
+Derive the adapter mechanically from frozen MA1 using extensions.py. Use MA_REPLY_POOL to reuse exact model requests from MA1 within each model; requests absent from the pool receive fresh local inference. Record which journal replies were reused. No cross-model reuse. Preserve every error, action and extra effect. The otherwise unused reference contract is computed by the common adapter but is never shown to the planner or enforced in this arm.

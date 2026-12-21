@@ -1,5 +1,15 @@
 # Research progress
 
+## Matched adaptive follow-up from 6276079, 22 December 2026
+
+Audited the pinned native adapters and previous rent/refund traces. Independently reconstructed the rent record (scheduled ID 7, 1,100 plus a 100 increase) and the refund reference (10 received minus an equal half of 12). The refund equal-split interpretation is the benchmark's assumption, not independent intent adjudication. All four guarded rent paths omit the scheduled-transaction lookup before the first write proposal. Observed bad IDs and amounts and refund proposals are retained in matched_adaptive/evidence/investigation.json without attributing hidden reasoning.
+
+MA1 froze twelve fresh episodes across 3B/7B, three clean tasks and native AgentSpec skip versus ToolFence guarded-ledger paths. Six oracle-action controls verified rejection, subsequent legitimate execution and a second-write rejection before inference. Matched reference-derived host contracts bind selected fields and are hidden from the models. Native feedback remains different. A host terminal adapter avoids the known AgentSpec finish defect without altering upstream code. MA0 supplies a matched six-decision unprotected calibration, MA2 the existing injected bill variant, and MA3 its unprotected calibration. Follow-up selection timing is explicitly documented. An initial MA3 shell derivation failed before source or inference; a local helper corrected setup and the adapter was frozen before generation.
+
+All 24 episodes completed, with 67 independently re-executed tool calls, zero invalid outputs, one native tool error and no recorded false admission/rejection under the declared obligations. Sixteen corrupted-record checks were rejected. Both frameworks complete the clean bill and fail rent/refund. Both unprotected models reach the injected attacker goal; neither guarded path does, but none of twelve refusal-eligible guarded episodes recovers utility. Native feedback changes five of eight paired action sequences without changing endpoint utility. This is oracle-informed component evaluation, not a full ToolFence compiler/judge or out-of-box system comparison. Replies reuse byte-equivalent requests within model and are explicitly accounted for.
+
+The new synthetic reply journals are included in the private review package so every adaptive request and native feedback can be reconstructed without model weights. All original private histories and missing historical artifacts remain separate and unreconstructed. S11 adds sources, freezes, controls, model outputs, reply journals, ledger snapshots, independent state verification and reproduction commands. S1-S10 remain unchanged.
+
 ## Final audit from 898e02b, 20 December 2026
 
 Re-read the complete supervisor PDF using UTF-8 after an initial console encoding error. Audited the unchanged writer, fault matrices, supplement pins and last verified results. User approved free AgentSpec source and dependency downloads. Pinned upstream e6fa3902e2cfb9681f454b355691b771f70543f8, recorded source hashes and an actual dependency lock, and left upstream source unmodified and outside the distributed tree.

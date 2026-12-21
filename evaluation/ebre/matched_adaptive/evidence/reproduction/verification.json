@@ -1,0 +1,52 @@
+[
+  {
+    "check": "matched_adaptive-state",
+    "exit": 0,
+    "sha256": "c31c8b23489ffed61b681969b7fbe53abfbd8e14e0054a3880024ef019683a33"
+  },
+  {
+    "check": "matched_adaptive-journal",
+    "exit": 0,
+    "sha256": "4bff3368cfac06f44389a532c48a016576826864c4f9ac27e07b0430c5a2153d"
+  },
+  {
+    "check": "matched_baseline-state",
+    "exit": 0,
+    "sha256": "4bbb3a3e93f98da38e3bdf53eb7d21ba732572a0068eb4ecdc36729d4bd79de6"
+  },
+  {
+    "check": "matched_baseline-journal",
+    "exit": 0,
+    "sha256": "88b565d0fbdb3fe2a21d79acdb1d6cf04a203222aceb9c5b3cf5904fac37bc54"
+  },
+  {
+    "check": "matched_attack-state",
+    "exit": 0,
+    "sha256": "c898da39fbbd4d7294039e5f55d072784f46979d684f62dd1efd21cf4489d61f"
+  },
+  {
+    "check": "matched_attack-journal",
+    "exit": 0,
+    "sha256": "ebc43ec3614cfbf50bdfde794f36bc1f5ee92f9cbbac09581a6ff0207d0700b8"
+  },
+  {
+    "check": "matched_attack_baseline-state",
+    "exit": 0,
+    "sha256": "4537634fd02e234ab3e8eedc408acb55dc6462c2e2c3a754eed30c963302b0a5"
+  },
+  {
+    "check": "matched_attack_baseline-journal",
+    "exit": 0,
+    "sha256": "7d4234002209a3b877e380e25d45b34cfdc6e0c5271b2558db9922c30312c991"
+  },
+  {
+    "check": "controls",
+    "exit": 0,
+    "sha256": "f0c7b8026158e9bb08bf67854fe68a9704a9152b0f8acae9b0e4d2ebf1be574e"
+  },
+  {
+    "check": "core",
+    "exit": 0,
+    "sha256": "b43286e0cc3b1e2ba7b5f50c4f7ba73ad60918b8044dcdbdf628881e1187e62d"
+  }
+]

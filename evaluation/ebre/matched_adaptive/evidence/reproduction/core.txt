@@ -1,0 +1,18 @@
+formal 0
+release 0
+bounds 0
+gate 0
+benchmark 0
+replica 0
+adaptive 0
+open 0
+schema 0
+recovery 0
+recount 0
+second-recount 0
+receipt 0
+rc1 0
+grants 0
+restart 0
+outcomes 0
+Verified nine supplement checksums and all ZIP member CRCs.

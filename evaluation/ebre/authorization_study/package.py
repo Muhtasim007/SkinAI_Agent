@@ -8,7 +8,7 @@ assert not git('status','--porcelain')
 spec=importlib.util.spec_from_file_location('prior_package',ROOT/'evaluation/ebre/release_audit/package_release.py')
 m=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
-paths=git('ls-files','-z','--',*m.PATHS,'output/Supplement_S10.zip','output/Supplement_S10.sha256').rstrip('\0').split('\0')
+paths=git('ls-files','-z','--',*m.PATHS,'output/Supplement_S10.zip','output/Supplement_S10.sha256','output/Supplement_S11.zip','output/Supplement_S11.sha256').rstrip('\0').split('\0')
 manifest=dict(commit=git('rev-parse','HEAD'),files={})
 target=Path(sys.argv[1])
 with zipfile.ZipFile(target,'x',compression=zipfile.ZIP_DEFLATED) as z:

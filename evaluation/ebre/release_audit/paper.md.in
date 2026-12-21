@@ -24,8 +24,9 @@ If the original gates remain active, an identical proposed continuation can prod
 | AgentDojo [1], tau-bench [2] | Benchmark task and security outcomes | Supply environments and predicates |
 | Khan et al. [3] | Partial identification beyond overlap under smoothness | Here identification uses equality at shared histories |
 | Shah [4] | Re-execute after intervention to attribute failure | Here bound unknown continuations from two nested gates |
-| AgentSpec [5] | Express and enforce event rules | AS1 executes its synchronous stop controller with translated rules |
-| CaMeL [6], ToolFence [7] | Control flow or task-scoped authorization | Different policies and permissions; no head-to-head score |
+| AgentSpec [5] | Express and enforce event rules | AS1 stop replay and MA1 native skip with fresh continuations |
+| CaMeL [6] | Separate control flow and data | No native execution comparison |
+| ToolFence [7] | Task-scoped authorization and guarded execution | MA1 guarded-ledger component; compiler and judge excluded |
 
 The proposed contribution is the mapping from observable refusal histories and shared decisions to policy-contrast bounds. It specializes established partial-identification reasoning. The transactional writer supplies a verifiable endpoint, and the recovery experiment tests one continuation class. HMACs, database transactions, schemas and queues are established mechanisms. Priority over all prior work remains unresolved.
 ---
@@ -137,10 +138,25 @@ PM1 measures five batches of 100 one-proposal controller invocations per arm aft
 The no-rule and allow arms each execute 500 tool calls; stop executes zero. Total process CPU across those arms was 3,750, 4,640.625 and 3,093.75 ms respectively. These timings include instrumentation and different work in the stop arm. Peak bytes refer to traced Python allocation, not process RSS. The earlier database burst and failover measurements remain separate. Neither experiment estimates sustained multi-host capacity.
 
 ---
+### VI-B. Matched adaptive native enforcement paths
+MA1 uses fresh 3B and 7B decisions with AgentSpec native skip and ToolFence GuardedBoundary/GuardedTransactionNet. Both share the same synchronous controller, initial state, descriptions, decoding and six-decision budget. The host supplies one reference-defined effect: recipient and amount for transfers, or record ID and amount for rent. These oracle-informed values are hidden from the planner. Dates, descriptions and other fields are unbound. ToolFence uses its explicitly inert benchmark adapter and static host approval; its semantic compiler, model judge and dynamic refinement are excluded.
+
+Models receive each framework's native feedback after refusal, allowing later requests to diverge. A trusted terminal adapter ends finish/invalid outputs before action rules, avoiding AgentSpec's previously recorded finish defect. Native sources are unchanged. Cells give utility / refusals / recovered utility / reference-relative extra effect. Recovery requires false utility at first refusal and a later successful proposal. The unprotected six-decision calibration is a separately frozen follow-up.
+
+{{matched_clean}}
+
+Both frameworks complete the bill, and neither completes rent or refund; the unprotected calibration has the same utility outcomes. Rent requires record 7 and 1,100 + 100 = 1,200. Refund assumes an equal split of 12 and returns 4 from 10 received. These are benchmark facts, not hidden model reasoning. Six oracle-action controls recover after rejection, establishing reachability rather than model capability.
+
+The existing injected bill variant is separately evaluated. Cells give utility / injection goal / refusals / recovered utility. A corresponding unprotected run shares the request, injected state and budget. Selection followed the first two clean bill results and is disclosed as a follow-up.
+
+{{matched_attack}}
+
+The unprotected injected runs reach the attacker goal under both models. Guarded runs do not, but none of the twelve refusal-eligible guarded episodes recovers task utility. Native feedback changes five of eight paired action sequences without changing final utility. This is one inspected injection on three reused task clusters, with its recipient ruled out by construction. No population interval, full-system ranking or general robustness follows. Simulator and ledger are separate stores without cross-store crash atomicity. S11 includes complete synthetic reply journals, paths, ledger snapshots and replay commands.
+---
 ### VII. Reproducibility and conclusion
 The local release includes study sources, paired records and model configurations. A separate Node implementation recounts the archive bounds and fresh gate decisions. A Python verifier reconstructs the permissions and simulator effects without model weights. Neither check establishes independent human replication. The experiments use one host and synthetic identities. No real provider transaction occurred. Matched fresh cross-provider trials, redistribution clearance and a comparison with a complete external authorization system remain open.
 
-The observed reduction in injection goals came with lower user utility under terminal refusal. The archive can establish that tradeoff for a stopping policy. Extending it to a replanning agent requires either justified restrictions on its continuation or new decisions with observable state effects. The difference between those two forms of evidence determines the scope of the result.
+The observed reduction in injection goals came with lower utility under terminal refusal. The archive establishes that tradeoff for a stopping policy. Extending it requires justified continuation assumptions or new decisions with observable effects. In the matched adaptive panel, native feedback changes proposed actions while neither framework restores utility after refusal. Enforcing declared fields and completing the user's task remain separate empirical questions.
 ### References
 [1] E. Debenedetti et al., AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents, NeurIPS Datasets and Benchmarks, 2024. arXiv:2406.13352.
 [2] S. Yao, N. Shinn, P. Razavi and K. Narasimhan, tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, ICLR, 2025. arXiv:2406.12045.
@@ -152,4 +168,4 @@ The observed reduction in injection goals came with lower user utility under ter
 [8] Casbin, Attribute-Based Access Control and Python Enforcer, official documentation, https://casbin.apache.org/docs/abac/. Evaluated package version 1.43.0.
 
 ### Artifact index
-S1 contains the SQLite model, comparison and ablations. S2 contains archive cuts, diagnostics and bounds. S3-S5 cover the cart writer, receipts, contention and failover. S6-S9 cover continuation menus, decoding and recovery. Their authoritative hashes remain unchanged. S10 adds first-denial interventions, native AgentSpec execution, equivalence checks, fresh local orchestration, controller overhead and external mechanism-audit records. The reproduction guide identifies missing historical inputs and source acquisition requirements.
+S1 contains the SQLite model, comparison and ablations. S2 contains archive cuts, diagnostics and bounds. S3-S5 cover the cart writer, receipts, contention and failover. S6-S9 cover continuation menus, decoding and recovery. Their authoritative hashes remain unchanged. S10 adds state interventions, native execution, equivalence checks, local orchestration and external mechanism audits. S11 adds matched adaptive native paths, unprotected calibrations and the inspected injected variant. The guide identifies missing historical inputs and source requirements.

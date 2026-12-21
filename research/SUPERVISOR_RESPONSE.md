@@ -1,5 +1,11 @@
 # Point-by-point response to the supervisor
 
+## Matched adaptive update from 6276079
+
+S11 adds MA1 fresh adaptive native AgentSpec skip and ToolFence guarded-ledger paths, with matched model, initial states, reference-defined permissions and six-decision budgets. Native feedback is intentionally retained, so later proposals can diverge. All 24 paths, including separately frozen clean and injected unprotected calibrations, are preserved. Both models reach the injected goal without a guard; guarded paths block it under a recipient-bound contract but do not recover utility. No guarded rent/refund episode succeeds. Six oracle-action controls establish native recovery reachability, not model capability.
+
+This addresses the earlier limitation of fixed-response framework comparisons within the supported component paths. It does not compare full ToolFence semantic compilation, LLM adjudication or dynamic refinement. Permission values are oracle-informed; dates, descriptions and other fields remain unbound, so zero goals cannot establish general robustness. The three reused task clusters and inspected injected variant do not justify a framework ranking or population estimate. Independent state/native-trajectory replay, synthetic reply journals and native ledger snapshots are provided. Unaffiliated replication and the historical missing-ledger limitation remain open.
+
 ## Final audit from 898e02b
 
 The new Supplement S10 source is evaluation/ebre/final_audit. It preserves S1-S9 unchanged and records DI1, AS1, EQ1, FI1 and PM1. The final release identity is the local supervisor-final-audit-2026-12-20 tag. Resolve its commit when reproducing. Scope-specific verification does not imply journal readiness or independent operator replication.

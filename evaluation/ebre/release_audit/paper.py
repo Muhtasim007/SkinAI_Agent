@@ -91,6 +91,10 @@ def build():
     md=md.replace('{{fresh}}',table(['Model/task','ReAct utility','Observe utility','ReAct calls','Observe calls'],fresh))
     timings=json.loads((audit/'evidence/pm1/summary.json').read_bytes())
     md=md.replace('{{overhead}}',table(['Rule arm','Median us','p95 us','Python peak bytes'],[[k,round(v['median_us'],1),round(v['p95_us'],1),v['peak_traced_bytes']] for k,v in timings.items()]))
+    spec=importlib.util.spec_from_file_location('matched_analysis',BASE/'matched_adaptive/analyze.py')
+    matched=importlib.util.module_from_spec(spec);spec.loader.exec_module(matched)
+    md=md.replace('{{matched_clean}}',table(['Model/task','Unprotected','AgentSpec skip','ToolFence ledger'],matched.rows()))
+    md=md.replace('{{matched_attack}}',table(['Model','Unprotected','AgentSpec skip','ToolFence ledger'],matched.attack_rows()))
     marker = "![Terminal contrasts and shared-fallback bounds in percentage points](policy-intervals.svg)"
     md = md.replace("{{figure}}",marker)
     assert "{{" not in md

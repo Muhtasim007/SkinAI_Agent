@@ -1,5 +1,7 @@
 # Submission-readiness decision
 
+S11 closes the fixed-response limitation for the specifically evaluated native adaptive component paths. It does not establish a complete-system comparison or successful local-model recovery. Utility remains tied across frameworks, and both fail rent/refund even with a larger matched budget. The one injected scenario is excluded by the provided contract and cannot establish general robustness. Decision C remains.
+
 The final audit adds supported-path native AgentSpec execution, first-denial state interventions, a finite equivalence check, fresh local orchestration and an instrumented controller microbenchmark. It also finds upstream wildcard/finish incompatibilities and retains failed banking cases. These strengthen traceability and negative-result interpretation. They do not establish methodological priority, general refinement, adaptive security transfer, external settlement or unaffiliated replication. The decision remains C.
 
 CA1 adds complete Casbin policy-engine execution and FP3 adds a second local model family. Identical matched results establish adapter conformance, not a security advantage. Two selected tasks and same-host replication continue to limit the submission. Decision C remains in force.

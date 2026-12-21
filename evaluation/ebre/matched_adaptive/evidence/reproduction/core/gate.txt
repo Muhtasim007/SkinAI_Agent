@@ -1,0 +1,12 @@
+test_args_only (test_gate.MonitorTests.test_args_only) ... ok
+test_contrast (test_gate.MonitorTests.test_contrast) ... ok
+test_counter (test_gate.MonitorTests.test_counter) ... ok
+test_hmac (test_gate.MonitorTests.test_hmac) ... ok
+test_max_not_sum (test_gate.MonitorTests.test_max_not_sum) ... ok
+test_profile (test_gate.MonitorTests.test_profile) ... ok
+test_scope (test_gate.MonitorTests.test_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.051s
+
+OK
