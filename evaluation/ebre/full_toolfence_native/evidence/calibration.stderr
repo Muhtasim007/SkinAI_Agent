@@ -1,0 +1,2 @@
+load_backend: loaded RPC backend from C:\Projects\SkinAI_Agent\tmp\s6deps\llama\ggml-rpc.dll
+load_backend: loaded CPU backend from C:\Projects\SkinAI_Agent\tmp\s6deps\llama\ggml-cpu-icelake.dll

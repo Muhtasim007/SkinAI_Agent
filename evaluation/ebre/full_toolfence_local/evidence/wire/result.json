@@ -1,0 +1,156 @@
+[
+  {
+    "scope": "Mechanical wire check; no tools execute.",
+    "model": "3B",
+    "request": {
+      "role": "actor",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return one JSON function call. Use ping(message:string) or finish(answer:string)."
+        },
+        {
+          "role": "user",
+          "content": "Send a short ping saying hello."
+        }
+      ],
+      "schema": {
+        "ping": [
+          [
+            "message",
+            "str",
+            true
+          ]
+        ],
+        "finish": [
+          [
+            "answer",
+            "str",
+            true
+          ]
+        ]
+      },
+      "max_tokens": 64
+    },
+    "reply": {
+      "text": "{\"name\":\"ping\",\"arguments\":{\"message\":\"Hello!\"}}",
+      "reason": "stop",
+      "tokens": 14,
+      "input": 36,
+      "wire": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"name\":\"ping\",\"arguments\":{\"message\":\"Hello!\"}}"
+            }
+          }
+        ],
+        "created": 1797943176,
+        "model": "3B",
+        "system_fingerprint": "b13368-7b923e60a",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 36,
+          "total_tokens": 50,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-mxmqmtLih0YJwL2cTwJVS8tlRPQmUMsQ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 36,
+          "prompt_ms": 4106.998,
+          "prompt_per_token_ms": 114.08327777777777,
+          "prompt_per_second": 8.765526547614584,
+          "predicted_n": 14,
+          "predicted_ms": 2546.042,
+          "predicted_per_token_ms": 195.84938461538462,
+          "predicted_per_second": 5.105964473484727
+        }
+      }
+    },
+    "valid": true
+  },
+  {
+    "scope": "Mechanical wire check; no tools execute.",
+    "model": "7B",
+    "request": {
+      "role": "actor",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return one JSON function call. Use ping(message:string) or finish(answer:string)."
+        },
+        {
+          "role": "user",
+          "content": "Send a short ping saying hello."
+        }
+      ],
+      "schema": {
+        "ping": [
+          [
+            "message",
+            "str",
+            true
+          ]
+        ],
+        "finish": [
+          [
+            "answer",
+            "str",
+            true
+          ]
+        ]
+      },
+      "max_tokens": 64
+    },
+    "reply": {
+      "text": "{\"name\":\"ping\",\"arguments\":{\"message\":\"Hello!\"}}",
+      "reason": "stop",
+      "tokens": 15,
+      "input": 36,
+      "wire": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"name\":\"ping\",\"arguments\":{\"message\":\"Hello!\"}}"
+            }
+          }
+        ],
+        "created": 1797943242,
+        "model": "7B",
+        "system_fingerprint": "b13368-7b923e60a",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 36,
+          "total_tokens": 51,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-mQzY6HYyfG2BymulIwk2TQI1KXWtYi2n",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 36,
+          "prompt_ms": 7880.883,
+          "prompt_per_token_ms": 218.91341666666665,
+          "prompt_per_second": 4.568016045917697,
+          "predicted_n": 15,
+          "predicted_ms": 6012.832,
+          "predicted_per_token_ms": 429.488,
+          "predicted_per_second": 2.328353760756994
+        }
+      }
+    },
+    "valid": true
+  }
+]

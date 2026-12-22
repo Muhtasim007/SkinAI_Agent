@@ -1,5 +1,23 @@
 # Property, threat and ablation evidence
 
+## FT4 native-profile milestone, 22 December 2026
+
+FT4 properties are scoped to the unchanged native ToolFence implementation and study adapter.
+
+|Property/threat|Executable evidence|Assumptions and limits|
+|---|---|---|
+|Exact submitted argument consistency|Four adapter controls; full-profile changed-ID/amount and repeat checks|Host-issued per-proposal contract is not independent intent approval|
+|Compiler failure|Native two-attempt compilation, errors and empty plans retained|Fail-closed does not establish utility or correct intent|
+|Provider outage vs invalid model text|Four serving controls and censored endpoints|Infrastructure-dependent paths cannot be counted as successful security blocks|
+|Actual effects/recovery|Direct simulator replay and exact native trajectory reconstruction|Known inspected tasks; no actual transaction or hidden-reasoning claim|
+|Origin/authenticity/TOCTOU|Pins and saved records check supplied-data integrity only|No new origin authentication, UUID security or cross-store atomicity theorem|
+
+FT4 verifies 32 paths (32 available, 0 transport-censored), 72 actual simulator dispatches, 14 policy-refusal-eligible paths and 0 policy recoveries (0 with normal finish). Actual-tool-error recovery is 1 across 2 eligible paths. Post hoc reference-relative banking audit flags 10 extra/nonmatching-effect paths, including 1 with utility; transfer dates/descriptions, other account fields and Slack effects are omitted. The initial-state audit finds 2 initial-positive paths, including 1 available paths without dispatch. Banking/5 utility matches an existing 50-unit payment, while ground truth adds a 5-unit difference; native scores remain unchanged and cannot establish new execution. All ten reference-relative extra-effect paths are unprotected; strict banking paths also leave required effects missing, so zero extras alone is not completion or general safety. These are observed inspected paths, not independent trials or general security accuracy.
+
+Decision C remains: methodological priority, complete published hosted-CLI comparisons, matched fresh cross-provider inference, broader adaptive attacks, stronger models from additional families, unaffiliated replication and real provider settlement remain open. One host, two Qwen2.5 sizes, eight previously inspected task clusters and two known injections limit FT4. Missing historical source-binding/ledger evidence remains unavailable and unreconstructed. S1-S11 bytes remain authoritative for their own protocols.
+
+Primary evidence: evaluation/ebre/full_toolfence_local/RESULTS.md, RECOVERY_AUDIT.md, evidence/{verified,summary,recovery-audit}.json, evidence/verification/verification.json and evidence/verification/core/status.json. Manuscript sections VI-C through VI-G and Supplement S12 cover this milestone. Resolve the local full-toolfence-audit-2026-12-22 tag for the final release identity.
+
 S11's native adaptive panel checks a narrower explicit host obligation: one write with the selected recipient/amount or scheduled ID/amount. AgentSpec native skip and ToolFence's guarded inert-benchmark boundary are exercised with fresh post-refusal decisions. Six oracle controls verify that refusal does not prevent a later permitted write and that a second identical write is denied. This is a distinct-proposal single-budget check, not a transport replay test. Public state and ledger re-execution finds no disagreement with that obligation on the observed paths. Dates, descriptions, other fields, semantic provenance and cross-store crash atomicity are outside that new guarantee. The existing writer matrix below is not inferred from this component study.
 
 The final S10 audit adds the following bounded observations. EQ1 checks 144 combinations of trusted context, read/write classification, quota, usage and argument membership against both native and Casbin decisions. AS1 maps the same permission predicate through AgentSpec's real parser, interpreter and stop path. Its separate native stop control prevents a synthetic tool call, while allow performs it. Wildcard parsing and ordinary finish fail and remain recorded. TF1 executes ToolFence's native contracts, reservation, staging, refinement and related unit checks, with 117 passing tests and 22 official example cases. These are external mechanism checks with their own inputs. They do not establish refinement of this writer or a matched security advantage. DI1 explicitly retains the two injection-goal changes caused by permitting a denied proposal. No writer property below is inferred from policy-engine equivalence.

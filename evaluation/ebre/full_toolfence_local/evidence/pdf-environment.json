@@ -1,0 +1,26 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "reportlab": "4.4.9",
+    "pillow": "13.0.0",
+    "charset-normalizer": "3.5.2",
+    "pypdf": "6.21.4"
+  },
+  "poppler_version": "pdftoppm version 26.07.0\nCopyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+  "pdf_sha256": "b148a9237e934ab33cb22f4ac0c751d4d4cbc3d9a075ec9911056953b8140062",
+  "visual_review": {
+    "pages": 17,
+    "changed_pages": [
+      1,
+      2,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "scope": "Rendered with Poppler; changed pages checked for layout and glyph legibility."
+  }
+}

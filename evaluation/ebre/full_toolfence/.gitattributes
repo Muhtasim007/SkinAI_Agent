@@ -1,0 +1,4 @@
+* -text
+evidence/** -text -whitespace
+freeze.json -text
+upstream.json -text

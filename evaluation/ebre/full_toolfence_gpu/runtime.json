@@ -1,0 +1,15 @@
+{
+  "release": "b7262",
+  "build_commit": "d8b5cdc4f",
+  "url": "https://github.com/ggml-org/llama.cpp/releases/download/b7262/llama-b7262-bin-win-vulkan-x64.zip",
+  "archive": "vulkan.zip",
+  "sha256": "0541bdfa2197c3defdc3cccad95e9534050de854dcf19a98ec24fc4561823654",
+  "directory": "gpu",
+  "device": "Vulkan0",
+  "device_name": "Intel(R) Iris(R) Xe Graphics",
+  "driver_version": "32.0.101.7088",
+  "gpu_layers": 99,
+  "threads": 3,
+  "context": 16384,
+  "selection": "Synthetic prefill only; no GPU task result used. One repetition, CPU concurrent with GPU calibration; not an end-to-end speedup estimate."
+}

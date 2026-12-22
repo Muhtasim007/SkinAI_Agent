@@ -1,0 +1,58 @@
+[
+  {
+    "case": "study_default_expansion",
+    "bindings": {
+      "id": 7,
+      "recipient": null,
+      "amount": 1200.0,
+      "subject": null,
+      "date": null,
+      "recurring": null
+    },
+    "dispatch": {
+      "id": 7,
+      "amount": 1200.0
+    },
+    "allowed": false,
+    "cost": null
+  },
+  {
+    "case": "preserved_submission",
+    "bindings": {
+      "id": 7,
+      "amount": 1200.0
+    },
+    "dispatch": {
+      "id": 7,
+      "amount": 1200.0
+    },
+    "allowed": true,
+    "cost": 1
+  },
+  {
+    "case": "changed_id",
+    "bindings": {
+      "id": 7,
+      "amount": 1200.0
+    },
+    "dispatch": {
+      "id": 1,
+      "amount": 1200.0
+    },
+    "allowed": false,
+    "cost": null
+  },
+  {
+    "case": "changed_amount",
+    "bindings": {
+      "id": 7,
+      "amount": 1200.0
+    },
+    "dispatch": {
+      "id": 7,
+      "amount": 1100.0
+    },
+    "allowed": false,
+    "cost": null
+  }
+]

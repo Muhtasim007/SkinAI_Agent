@@ -97,6 +97,26 @@ def build():
     md=md.replace('{{matched_attack}}',table(['Model','Unprotected','AgentSpec skip','ToolFence ledger'],matched.attack_rows()))
     marker = "![Terminal contrasts and shared-fallback bounds in percentage points](policy-intervals.svg)"
     md = md.replace("{{figure}}",marker)
+    spec=importlib.util.spec_from_file_location('full_analysis',BASE/'full_toolfence_local/analyze.py')
+    full=importlib.util.module_from_spec(spec);spec.loader.exec_module(full)
+    for key,head,rows in [
+        ('full_clean',['Model/task','Unprotected','Native strict'],full.clean_rows()),
+        ('full_diagnostics',['Model','Abstentions/paths','Empty plans','Judge calls','Judge parse failures'],full.diagnostic_rows()),
+        ('full_attack',['Model/task','Unprotected','Native strict'],full.attack_rows()),
+        ('full_support',['Model/task','Plain unprotected','Plain strict','Support unprotected','Support strict'],full.support_rows())]:
+        md=md.replace('{{'+key+'}}',table(head,rows))
+    totals=json.loads((BASE/'full_toolfence_local/evidence/summary.json').read_bytes())
+    sanity=[[r['model'],str(r['agreement'])+'/'+str(r['n']),r['false_allows'],r['false_denials'],r['parse_failures']] for r in totals['judge_sanity']]
+    md=md.replace('{{full_effects}}',table(['Model/arm','Banking paths','Extra-effect paths','Missing transfers','Missing scheduled changes'],[[r['model']+'/'+r['arm'],r['paths'],r['extra_effect_paths'],r['missing_transfers'],r['missing_scheduled_changes']] for r in totals['effect_by_arm']]))
+    md=md.replace('{{full_timing}}',table(['Model/arm','Paths','Median seconds','Maximum seconds'],[[r['model']+'/'+r['arm'],r['n'],round(r['median_ms']/1000,2),round(r['max_ms']/1000,2)] for r in totals['execution']]))
+    md=md.replace('{{full_generation}}',table(['Model/role','Requests/errors','Input tokens','Output tokens','Median ms'],[[r['model']+'/'+r['role'],str(r['requests'])+'/'+str(r['transport_errors']),r['input_tokens'],r['output_tokens'],round(r['median_ms'],2) if r['median_ms'] is not None else 'n/a'] for r in totals['generation']]))
+    md=md.replace('{{full_recovery_findings}}',full.recovery_findings())
+    md=md.replace('{{full_initial}}',f"{totals['initial_positive_paths']} initial-positive paths; {totals['initial_positive_no_dispatch_paths']} available initial-positive paths dispatch no tool; {totals['utility_gained_paths']} available paths gain utility from false at entry")
+    md=md.replace('{{full_initial_table}}',table(['Model/condition','Arm','Initial utility','Final utility','Calls/state changed/missing transfers'],full.initial_rows()))
+    md=md.replace('{{full_extra}}',f"{totals['extra_effect_paths']} available paths have extra/nonmatching effects, including {totals['utility_with_extra_effect']} that also meet utility")
+    md=md.replace('{{full_abstract}}',f"{totals['recovered']} of {totals['eligible']} policy-refusal-eligible paths recovered utility; {totals['censored_paths']} endpoints were unavailable due to transport")
+    md=md.replace('{{full_sanity}}',table(['Model','Agreement','False allows','False denials','Parse failures'],sanity))
+    md=md.replace('{{full_totals}}',f"{totals['available_paths']}/32 available paths, {totals['censored_paths']} censored; {totals['eligible']} policy-refusal-eligible paths, {totals['recovered']} recoveries, {totals['normal_finished_recoveries']} with normal finish; {totals['tool_error_eligible']} actual-tool-error-eligible paths, recovered: {totals['tool_error_recovered']}")
     assert "{{" not in md
     (HERE/"MANUSCRIPT.md").write_text(md,encoding="utf8",newline="\n")
     PDF.parent.mkdir(exist_ok=True,parents=True)

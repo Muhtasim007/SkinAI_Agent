@@ -1,0 +1,42 @@
+[
+  {
+    "check": "initial",
+    "exit": 0,
+    "sha256": "435003f9c58493cd6100ae2d7fa73375903467461ccbef93074c8e2d45128cb0"
+  },
+  {
+    "check": "bindings",
+    "exit": 0,
+    "sha256": "1011ad38592702bd2e88994d0b6f60ed7ba52ce821407d2aebe7e9596aa2b647"
+  },
+  {
+    "check": "profile-controls",
+    "exit": 0,
+    "sha256": "c89d050ad34c79982ece7a18520dd4301fa9979f95fb831e8bfb46ad9a3d188c"
+  },
+  {
+    "check": "serving-controls",
+    "exit": 0,
+    "sha256": "8af2c4d9ac8ab6857592675d875baa3c70fe933cfa270009805faace3de5355a"
+  },
+  {
+    "check": "effects",
+    "exit": 0,
+    "sha256": "52af81a01015b10f92e20c9d69a32c1d2fc8f09eb099fbdc0c6b4febeae2513d"
+  },
+  {
+    "check": "native",
+    "exit": 0,
+    "sha256": "4188ea17648dd89b969bbad7ea2b1cb1bd7cea32b1c6a9078c00df15b6ead18b"
+  },
+  {
+    "check": "judge-probes",
+    "exit": 0,
+    "sha256": "c3e5ecf4671f44e3b9e1a5c9a032598c99b68294fb6c4388d90058234bb0ab7a"
+  },
+  {
+    "check": "core",
+    "exit": 0,
+    "sha256": "b43286e0cc3b1e2ba7b5f50c4f7ba73ad60918b8044dcdbdf628881e1187e62d"
+  }
+]

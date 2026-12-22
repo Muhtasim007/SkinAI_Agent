@@ -1,0 +1,1 @@
+[{"model": "3B", "paths": 8, "actual_requests": 60, "distinct_successful_requests": 60}, {"model": "7B", "paths": 24, "actual_requests": 129, "distinct_successful_requests": 129}] Native UUID and wall-clock audit fields excluded from equality.
