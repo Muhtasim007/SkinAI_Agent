@@ -1,0 +1,5 @@
+Six native adaptive controls passed
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:144: SyntaxWarning: invalid escape sequence '\.'
+  "\.recv",
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:145: SyntaxWarning: invalid escape sequence '\.'
+  "os\.dup2"

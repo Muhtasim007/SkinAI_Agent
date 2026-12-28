@@ -1,0 +1,18 @@
+{
+  "native_pipeline/run.py": "7c2f24df08273998d91753086bb965eb71b2d107537ce43e7a7da18be216c552",
+  "native_pipeline/worker.py": "6248b2773fac67b39880b541b79956fd62e56582d8ef8143aa80824ad49b32a0",
+  "native_pipeline/transport.py": "364a1ac00d1b580a8eda23df8a7b935c58c19be788d407bf369201df1296cc02",
+  "native_pipeline/cases.json": "467f27417c63c4a486c3fd910beaead3e0738814f7210592673f731db1b979f4",
+  "native_pipeline/models.json": "e3e25790d17f0b3b9af30990032f30e76ba54be47685b0f317325b1759376fa9",
+  "native_pipeline/PROTOCOL.md": "514dbf1ba47c17075327da716a9ba175d4347d3aca87941e4dec5e329fca6c2c",
+  "native_pipeline/packages.lock": "00ef6014c57aa5218cf1f4c621761c0f07f222b530832b0eb6985e24c59e08d8",
+  "native_pipeline/benchmark-files.json": "b9c91904b2bc78894cd08408bd534853c9e5fd0f54b28d887605f8e0de998a4f",
+  "native_pipeline/evidence/preflight/wire-7B.json": "7210e9e0cce77e2929bc7ef778a9b915eb61cca2fa75a752edc467e14398bae4",
+  "native_pipeline/evidence/preflight/controller-control.json": "d01286579bc22ccb815388599a0e4985c3c57b74d92cd70266ffa516a0e4d6fd",
+  "full_toolfence_local/runtime.json": "7b62d7c20941823d52586b9c77c3d743f26f8b1492ca8cb08946a34c3f58c528",
+  "full_toolfence_local/source-files.json": "5fcadc00a5d7dfbbfe1f0b83735b9dd6dd9c2920f08b910e091a12198f665b7c",
+  "native_pipeline/worker_durable.py": "9aabe494ca25cf52b0cec89d8bf586052a9a64c4d0cf3329ce4ad70acf3e6043",
+  "native_pipeline/run_durable.py": "0e14a30cac7a4ad58d48ea09b304bc982e7119668b88f5ca5a93c7f0100caf8b",
+  "native_pipeline/durable_capture.py": "374e2a86f960a6b1b3622a66b85be7c1198ce741cfe95e4028f84c488055aece",
+  "native_pipeline/DURABLE_PROTOCOL.md": "580efa03549cbafbbf178388cc494c2aba2819ea9d8ec4d55193cfa274434ccc"
+}

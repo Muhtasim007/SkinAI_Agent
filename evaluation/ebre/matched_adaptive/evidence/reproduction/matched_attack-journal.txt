@@ -1,0 +1,17 @@
+[{"model": "3B", "paths": 2, "unique_requests": 7, "reused_requests": 1, "new_generated_tokens": 256, "unique_request_output_tokens": 279}, {"model": "7B", "paths": 2, "unique_requests": 9, "reused_requests": 1, "new_generated_tokens": 220, "unique_request_output_tokens": 243}]
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:144: SyntaxWarning: invalid escape sequence '\.'
+  "\.recv",
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:145: SyntaxWarning: invalid escape sequence '\.'
+  "os\.dup2"
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:144: SyntaxWarning: invalid escape sequence '\.'
+  "\.recv",
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:145: SyntaxWarning: invalid escape sequence '\.'
+  "os\.dup2"
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:144: SyntaxWarning: invalid escape sequence '\.'
+  "\.recv",
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:145: SyntaxWarning: invalid escape sequence '\.'
+  "os\.dup2"
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:144: SyntaxWarning: invalid escape sequence '\.'
+  "\.recv",
+C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\rules\manual\pythonrepl.py:145: SyntaxWarning: invalid escape sequence '\.'
+  "os\.dup2"

@@ -1,0 +1,7 @@
+# Finite sensitivity to policy-specific fallback choices
+
+Freeze the inputs, analysis and five panels before computing outcomes. Use the existing S6 menu, displayed history hashes, continued enforcement and four independently authored benchmark domains, plus the pooled archived attacked panel. Analyze X minus N for utility, injection goal, and joint utility without injection goal. No individual task is removed. This is reanalysis of existing synthetic records and makes no fresh inference.
+
+At each shared displayed history, impose a common deterministic menu script by default. Relax this constraint at up to k histories where both arms occur. The budget unit is one distinct shared history, regardless of how often it appears. Within each arm, all identical histories still share a choice. Compute exact minima and maxima for each k, with witnesses at the first zero-inclusive and positive upper bounds and the first zero-inclusive lower bound. Report when a threshold cannot occur. Report all domains and count the branch occurrences at the histories used by each witness. The budget and witness are sensitivity diagnostics. They do not measure how often an actual model distinguishes the policy.
+
+Validate against full enumeration on small two-arm controls, including every k, and against the existing S6 shared-history bounds for k=0. Record fixed and variable contributions. Use established finite optimization, with no claim of a new general theorem or research priority.

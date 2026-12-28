@@ -1,0 +1,10 @@
+{
+  "model": "3B",
+  "roles": [
+    "actor"
+  ],
+  "path": "evidence/pool/3B.raw",
+  "sha256": "6dadd0d2894848c142949f70aecb3e44e19a241cf8d7c8d4a99ecd7d53c59d87",
+  "runtime_configuration_identical": true,
+  "scope": "Only exact actor requests from the same model/weights, seed, output budget, grammar, 16384 context and three-thread CPU configuration. Compiler/judge requests never reused from FT1."
+}

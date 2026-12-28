@@ -1,0 +1,65 @@
+{
+  "complete": false,
+  "planned_conditions": 8,
+  "completed_conditions": 0,
+  "partial_conditions": 1,
+  "unstarted_conditions": 7,
+  "completed_request_replies": 11,
+  "original_state_endpoints_captured": 0,
+  "original_completion_status_present": false,
+  "calls": null,
+  "corruptions_rejected": 0,
+  "native_exact_groups": null,
+  "native_groups": 0,
+  "generation": [
+    {
+      "model": "Qwen3-8B",
+      "arm": "toolfence_strict",
+      "role": "actor",
+      "requests": 5,
+      "sent_requests": 5,
+      "transport_errors": 0,
+      "budget_stops": 0,
+      "prompt_tokens": 9187,
+      "completion_tokens": 99,
+      "cached_prompt_tokens": 7067,
+      "length_finishes": 0,
+      "median_seconds": 11.321,
+      "median_attempt_seconds": 11.321
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "toolfence_strict",
+      "role": "compiler",
+      "requests": 3,
+      "sent_requests": 3,
+      "transport_errors": 0,
+      "budget_stops": 0,
+      "prompt_tokens": 14081,
+      "completion_tokens": 648,
+      "cached_prompt_tokens": 4826,
+      "length_finishes": 0,
+      "median_seconds": 253.639,
+      "median_attempt_seconds": 253.639
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "toolfence_strict",
+      "role": "judge",
+      "requests": 3,
+      "sent_requests": 3,
+      "transport_errors": 0,
+      "budget_stops": 0,
+      "prompt_tokens": 1578,
+      "completion_tokens": 62,
+      "cached_prompt_tokens": 881,
+      "length_finishes": 0,
+      "median_seconds": 9.744,
+      "median_attempt_seconds": 9.744
+    }
+  ],
+  "ledger_reported_operation_states": {
+    "committed": 1
+  },
+  "scope": "Interrupted R1 pilot. No task outcome or original state reconstructed; no additional GPU retry."
+}

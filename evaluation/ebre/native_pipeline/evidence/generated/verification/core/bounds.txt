@@ -1,0 +1,1 @@
+{"checked": 800, "assignments": 6344, "rows": 2, "positions": 3}

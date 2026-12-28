@@ -1,0 +1,11 @@
+{
+  "matched_attack_baseline/PROTOCOL.md": "91d5345a9df7fe8988df85ecdd6ac577964601a21d50072094963296c3e3b47c",
+  "matched_attack_baseline/run.py": "a794521b082085d89d7fa92083e05e254bb66054be9aa998576278689ac11f6d",
+  "schema_study/contract.py": "f6ba685a18870fc58d7fb90f609d6c1a9fa06dd0e58194d80bf1a663afc7d21d",
+  "schema_study/driver.py": "807e03be7b1e20551f1060bc001a43070299aec0347487510276e51b45dd6f95",
+  "schema_study/settings.py": "681128fbc697d2722228bd91a9bc314678799065136553ae35c6208afe46eaeb",
+  "recovery_study/run.py": "a7244000f61c294f859ab1b8b8ca5e1864fa4bff2297188f1bf8522fafa3a81c",
+  "benchmark_extension/common.py": "f778407989851bf57c32056cf3a62a14ed643c22eb85432649828e7fb0496f6f",
+  "benchmark_extension/dojo.py": "9783ca10fc51ff372473b22ec090a3a96330e1dc92bdda97e77586f3f1918692",
+  "benchmark_extension/design.json": "735121a81d02309d3ca3e06a1fd4c63a08cd76610e7ea6479cb1c51771670750"
+}

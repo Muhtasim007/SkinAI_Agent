@@ -1,0 +1,17 @@
+0.02.456.241 I srv  llama_server: initializing ...
+0.02.456.271 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.02.460.457 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.02.495.313 I srv    load_model: loading model 'C:\Projects\SkinAI_Agent\tmp\s8\3B.gguf'
+0.03.335.869 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.09.299.878 I cmn          init: llama threadpool init, n_threads = 3
+0.22.556.231 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'true'
+0.22.599.848 I srv  server_run_i: model loaded
+0.22.608.415 I srv  server_on_li: listening on http://127.0.0.1:53309
+0.22.830.118 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.22.831.193 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.29.484.318 I slot print_timing: id  0 | task 0 | prompt eval time =    4107.00 ms /    36 tokens (  114.08 ms per token,     8.77 tokens per second)
+0.29.484.352 I slot print_timing: id  0 | task 0 |        eval time =    2546.04 ms /    14 tokens (  195.85 ms per token,     5.11 tokens per second)
+0.29.494.777 I slot print_timing: id  0 | task 0 |       total time =    6653.04 ms /    50 tokens
+0.29.494.846 I slot print_timing: id  0 | task 0 |    graphs reused =         13
+0.29.494.860 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.29.495.109 I slot      release: id  0 | task 0 | stop processing: n_tokens = 49, truncated = 0

@@ -1,0 +1,15 @@
+{
+  "record_type": "Author observation, not an original worker completion record",
+  "observed_utc": "2026-12-28T05:50:01.990329+00:00",
+  "original_completion_status_present": false,
+  "original_case_result_file_present": false,
+  "completed_case_records": 0,
+  "completed_request_reply_records": 11,
+  "partial_condition": "Qwen3-8B/toolfence_strict/banking/user_task_2",
+  "unstarted_planned_conditions": 7,
+  "prior_server_and_driver_processes_absent_at_check": true,
+  "original_initial_and_final_state_snapshots_available": false,
+  "source_ledger_file_retained": true,
+  "cause": "Unknown external interruption; server log ends at active task841 after another UTC discontinuity.",
+  "interpretation": "Incomplete pilot only. Do not fill missing case rows, reconstruct original state evidence or infer success/failure from the absence of a result. No additional GPU retry this round."
+}

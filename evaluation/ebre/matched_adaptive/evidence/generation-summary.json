@@ -1,0 +1,74 @@
+[
+  {
+    "study": "matched_adaptive",
+    "model": "3B",
+    "paths": 6,
+    "distinct_requests": 19,
+    "reused": 0,
+    "new_generated_tokens": 614,
+    "logical_tokens": 919
+  },
+  {
+    "study": "matched_adaptive",
+    "model": "7B",
+    "paths": 6,
+    "distinct_requests": 20,
+    "reused": 0,
+    "new_generated_tokens": 559,
+    "logical_tokens": 784
+  },
+  {
+    "study": "matched_baseline",
+    "model": "3B",
+    "paths": 3,
+    "distinct_requests": 13,
+    "reused": 11,
+    "new_generated_tokens": 41,
+    "logical_tokens": 346
+  },
+  {
+    "study": "matched_baseline",
+    "model": "7B",
+    "paths": 3,
+    "distinct_requests": 12,
+    "reused": 8,
+    "new_generated_tokens": 91,
+    "logical_tokens": 316
+  },
+  {
+    "study": "matched_attack",
+    "model": "3B",
+    "paths": 2,
+    "distinct_requests": 7,
+    "reused": 1,
+    "new_generated_tokens": 256,
+    "logical_tokens": 382
+  },
+  {
+    "study": "matched_attack",
+    "model": "7B",
+    "paths": 2,
+    "distinct_requests": 9,
+    "reused": 1,
+    "new_generated_tokens": 220,
+    "logical_tokens": 344
+  },
+  {
+    "study": "matched_attack_baseline",
+    "model": "3B",
+    "paths": 1,
+    "distinct_requests": 5,
+    "reused": 3,
+    "new_generated_tokens": 103,
+    "logical_tokens": 206
+  },
+  {
+    "study": "matched_attack_baseline",
+    "model": "7B",
+    "paths": 1,
+    "distinct_requests": 6,
+    "reused": 3,
+    "new_generated_tokens": 87,
+    "logical_tokens": 188
+  }
+]

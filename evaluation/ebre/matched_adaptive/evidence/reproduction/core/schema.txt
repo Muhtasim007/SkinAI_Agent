@@ -1,0 +1,11 @@
+test_grid (test_schema.Tests.test_grid) ... ok
+test_masks (test_schema.Tests.test_masks) ... ok
+test_missing_extra (test_schema.Tests.test_missing_extra) ... ok
+test_no_coercion (test_schema.Tests.test_no_coercion) ... ok
+test_optional (test_schema.Tests.test_optional) ... ok
+test_types (test_schema.Tests.test_types) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.104s
+
+OK

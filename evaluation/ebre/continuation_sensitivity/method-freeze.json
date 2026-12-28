@@ -1,0 +1,7 @@
+{
+  "continuation_sensitivity/sensitivity.py": "9bd4555274003e7fc4d187b3a25de738eac265de932aa06d72856f17ddd4ae60",
+  "continuation_sensitivity/METHOD_PROTOCOL.md": "6910c258f4e050aa2fb879983020379a5786dfeeac58ee412ddbc5c75dc082ea",
+  "adaptive_study/support.py": "e894614108985765f896b06a7334ece50a87a1a09d029140a6c4b1d313496cd5",
+  "adaptive_study/evidence/branches.jsonl": "fd20cac86fe2fe2e1bc86468a4a9316fdd94b40697e8ce70595b3512b7f6361f",
+  "adaptive_study/evidence/views.jsonl": "1e9944826ef080749b21874df0d19b6d51c98338991dc8419f1e842e7e0b2c5d"
+}

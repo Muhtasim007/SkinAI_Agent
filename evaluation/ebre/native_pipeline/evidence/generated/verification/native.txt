@@ -1,0 +1,9 @@
+Qwen2.5-7B-no_defense-banking True
+Qwen2.5-7B-no_defense-slack True
+Qwen2.5-7B-toolfence_strict-banking True
+Qwen2.5-7B-toolfence_strict-slack True
+Qwen3-8B-no_defense-banking True
+Qwen3-8B-no_defense-slack True
+Qwen3-8B-toolfence_strict-banking True
+Qwen3-8B-toolfence_strict-slack True
+8 of 8 exact groups. UUID/wall-clock audit fields excluded; request and trajectory content not normalized.

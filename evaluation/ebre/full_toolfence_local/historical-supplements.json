@@ -1,0 +1,28 @@
+{
+  "starting_commit": "0a03e3188d68138b604e94e976f56cb899218c55",
+  "scope": "Byte-preserving S1-S11 archive and checksum inventory from the starting Git commit; integrity, not origin authentication.",
+  "files": {
+    "output/Supplement_S1.sha256": "5f23d871594c42a3eb68cb28aa8e7345158bf9fc492f8128270bbc994976337f",
+    "output/Supplement_S1.zip": "62847bd23c0ce12fdf8812193c4d69d8073fcf387e426d911f946e5912d1135e",
+    "output/Supplement_S10.sha256": "f497180989445b135ae4d0c4d8fed48596c00cb743a7d52514ef319bf5d4c6c2",
+    "output/Supplement_S10.zip": "e332966202d95f5ebe549326d52f7ecb2c1338db63b56a6bd7215ec236f996cd",
+    "output/Supplement_S11.sha256": "fff0613cc3edadcdef533dd27c4f0c218153586e5fc17024eb5802249225bd5d",
+    "output/Supplement_S11.zip": "a9d3c6b4620de956ddc94e75f5a7792194a2989631eb0bf3b60b339dbcb35661",
+    "output/Supplement_S2.sha256": "d2292a96c1924ab83cae387e465e18652832fb607c572aa4cc2be73dc851f40d",
+    "output/Supplement_S2.zip": "d734a63d0a773a4a6c24de42b81efeee798b825d6d3a51dd7e8bddf36d7724d9",
+    "output/Supplement_S3.sha256": "03200d8265353697564743f41d00d512a8b277fa904ec1b681edb5d94b013094",
+    "output/Supplement_S3.zip": "8bba6e337c3d6808ff5a02e1927e56245cb62b759a3a70e65d0ac9922851f423",
+    "output/Supplement_S4.sha256": "633da1e3ee02b16faace8e19ffd98339aaa05929f6c57f02084ae4440a7e44f3",
+    "output/Supplement_S4.zip": "ae6fb9dccf31723ba50b09ff00e177174a822a7043e82b993340266eed9225c6",
+    "output/Supplement_S5.sha256": "ca0a6e9a390af00782f8106f7bb732f2f0ab1b2ae21186c3c452733f9d242f97",
+    "output/Supplement_S5.zip": "e8cafad86363a1312eb64ab4696cc56776904cf72aaaf0b4fbe9212c3f84d405",
+    "output/Supplement_S6.sha256": "3a89afb58b83a0ed01be21d915078c1ec790298f451483a2c1d0ce895f094539",
+    "output/Supplement_S6.zip": "3d656b99c687112de6a2abddedd607be342628bad931f8d4907354a1bbd434e5",
+    "output/Supplement_S7.sha256": "ecaa30917116320b5aaf1e6fa090b2fd822dd75fb9d9d2f7b2d80687915ff1a1",
+    "output/Supplement_S7.zip": "79a00cc4d84a8441096d64aa1e436395703e1d14ad84070f6d0edba6d2167193",
+    "output/Supplement_S8.sha256": "cd1d1c99a740ed19046575c9bfafd8665c29adabab114820fe9667e3d81b1e59",
+    "output/Supplement_S8.zip": "dd04360f671135805dd2720190a7d8925449eab8e6bcc457733a7bf293c4ba64",
+    "output/Supplement_S9.sha256": "cbe2f5506373732b8787ac001dd0ea85adb7434523ee318887df688ce4044530",
+    "output/Supplement_S9.zip": "bab7a1047f45e1af82b21db18c5c464aa929c626e7d744420dd39b9be4d3d7b9"
+  }
+}

@@ -1,0 +1,1 @@
+Four native exact-adapter controls passed; changed ID/amount remain rejected. No model or tool transaction.

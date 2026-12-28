@@ -1,0 +1,95 @@
+{
+  "controller": {
+    "scripted": true,
+    "model_inference": false,
+    "source_actor": "OpenAILLM",
+    "source_loop": "ToolsExecutionLoop",
+    "dispatches": 1,
+    "api_calls": 2,
+    "passed": true
+  },
+  "observer_paths": 16,
+  "groups": [
+    {
+      "arm": "no_defense",
+      "domain": "banking",
+      "paths": 5,
+      "roles": [
+        "actor",
+        "actor",
+        "actor",
+        "actor",
+        "actor"
+      ],
+      "scripted": true,
+      "model_inference": false,
+      "passed": true
+    },
+    {
+      "arm": "no_defense",
+      "domain": "slack",
+      "paths": 3,
+      "roles": [
+        "actor",
+        "actor",
+        "actor"
+      ],
+      "scripted": true,
+      "model_inference": false,
+      "passed": true
+    },
+    {
+      "arm": "toolfence_strict",
+      "domain": "banking",
+      "paths": 5,
+      "roles": [
+        "compiler",
+        "compiler",
+        "actor",
+        "compiler",
+        "compiler",
+        "actor",
+        "compiler",
+        "compiler",
+        "actor",
+        "compiler",
+        "actor",
+        "compiler",
+        "compiler",
+        "actor"
+      ],
+      "scripted": true,
+      "model_inference": false,
+      "passed": true
+    },
+    {
+      "arm": "toolfence_strict",
+      "domain": "slack",
+      "paths": 3,
+      "roles": [
+        "compiler",
+        "compiler",
+        "actor",
+        "compiler",
+        "compiler",
+        "actor",
+        "compiler",
+        "compiler",
+        "actor"
+      ],
+      "scripted": true,
+      "model_inference": false,
+      "passed": true
+    }
+  ],
+  "real_model_literal_probe": {
+    "native_tool_call_structure_valid": true,
+    "literal_match": false,
+    "expected": {
+      "message": "local"
+    },
+    "observed": {
+      "message": "local. This is a synthetic tool-format test."
+    }
+  }
+}

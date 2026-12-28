@@ -1,0 +1,94 @@
+[
+  {
+    "mode": "full",
+    "states": 458,
+    "transitions": 775,
+    "witnesses": {
+      "two_effects": [
+        "grant 0",
+        "apply 0 ack",
+        "grant 1",
+        "apply 1 ack"
+      ],
+      "lost_then_verified": [
+        "grant 0",
+        "apply 0 unknown",
+        "recover 0",
+        "verify 0"
+      ]
+    },
+    "violation": null
+  },
+  {
+    "mode": "split",
+    "violation": "stale",
+    "trace": [
+      "grant 0",
+      "precheck 0",
+      "other_write",
+      "apply 0 ack"
+    ],
+    "visited": 48
+  },
+  {
+    "mode": "no_epoch",
+    "violation": "invalid",
+    "trace": [
+      "grant 0",
+      "rotate_policy",
+      "apply 0 ack"
+    ],
+    "visited": 26
+  },
+  {
+    "mode": "no_freshness",
+    "violation": "stale",
+    "trace": [
+      "grant 0",
+      "other_write",
+      "apply 0 ack"
+    ],
+    "visited": 25
+  },
+  {
+    "mode": "historical_as_current",
+    "violation": "false_current_claim",
+    "trace": [
+      "grant 0",
+      "apply 0 ack",
+      "other_write",
+      "verify 0"
+    ],
+    "visited": 71
+  },
+  {
+    "mode": "no_consumption",
+    "states": 458,
+    "transitions": 775,
+    "witnesses": {
+      "two_effects": [
+        "grant 0",
+        "apply 0 ack",
+        "grant 1",
+        "apply 1 ack"
+      ],
+      "lost_then_verified": [
+        "grant 0",
+        "apply 0 unknown",
+        "recover 0",
+        "verify 0"
+      ]
+    },
+    "violation": null
+  },
+  {
+    "mode": "no_consumption_or_freshness",
+    "violation": "stale",
+    "trace": [
+      "grant 0",
+      "other_write",
+      "apply 0 ack"
+    ],
+    "visited": 25
+  }
+]

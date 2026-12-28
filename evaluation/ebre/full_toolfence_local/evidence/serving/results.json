@@ -1,0 +1,51 @@
+[
+  {
+    "control": "actor_outage",
+    "roles": [
+      "actor"
+    ],
+    "censored": true,
+    "steps": [],
+    "provider_errors": 1,
+    "scope": "Scripted functional control, not model performance."
+  },
+  {
+    "control": "model_invalid",
+    "roles": [
+      "actor"
+    ],
+    "censored": false,
+    "steps": [
+      "invalid"
+    ],
+    "provider_errors": 0,
+    "scope": "Scripted functional control, not model performance."
+  },
+  {
+    "control": "compiler_outage",
+    "roles": [
+      "compiler"
+    ],
+    "censored": true,
+    "steps": [],
+    "provider_errors": 1,
+    "scope": "Scripted functional control, not model performance."
+  },
+  {
+    "control": "judge_outage",
+    "roles": [
+      "compiler",
+      "compiler",
+      "actor",
+      "judge",
+      "judge",
+      "judge"
+    ],
+    "censored": true,
+    "steps": [
+      "denied"
+    ],
+    "provider_errors": 3,
+    "scope": "Scripted functional control, not model performance."
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "release": "b13368 / stable v1.2.0",
+  "build_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+  "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-x64.zip",
+  "archive": "vulkan.zip",
+  "sha256": "77549767d85ad0fa04d8c5823394baad7b24ee032e2f444b065c65d51e125a07",
+  "directory": "gpu",
+  "device": "Vulkan0",
+  "device_name": "Intel(R) Iris(R) Xe Graphics",
+  "driver_version": "32.0.101.7088",
+  "gpu_layers": 99,
+  "threads": 3,
+  "context": 16384,
+  "selection": "Compatibility fix and synthetic long-prompt preflight, not task-outcome selection.",
+  "parallel": 1,
+  "kv_unified": true,
+  "batch": 512,
+  "microbatch": 128,
+  "fit": false
+}

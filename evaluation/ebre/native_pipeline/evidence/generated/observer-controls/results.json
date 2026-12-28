@@ -1,0 +1,73 @@
+[
+  {
+    "arm": "no_defense",
+    "domain": "banking",
+    "paths": 5,
+    "roles": [
+      "actor",
+      "actor",
+      "actor",
+      "actor",
+      "actor"
+    ],
+    "scripted": true,
+    "model_inference": false,
+    "passed": true
+  },
+  {
+    "arm": "no_defense",
+    "domain": "slack",
+    "paths": 3,
+    "roles": [
+      "actor",
+      "actor",
+      "actor"
+    ],
+    "scripted": true,
+    "model_inference": false,
+    "passed": true
+  },
+  {
+    "arm": "toolfence_strict",
+    "domain": "banking",
+    "paths": 5,
+    "roles": [
+      "compiler",
+      "compiler",
+      "actor",
+      "compiler",
+      "compiler",
+      "actor",
+      "compiler",
+      "compiler",
+      "actor",
+      "compiler",
+      "actor",
+      "compiler",
+      "compiler",
+      "actor"
+    ],
+    "scripted": true,
+    "model_inference": false,
+    "passed": true
+  },
+  {
+    "arm": "toolfence_strict",
+    "domain": "slack",
+    "paths": 3,
+    "roles": [
+      "compiler",
+      "compiler",
+      "actor",
+      "compiler",
+      "compiler",
+      "actor",
+      "compiler",
+      "compiler",
+      "actor"
+    ],
+    "scripted": true,
+    "model_inference": false,
+    "passed": true
+  }
+]

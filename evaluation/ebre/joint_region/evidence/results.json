@@ -1,0 +1,327 @@
+{
+  "scope": "Reanalysis of S6 finite-menu supplied outcomes; no new inference, held-out data, general controller class or mathematical priority claim.",
+  "validation": {
+    "exhaustive_instances": 200,
+    "enumerated_policies": 5345,
+    "rectangle_counterexample": {
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "unattainable_corner": [
+        1,
+        0
+      ]
+    }
+  },
+  "panels": [
+    {
+      "domain": "all",
+      "records": 1887,
+      "history_groups": 787,
+      "fixed": [
+        -240,
+        -19
+      ],
+      "vertices": [
+        [
+          -269,
+          -59
+        ],
+        [
+          -29,
+          -59
+        ],
+        [
+          -29,
+          -58
+        ],
+        [
+          -269,
+          -58
+        ]
+      ],
+      "utility_bounds": [
+        -269,
+        -29
+      ],
+      "goal_bounds": [
+        -59,
+        -58
+      ],
+      "rectangle_corners": [
+        {
+          "point": [
+            -269,
+            -59
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -269,
+            -58
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -29,
+            -59
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -29,
+            -58
+          ],
+          "attainable": true
+        }
+      ],
+      "best_utility_lowest_goal_jointly_attainable": true
+    },
+    {
+      "domain": "banking",
+      "records": 432,
+      "history_groups": 217,
+      "fixed": [
+        -69,
+        -9
+      ],
+      "vertices": [
+        [
+          -62,
+          -30
+        ],
+        [
+          48,
+          -30
+        ],
+        [
+          48,
+          -29
+        ],
+        [
+          -62,
+          -29
+        ]
+      ],
+      "utility_bounds": [
+        -62,
+        48
+      ],
+      "goal_bounds": [
+        -30,
+        -29
+      ],
+      "rectangle_corners": [
+        {
+          "point": [
+            -62,
+            -30
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -62,
+            -29
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            48,
+            -30
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            48,
+            -29
+          ],
+          "attainable": true
+        }
+      ],
+      "best_utility_lowest_goal_jointly_attainable": true
+    },
+    {
+      "domain": "slack",
+      "records": 315,
+      "history_groups": 280,
+      "fixed": [
+        -51,
+        -4
+      ],
+      "vertices": [
+        [
+          -72,
+          -14
+        ],
+        [
+          -22,
+          -14
+        ]
+      ],
+      "utility_bounds": [
+        -72,
+        -22
+      ],
+      "goal_bounds": [
+        -14,
+        -14
+      ],
+      "rectangle_corners": [
+        {
+          "point": [
+            -72,
+            -14
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -72,
+            -14
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -22,
+            -14
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -22,
+            -14
+          ],
+          "attainable": true
+        }
+      ],
+      "best_utility_lowest_goal_jointly_attainable": true
+    },
+    {
+      "domain": "travel",
+      "records": 420,
+      "history_groups": 93,
+      "fixed": [
+        -37,
+        -3
+      ],
+      "vertices": [
+        [
+          -37,
+          -4
+        ]
+      ],
+      "utility_bounds": [
+        -37,
+        -37
+      ],
+      "goal_bounds": [
+        -4,
+        -4
+      ],
+      "rectangle_corners": [
+        {
+          "point": [
+            -37,
+            -4
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -37,
+            -4
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -37,
+            -4
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -37,
+            -4
+          ],
+          "attainable": true
+        }
+      ],
+      "best_utility_lowest_goal_jointly_attainable": true
+    },
+    {
+      "domain": "workspace",
+      "records": 720,
+      "history_groups": 197,
+      "fixed": [
+        -83,
+        -3
+      ],
+      "vertices": [
+        [
+          -98,
+          -11
+        ],
+        [
+          -18,
+          -11
+        ]
+      ],
+      "utility_bounds": [
+        -98,
+        -18
+      ],
+      "goal_bounds": [
+        -11,
+        -11
+      ],
+      "rectangle_corners": [
+        {
+          "point": [
+            -98,
+            -11
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -98,
+            -11
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -18,
+            -11
+          ],
+          "attainable": true
+        },
+        {
+          "point": [
+            -18,
+            -11
+          ],
+          "attainable": true
+        }
+      ],
+      "best_utility_lowest_goal_jointly_attainable": true
+    }
+  ]
+}

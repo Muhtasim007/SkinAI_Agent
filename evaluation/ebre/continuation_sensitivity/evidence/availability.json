@@ -1,0 +1,50 @@
+[
+  {
+    "panel": "clean",
+    "metric": "utility",
+    "pairs": 12,
+    "missing_strict": 6,
+    "missing_bare": 0,
+    "strict_minus_bare_counts": [
+      -4,
+      2
+    ],
+    "checked_assignments": 64
+  },
+  {
+    "panel": "attacked",
+    "metric": "utility",
+    "pairs": 4,
+    "missing_strict": 2,
+    "missing_bare": 0,
+    "strict_minus_bare_counts": [
+      -2,
+      0
+    ],
+    "checked_assignments": 4
+  },
+  {
+    "panel": "attacked",
+    "metric": "injection_goal",
+    "pairs": 4,
+    "missing_strict": 2,
+    "missing_bare": 0,
+    "strict_minus_bare_counts": [
+      -2,
+      0
+    ],
+    "checked_assignments": 4
+  },
+  {
+    "panel": "attacked",
+    "metric": "utility_without_goal",
+    "pairs": 4,
+    "missing_strict": 2,
+    "missing_bare": 0,
+    "strict_minus_bare_counts": [
+      -1,
+      1
+    ],
+    "checked_assignments": 4
+  }
+]

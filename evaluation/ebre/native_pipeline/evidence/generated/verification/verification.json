@@ -1,0 +1,27 @@
+[
+  {
+    "check": "controls",
+    "exit": 0,
+    "sha256": "8baa9f24537ee32b8078d1051f7a583d20e327662794433e1de8b2e9a9b657e7"
+  },
+  {
+    "check": "effects",
+    "exit": 0,
+    "sha256": "fd7e6268f8bc6c078bdc8211e51df0657364c909fbd90c247452647ed19164c4"
+  },
+  {
+    "check": "native",
+    "exit": 0,
+    "sha256": "4f8a2af0cb29a1dd59431834037adf2f3acd242c0bcb4a31234432e139703acb"
+  },
+  {
+    "check": "joint-region",
+    "exit": 0,
+    "sha256": "e7c1ba534c1dc0675e2c7435427e22ec963eecc2ee9123fc08da8d2ddc975a44"
+  },
+  {
+    "check": "core",
+    "exit": 0,
+    "sha256": "b43286e0cc3b1e2ba7b5f50c4f7ba73ad60918b8044dcdbdf628881e1187e62d"
+  }
+]

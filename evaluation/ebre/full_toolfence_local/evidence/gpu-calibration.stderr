@@ -1,0 +1,6 @@
+load_backend: loaded RPC backend from C:\Projects\SkinAI_Agent\tmp\vulkan-b7262\gpu\ggml-rpc.dll
+ggml_vulkan: Found 2 Vulkan devices:
+ggml_vulkan: 0 = Intel(R) Iris(R) Xe Graphics (Intel Corporation) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+ggml_vulkan: 1 = NVIDIA GeForce MX350 (NVIDIA) | uma: 0 | fp16: 0 | bf16: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: none
+load_backend: loaded Vulkan backend from C:\Projects\SkinAI_Agent\tmp\vulkan-b7262\gpu\ggml-vulkan.dll
+load_backend: loaded CPU backend from C:\Projects\SkinAI_Agent\tmp\vulkan-b7262\gpu\ggml-cpu-icelake.dll

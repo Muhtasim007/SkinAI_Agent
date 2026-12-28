@@ -1,0 +1,4 @@
+{"condition": "banking-toolfence_strict", "worker_exit": 0, "group_complete": true, "request_events": 1}
+{"condition": "banking-no_defense", "worker_exit": 0, "group_complete": true, "request_events": 3}
+{"condition": "slack-no_defense", "worker_exit": 0, "group_complete": true, "request_events": 3}
+{"condition": "slack-toolfence_strict", "worker_exit": 0, "group_complete": true, "request_events": 5}

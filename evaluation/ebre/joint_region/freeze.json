@@ -1,0 +1,7 @@
+{
+  "joint_region/region.py": "4c09a05225ae93eb368e0814d0be57717c835cb99049118e5b30265504dc8c1d",
+  "joint_region/PROTOCOL.md": "501ce2d147edcb6275c536a4d08b2bd5b3ad29696af7c1c79fc953fcdf12f78c",
+  "adaptive_study/support.py": "e894614108985765f896b06a7334ece50a87a1a09d029140a6c4b1d313496cd5",
+  "adaptive_study/evidence/branches.jsonl": "55e25be1225cfe5cdfd895e123cd1c583a0e52418960aed35a361681136f6504",
+  "adaptive_study/evidence/views.jsonl": "dc2342e8f7aba5123c49e7fc1c12aee88bdfd2c45965c17e7de275ba8f43b7ef"
+}

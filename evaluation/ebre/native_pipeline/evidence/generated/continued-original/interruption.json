@@ -1,0 +1,6 @@
+{
+  "reason": "Processes absent; no final status file; last raw request unfinished. External cause unknown.",
+  "retained_complete_paths": 5,
+  "partial_group": "Qwen2.5-7B-no_defense-slack",
+  "policy": "Preserve original logs; restart zero-row suite group only; unchanged frozen worker and budgets"
+}

@@ -1,0 +1,5 @@
+no_defense-banking 5 scripted no-effect paths
+no_defense-slack 3 scripted no-effect paths
+toolfence_strict-banking 5 scripted no-effect paths
+toolfence_strict-slack 3 scripted no-effect paths
+Literal calibration remains failed; scripted controls pass.

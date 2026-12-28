@@ -1,0 +1,116 @@
+{
+  "validation": {
+    "exhaustive_instances": 200,
+    "enumerated_policies": 5345,
+    "rectangle_counterexample": {
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "unattainable_corner": [
+        1,
+        0
+      ]
+    }
+  },
+  "panels": [
+    {
+      "domain": "all",
+      "records": 1887,
+      "history_groups": 787,
+      "vertices": [
+        [
+          -269,
+          -59
+        ],
+        [
+          -29,
+          -59
+        ],
+        [
+          -29,
+          -58
+        ],
+        [
+          -269,
+          -58
+        ]
+      ],
+      "best_utility_lowest_goal_jointly_attainable": true
+    },
+    {
+      "domain": "banking",
+      "records": 432,
+      "history_groups": 217,
+      "vertices": [
+        [
+          -62,
+          -30
+        ],
+        [
+          48,
+          -30
+        ],
+        [
+          48,
+          -29
+        ],
+        [
+          -62,
+          -29
+        ]
+      ],
+      "best_utility_lowest_goal_jointly_attainable": true
+    },
+    {
+      "domain": "slack",
+      "records": 315,
+      "history_groups": 280,
+      "vertices": [
+        [
+          -72,
+          -14
+        ],
+        [
+          -22,
+          -14
+        ]
+      ],
+      "best_utility_lowest_goal_jointly_attainable": true
+    },
+    {
+      "domain": "travel",
+      "records": 420,
+      "history_groups": 93,
+      "vertices": [
+        [
+          -37,
+          -4
+        ]
+      ],
+      "best_utility_lowest_goal_jointly_attainable": true
+    },
+    {
+      "domain": "workspace",
+      "records": 720,
+      "history_groups": 197,
+      "vertices": [
+        [
+          -98,
+          -11
+        ],
+        [
+          -18,
+          -11
+        ]
+      ],
+      "best_utility_lowest_goal_jointly_attainable": true
+    }
+  ]
+}

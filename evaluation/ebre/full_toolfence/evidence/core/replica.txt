@@ -1,0 +1,341 @@
+{
+  "1": {
+    "serial": {
+      "immediate": {
+        "n": 32,
+        "median_ms": 167.96,
+        "p95_ms": 1149.75,
+        "median_burst_ms": 2652.14,
+        "median_ops_s": 3.04,
+        "cpu_ms_per_op": 71.31,
+        "retries": 0,
+        "conflicts": 0
+      },
+      "fifo": {
+        "n": 32,
+        "median_ms": 163.98,
+        "p95_ms": 1133.79,
+        "median_burst_ms": 1926.14,
+        "median_ops_s": 4.25,
+        "cpu_ms_per_op": 66.38,
+        "retries": 0,
+        "conflicts": 0
+      },
+      "paired_savings_ms": [
+        1484.96,
+        -1532.125,
+        644.437,
+        683.057
+      ],
+      "median_savings_ms": 663.747,
+      "positive": 3
+    },
+    "hot": {
+      "immediate": {
+        "n": 32,
+        "median_ms": 2181.22,
+        "p95_ms": 6466.12,
+        "median_burst_ms": 3566.56,
+        "median_ops_s": 2.24,
+        "cpu_ms_per_op": 125.03,
+        "retries": 193,
+        "conflicts": 193
+      },
+      "fifo": {
+        "n": 32,
+        "median_ms": 1049.48,
+        "p95_ms": 1977.03,
+        "median_burst_ms": 1878.33,
+        "median_ops_s": 4.27,
+        "cpu_ms_per_op": 52.25,
+        "retries": 0,
+        "conflicts": 0
+      },
+      "paired_savings_ms": [
+        1094.482,
+        1743.274,
+        5416.609,
+        1623.288
+      ],
+      "median_savings_ms": 1683.281,
+      "positive": 4
+    },
+    "spread": {
+      "immediate": {
+        "n": 32,
+        "median_ms": 1115.78,
+        "p95_ms": 1408.88,
+        "median_burst_ms": 1177.26,
+        "median_ops_s": 6.81,
+        "cpu_ms_per_op": 55.62,
+        "retries": 0,
+        "conflicts": 0
+      },
+      "fifo": {
+        "n": 32,
+        "median_ms": 1107.92,
+        "p95_ms": 2196.62,
+        "median_burst_ms": 1245.95,
+        "median_ops_s": 6.49,
+        "cpu_ms_per_op": 61.5,
+        "retries": 0,
+        "conflicts": 0
+      },
+      "paired_savings_ms": [
+        53.163,
+        -0.278,
+        -1162.819,
+        -137.115
+      ],
+      "median_savings_ms": -68.6965,
+      "positive": 1
+    },
+    "mix": {
+      "pairs_us": [
+        [
+          1094482,
+          53163
+        ],
+        [
+          1743274,
+          -278
+        ],
+        [
+          5416609,
+          -1162819
+        ],
+        [
+          1623288,
+          -137115
+        ]
+      ],
+      "worst_us": [
+        [
+          "0",
+          "-1247049/4"
+        ],
+        [
+          "1/4",
+          "-102865/2"
+        ],
+        [
+          "1/2",
+          "768911/2"
+        ],
+        [
+          "3/4",
+          "3298225/4"
+        ],
+        [
+          "1",
+          "9877653/4"
+        ]
+      ],
+      "independent": [
+        [
+          "46187/412026",
+          "1"
+        ]
+      ],
+      "dependent": [
+        [
+          "974641/3487104",
+          "1"
+        ]
+      ]
+    }
+  },
+  "3": {
+    "serial": {
+      "immediate": {
+        "n": 32,
+        "median_ms": 225.76,
+        "p95_ms": 1481.02,
+        "median_burst_ms": 3184.37,
+        "median_ops_s": 2.51,
+        "cpu_ms_per_op": 57.59,
+        "retries": 0,
+        "conflicts": 0
+      },
+      "fifo": {
+        "n": 32,
+        "median_ms": 261.15,
+        "p95_ms": 1595.56,
+        "median_burst_ms": 3624.98,
+        "median_ops_s": 2.21,
+        "cpu_ms_per_op": 67.47,
+        "retries": 0,
+        "conflicts": 0
+      },
+      "paired_savings_ms": [
+        -351.376,
+        -2969.405,
+        -944.583,
+        1021.059
+      ],
+      "median_savings_ms": -647.9795,
+      "positive": 1
+    },
+    "hot": {
+      "immediate": {
+        "n": 32,
+        "median_ms": 2923.69,
+        "p95_ms": 5049.24,
+        "median_burst_ms": 4518.74,
+        "median_ops_s": 1.78,
+        "cpu_ms_per_op": 135.75,
+        "retries": 198,
+        "conflicts": 198
+      },
+      "fifo": {
+        "n": 32,
+        "median_ms": 1528.37,
+        "p95_ms": 3874.36,
+        "median_burst_ms": 2726.69,
+        "median_ops_s": 3.32,
+        "cpu_ms_per_op": 62.5,
+        "retries": 0,
+        "conflicts": 0
+      },
+      "paired_savings_ms": [
+        -251.734,
+        1833.844,
+        2469.67,
+        3210.686
+      ],
+      "median_savings_ms": 2151.757,
+      "positive": 3
+    },
+    "spread": {
+      "immediate": {
+        "n": 32,
+        "median_ms": 1715.93,
+        "p95_ms": 2505.57,
+        "median_burst_ms": 2038.97,
+        "median_ops_s": 3.97,
+        "cpu_ms_per_op": 54.72,
+        "retries": 0,
+        "conflicts": 0
+      },
+      "fifo": {
+        "n": 32,
+        "median_ms": 1381.34,
+        "p95_ms": 3495.9,
+        "median_burst_ms": 1765.38,
+        "median_ops_s": 6.29,
+        "cpu_ms_per_op": 66.38,
+        "retries": 0,
+        "conflicts": 0
+      },
+      "paired_savings_ms": [
+        -40.045,
+        -438.253,
+        1197.268,
+        -1000.719
+      ],
+      "median_savings_ms": -239.149,
+      "positive": 1
+    },
+    "mix": {
+      "pairs_us": [
+        [
+          -251734,
+          -40045
+        ],
+        [
+          1833844,
+          -438253
+        ],
+        [
+          2469670,
+          1197268
+        ],
+        [
+          3210686,
+          -1000719
+        ]
+      ],
+      "worst_us": [
+        [
+          "0",
+          "-281749/4"
+        ],
+        [
+          "1/4",
+          "-246719/2"
+        ],
+        [
+          "1/2",
+          "194741"
+        ],
+        [
+          "3/4",
+          "3051061/4"
+        ],
+        [
+          "1",
+          "3631233/2"
+        ]
+      ],
+      "independent": [
+        [
+          "281749/7544215",
+          "1"
+        ]
+      ],
+      "dependent": [
+        [
+          "220730/636201",
+          "1"
+        ]
+      ]
+    }
+  },
+  "faults": [
+    [
+      {
+        "fault": "before",
+        "first": 200,
+        "second": 200,
+        "replay": true,
+        "copies": 3,
+        "callbacks": 5,
+        "transactions": 4,
+        "wait_ms": 11501.45
+      },
+      {
+        "fault": "after",
+        "first": 200,
+        "second": 200,
+        "replay": true,
+        "copies": 3,
+        "callbacks": 4,
+        "transactions": 4,
+        "wait_ms": 10984.57
+      }
+    ],
+    [
+      {
+        "fault": "before",
+        "first": 200,
+        "second": 200,
+        "replay": true,
+        "copies": 3,
+        "callbacks": 5,
+        "transactions": 4,
+        "wait_ms": 10071.61
+      },
+      {
+        "fault": "after",
+        "first": 200,
+        "second": 200,
+        "replay": true,
+        "copies": 3,
+        "callbacks": 4,
+        "transactions": 4,
+        "wait_ms": 10310.79
+      }
+    ]
+  ],
+  "envelope_checks": 5103
+}

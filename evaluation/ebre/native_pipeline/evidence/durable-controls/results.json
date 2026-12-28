@@ -1,0 +1,39 @@
+{
+  "model_inference": false,
+  "crash_controls": [
+    {
+      "boundary": "after_initial",
+      "exit": 71,
+      "records": 1,
+      "executor_value": 0,
+      "journal_evidence": "no_dispatch_recorded"
+    },
+    {
+      "boundary": "after_dispatch",
+      "exit": 72,
+      "records": 2,
+      "executor_value": 0,
+      "journal_evidence": "uncertain_dispatch"
+    },
+    {
+      "boundary": "after_effect",
+      "exit": 73,
+      "records": 2,
+      "executor_value": 1,
+      "journal_evidence": "uncertain_dispatch"
+    },
+    {
+      "boundary": "after_result",
+      "exit": 74,
+      "records": 3,
+      "executor_value": 1,
+      "journal_evidence": "returned_result"
+    }
+  ],
+  "partial_tail_detected": true,
+  "scripted_native_cases": 5,
+  "scripted_native_calls": 5,
+  "persisted_native_events": 25,
+  "original_experiments_unchanged": true,
+  "scope": "Prospective trusted-host process-crash capture only; not power-loss proof, authenticity, cross-store atomicity or fresh model performance."
+}

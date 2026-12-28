@@ -1,0 +1,6 @@
+original auto 12 rows checked
+original 3B 24 rows checked
+original 7B 24 rows checked
+extension auto 19 rows checked
+extension 3B 38 rows checked
+continued 3B 24 rows checked
