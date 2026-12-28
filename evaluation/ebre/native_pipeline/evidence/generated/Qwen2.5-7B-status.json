@@ -1,0 +1,24 @@
+{
+  "model": "Qwen2.5-7B",
+  "expected": 16,
+  "recorded": 16,
+  "groups": [
+    {
+      "label": "Qwen2.5-7B-no_defense-slack",
+      "exit": 0,
+      "complete": true
+    },
+    {
+      "label": "Qwen2.5-7B-toolfence_strict-banking",
+      "exit": 0,
+      "complete": true
+    },
+    {
+      "label": "Qwen2.5-7B-toolfence_strict-slack",
+      "exit": 0,
+      "complete": true
+    }
+  ],
+  "complete": true,
+  "failure": null
+}

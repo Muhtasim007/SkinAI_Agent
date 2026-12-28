@@ -1,0 +1,9 @@
+{
+  "scripted": true,
+  "model_inference": false,
+  "source_actor": "OpenAILLM",
+  "source_loop": "ToolsExecutionLoop",
+  "dispatches": 1,
+  "api_calls": 2,
+  "passed": true
+}

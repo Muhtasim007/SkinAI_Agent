@@ -1,0 +1,8 @@
+{
+  "python": "3.12.14",
+  "pinned_packages": 89,
+  "all_versions_match": true,
+  "dependency_check_exit": 0,
+  "dependency_check_stdout": "",
+  "dependency_check_stderr": "Using Python 3.12.14 environment at: tmp\\native-pipeline-env\nChecked 89 packages in 542ms\nAll installed packages are compatible\n"
+}

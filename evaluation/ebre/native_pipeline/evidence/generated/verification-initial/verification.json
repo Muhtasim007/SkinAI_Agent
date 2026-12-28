@@ -1,0 +1,12 @@
+[
+  {
+    "check": "controls",
+    "exit": 0,
+    "sha256": "8baa9f24537ee32b8078d1051f7a583d20e327662794433e1de8b2e9a9b657e7"
+  },
+  {
+    "check": "effects",
+    "exit": 1,
+    "sha256": "a2ff0519f184c885c55d1653c891a36726ba600d895d573f985cd723fb1d9516"
+  }
+]

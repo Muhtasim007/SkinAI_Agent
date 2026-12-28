@@ -1,0 +1,9 @@
+{
+  "operational.json": "0c695fe04353ed790afe1bd48b90b65c2d5e970aa2fb46245b59c66e3e87af1c",
+  "Qwen3-8B-server.log": "eb01ed2c8f99f64bcf5d8d74b5307fbf7117360646f558efe83dd744c787a9a1",
+  "Qwen3-8B-toolfence_strict-banking/ledger.sqlite": "3861e27587a4ce54cf4ff65fe30bb47d5a4094180e1350bf010cad19581e927b",
+  "Qwen3-8B-toolfence_strict-banking.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "Qwen3-8B.raw": "de24800cc08669a70eb56e03d9261a6cb52f85c604e13ad2219e9701d2c08a0d",
+  "retry.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "retry.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

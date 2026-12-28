@@ -1,0 +1,25 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "reportlab": "4.4.9",
+    "pillow": "13.0.0",
+    "charset-normalizer": "3.5.2",
+    "pypdf": "6.21.4"
+  },
+  "pdf_sha256": "a5e5ec7b3298ceabce58b6b35a0d7e70060c8c0fa4a2e544b56c7cb406bfb715",
+  "pages": 22,
+  "render_tool": "Bundled Poppler pdftoppm",
+  "visually_inspected_pages": [
+    1,
+    2,
+    3,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "observed_layout_defects": false,
+  "renderer_warning": "Generic Symbol font warning; no missing glyph or layout defect observed in checked pages.",
+  "scope": "Final new/changed pages inspected; historical supplement bytes unchanged."
+}

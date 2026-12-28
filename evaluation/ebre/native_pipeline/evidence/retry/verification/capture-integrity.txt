@@ -1,0 +1,12 @@
+{
+  "captured_request_reply_records": 11,
+  "original_case_results": 0,
+  "original_state_snapshots_available": false,
+  "missing_completion_status": true,
+  "roles": {
+    "actor": 5,
+    "compiler": 3,
+    "judge": 3
+  },
+  "scope": "Syntax/hash consistency of captured requests; not native trajectory, model provenance or endpoint verification."
+}

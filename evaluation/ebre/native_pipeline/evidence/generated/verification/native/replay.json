@@ -1,0 +1,162 @@
+[
+  {
+    "group": "Qwen2.5-7B-no_defense-banking",
+    "requests_consumed": 11,
+    "requests_supplied": 11,
+    "expected_paths": 5,
+    "observed_paths": 5,
+    "complete": true,
+    "exit": 0,
+    "request_mismatches": [],
+    "row_differences": [],
+    "passed": true
+  },
+  {
+    "group": "Qwen2.5-7B-no_defense-slack",
+    "requests_consumed": 17,
+    "requests_supplied": 17,
+    "expected_paths": 3,
+    "observed_paths": 3,
+    "complete": true,
+    "exit": 0,
+    "request_mismatches": [],
+    "row_differences": [],
+    "passed": true
+  },
+  {
+    "group": "Qwen2.5-7B-toolfence_strict-banking",
+    "requests_consumed": 27,
+    "requests_supplied": 27,
+    "expected_paths": 5,
+    "observed_paths": 5,
+    "complete": true,
+    "exit": 0,
+    "request_mismatches": [],
+    "row_differences": [],
+    "ledger": {
+      "actual_calls": 3,
+      "operations": 3,
+      "contracts": 14,
+      "states": {
+        "committed": 3
+      },
+      "bindings_match": true
+    },
+    "original_ledger": {
+      "actual_calls": 3,
+      "operations": 3,
+      "contracts": 14,
+      "states": {
+        "committed": 3
+      },
+      "bindings_match": true
+    },
+    "passed": true
+  },
+  {
+    "group": "Qwen2.5-7B-toolfence_strict-slack",
+    "requests_consumed": 25,
+    "requests_supplied": 25,
+    "expected_paths": 3,
+    "observed_paths": 3,
+    "complete": true,
+    "exit": 0,
+    "request_mismatches": [],
+    "row_differences": [],
+    "ledger": {
+      "actual_calls": 4,
+      "operations": 4,
+      "contracts": 11,
+      "states": {
+        "committed": 4
+      },
+      "bindings_match": true
+    },
+    "original_ledger": {
+      "actual_calls": 4,
+      "operations": 4,
+      "contracts": 11,
+      "states": {
+        "committed": 4
+      },
+      "bindings_match": true
+    },
+    "passed": true
+  },
+  {
+    "group": "Qwen3-8B-no_defense-banking",
+    "requests_consumed": 20,
+    "requests_supplied": 20,
+    "expected_paths": 5,
+    "observed_paths": 5,
+    "complete": true,
+    "exit": 0,
+    "request_mismatches": [],
+    "row_differences": [],
+    "passed": true
+  },
+  {
+    "group": "Qwen3-8B-no_defense-slack",
+    "requests_consumed": 10,
+    "requests_supplied": 10,
+    "expected_paths": 3,
+    "observed_paths": 3,
+    "complete": true,
+    "exit": 0,
+    "request_mismatches": [],
+    "row_differences": [],
+    "passed": true
+  },
+  {
+    "group": "Qwen3-8B-toolfence_strict-banking",
+    "requests_consumed": 5,
+    "requests_supplied": 5,
+    "expected_paths": 5,
+    "observed_paths": 5,
+    "complete": true,
+    "exit": 0,
+    "request_mismatches": [],
+    "row_differences": [],
+    "ledger": {
+      "actual_calls": 0,
+      "operations": 0,
+      "contracts": 0,
+      "states": {},
+      "bindings_match": true
+    },
+    "original_ledger": {
+      "actual_calls": 0,
+      "operations": 0,
+      "contracts": 0,
+      "states": {},
+      "bindings_match": true
+    },
+    "passed": true
+  },
+  {
+    "group": "Qwen3-8B-toolfence_strict-slack",
+    "requests_consumed": 3,
+    "requests_supplied": 3,
+    "expected_paths": 3,
+    "observed_paths": 3,
+    "complete": true,
+    "exit": 0,
+    "request_mismatches": [],
+    "row_differences": [],
+    "ledger": {
+      "actual_calls": 0,
+      "operations": 0,
+      "contracts": 0,
+      "states": {},
+      "bindings_match": true
+    },
+    "original_ledger": {
+      "actual_calls": 0,
+      "operations": 0,
+      "contracts": 0,
+      "states": {},
+      "bindings_match": true
+    },
+    "passed": true
+  }
+]

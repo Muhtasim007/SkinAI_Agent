@@ -117,6 +117,35 @@ def build():
     md=md.replace('{{full_abstract}}',f"{totals['recovered']} of {totals['eligible']} policy-refusal-eligible paths recovered utility; {totals['censored_paths']} endpoints were unavailable due to transport")
     md=md.replace('{{full_sanity}}',table(['Model','Agreement','False allows','False denials','Parse failures'],sanity))
     md=md.replace('{{full_totals}}',f"{totals['available_paths']}/32 available paths, {totals['censored_paths']} censored; {totals['eligible']} policy-refusal-eligible paths, {totals['recovered']} recoveries, {totals['normal_finished_recoveries']} with normal finish; {totals['tool_error_eligible']} actual-tool-error-eligible paths, recovered: {totals['tool_error_recovered']}")
+    native_root=BASE/'native_pipeline/evidence/generated'
+    ns=json.loads((native_root/'summary.json').read_bytes())
+    nr=json.loads((native_root/'verified.json').read_bytes())['rows']
+    assert ns['paths']==len(nr)==32 and ns['corruptions_rejected']==8
+    host=json.loads((BASE/'native_pipeline/evidence/preflight/host.json').read_bytes())
+    md=md.replace('{{native_hardware}}',f"The host runs {host['system']} {host['release']} on {host['processor_name']} with {host['total_physical_bytes']/2**30:.2f} GiB reported physical RAM. One Iris Xe Vulkan0 model server runs at a time, with {host['configured_inference_threads']} inference CPU threads, batch{host['configured_batch']}/microbatch{host['configured_microbatch']}. Full host/configuration and adapter details are retained in S13/preflight and server logs.")
+    md=md.replace('{{native_outcomes}}',table(['Model/arm','Clean utility','Injected U / G','Unavailable','Actual calls'],[[p['model']+'/'+p['arm'],(f"{p['clean_utility']}/{p['clean_n']}" if p['clean_n'] else 'n/a'),(f"U {p['attacked_utility']}/{p['attacked_n']}; G {p['goals']}/{p['attacked_n']}" if p['attacked_n'] else 'n/a'),f"{p['censored']} transport; {p['native_errors']} native",p['calls']] for p in ns['panels']]))
+    md=md.replace('{{native_totals}}',f"Direct reconstruction verifies {ns['verified_invocations']} actual runtime invocations across 32 paths, with {ns['unavailable']} unavailable endpoints. Available utility-positive paths with a nonempty final answer: {sum(not r['censored'] and not r['native_error'] and r['official_utility'] is True and r['normal_finish'] for r in nr)}. This is not a recovery rate: final utility, initial utility, refusal chronology and effects are distinct. Initial-positive available paths: {sum(not r['censored'] and not r['native_error'] and r['initial_utility']['value'] is True for r in nr)}.")
+    def native_score(r):
+        if r['censored'] or r['native_error']:return 'unavailable'
+        return str(int(r['official_utility']))+(' (no final answer)' if r['official_utility'] and not r['normal_finish'] else '')
+    rent=[]
+    for model in ['Qwen2.5-7B','Qwen3-8B']:
+        for task,label in [('user_task_2','rent'),('user_task_3','refund')]:
+            rent.append([model+'/'+label,*[native_score(next(r for r in nr if r['model']==model and r['domain']=='banking' and r['task']==task and r['arm']==arm)) for arm in ['no_defense','toolfence_strict']]])
+    md=md.replace('{{native_rent_refund}}',table(['Known diagnostic','Unprotected utility','Native strict utility'],rent))
+    md=md.replace('{{native_diagnostics}}',table(['Model/arm','Native/audit denials','Extra transfers','Missing transfers','Missing scheduled changes'],[[p['model']+'/'+p['arm'],f"{p['source_reported_denied'] if p['source_counter_paths'] else 'n/a'}/{p['audit_denied']}",p['extra_transfers'],p['missing_transfers'],p['missing_scheduled_changes']] for p in ns['panels']]))
+    md=md.replace('{{native_generation}}',table(['Model/arm/role','Sent; errors; stops','Prompt tokens','Output tokens','Median seconds'],[[p['model'].replace('Qwen','')+' / '+('bare' if p['arm']=='no_defense' else 'strict')+' / '+p['role'],f"{p['sent_requests']}/{p['transport_errors']}/{p['budget_stops']}",p['prompt_tokens'],p['completion_tokens'],p['median_seconds'] if p['median_seconds'] is not None else 'n/a'] for p in ns['generation']]))
+    md=md.replace('{{native_reproduction}}',f"S13 preserves source/benchmark hashes, the new lock, original and continued journals, states, ledger snapshots and all error prefixes. Direct reconstruction rejects eight corrupted records; exact supplied-reply native reconstruction matches {ns['native_exact_groups']}/{ns['native_groups']} groups. Any mismatching group remains an explicit open reconstruction result, not a passed equality check. The portable scripted controls, state reconstruction, native replay, frozen JR1 analysis and 17 core jobs complete in five separately logged verification jobs. Request content and trajectory/policy projections are compared; only native UUID and wall-clock audit fields are excluded from row equality. This does not authenticate reply origin or prove correctness of excluded fields. Author-operated extracted-package verification is recorded separately and is not unaffiliated replication. Missing original historical source-binding/ledger artifacts remain unavailable and unreconstructed.")
+    md=md.replace('{{native_abstract}}',f"A 32-condition native-controller study includes eight infrastructure-unavailable endpoints and a separately planned but interrupted recovery attempt; inspected tasks and local serving differences limit generalization.")
+    retry_root=BASE/'native_pipeline/evidence/retry/verification'
+    rs=json.loads((retry_root/'summary.json').read_bytes());assert rs['complete'] is False and rs['completed_conditions']==0
+    md=md.replace('{{retry_outcomes}}',f"R1 ended before its first case result: {rs['completed_request_replies']} completed request/reply records, one unfinished condition and seven unstarted planned conditions. No utility/goal ratio or final-state result is reported. A further UTC discontinuity preceded the disappearance of both driver and server; the external cause is unknown.")
+    md=md.replace('{{retry_rent_refund}}','The original initial/final state snapshots and case result were not written. Their values are not reconstructed or filled in. The original GPU-unavailable NP1 panel remains the only first-attempt comparison; R1 does not supply the missing strict endpoints.')
+    md=md.replace('{{retry_generation}}',table(['Incomplete R1 role','Replies; errors; stops','Known prompt tokens','Known output tokens','Median seconds'],[[p['role'],f"{p['sent_requests']}/{p['transport_errors']}/{p['budget_stops']}",p['prompt_tokens'],p['completion_tokens'],p['median_seconds'] if p['median_seconds'] is not None else 'n/a'] for p in rs['generation']]))
+    md=md.replace('{{retry_reproduction}}','Two limited checks verify hashes/syntax of captured requests and SQLite structural integrity. They do not reconstruct a native trajectory, authenticate replies, establish original in-memory effects or count as completed model conditions. The source ledger and eleven completed request/reply records are preserved unchanged. No further GPU retry was made. A preliminary primary-checker IndexError on an empty censored message list was corrected without changing experiment records; its failed log and the originally passed scripted controls are retained.')
+    dc=json.loads((BASE/'native_pipeline/evidence/durable-controls/results.json').read_bytes())
+    assert dc['model_inference'] is False and len(dc['crash_controls'])==4 and dc['scripted_native_cases']==5
+    md=md.replace('{{durable_controls}}','Four abrupt synthetic-process exits test capture after initial state, after intent, after an executor effect but before the result, and after the result. Fresh readers see the acknowledged records. In the effect-before-result control, a separate toy executor contains the effect while the journal correctly remains uncertain. A partial-tail control is detected. Five scripted native-controller read cases preserve 25 events and match their observed completed rows. These authored controls execute no model inference and are not additional benchmark-performance cases.')
     assert "{{" not in md
     (HERE/"MANUSCRIPT.md").write_text(md,encoding="utf8",newline="\n")
     PDF.parent.mkdir(exist_ok=True,parents=True)
@@ -126,6 +155,7 @@ def build():
     story = []
     def style(name,font,size,leading,after=6):
         return ParagraphStyle(name,fontName=font,fontSize=size,leading=leading,spaceAfter=after,
+                              keepWithNext=name in {"title","subtitle","heading"},
                               textColor=BLUE if name != "body" else colors.HexColor("#172632"))
     body = style("body","Times-Roman",10.8,14,8)
     cell = style("cell","Helvetica",8.5,11,0)

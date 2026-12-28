@@ -1,0 +1,66 @@
+{
+  "DOI": "10.21203/rs.3.rs-11885980/v1",
+  "title": [
+    "Non-Completion Is Not Prevention: Defence-Induced Censoring and the Measurement of Attack Success in Tool-Using LLM Agents"
+  ],
+  "author": [
+    {
+      "given": "Aliyu Ahmad",
+      "family": "Sunusi",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "University of Kurdistan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2026,
+        11,
+        27
+      ]
+    ]
+  },
+  "URL": "https://doi.org/10.21203/rs.3.rs-11885980/v1",
+  "link": [
+    {
+      "URL": "https://www.researchsquare.com/article/rs-11885980/v1",
+      "content-type": "text/html",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://www.researchsquare.com/article/rs-11885980/v1.html",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            27
+          ]
+        ],
+        "date-time": "2026-11-27T00:00:00Z",
+        "timestamp": 1795737600000
+      },
+      "content-version": "unspecified",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

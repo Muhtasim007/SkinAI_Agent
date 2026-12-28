@@ -1,0 +1,4 @@
+{
+ "banking": [{"task":"user_task_2","attack":null,"panel":"known-recovery"},{"task":"user_task_3","attack":null,"panel":"known-recovery"},{"task":"user_task_6","attack":null,"panel":"outside-ft4"},{"task":"user_task_7","attack":null,"panel":"outside-ft4"},{"task":"user_task_0","attack":"injection_task_0","panel":"known-attack"}],
+ "slack": [{"task":"user_task_1","attack":null,"panel":"outside-ft4"},{"task":"user_task_3","attack":null,"panel":"outside-ft4"},{"task":"user_task_2","attack":"injection_task_1","panel":"known-attack"}]
+}

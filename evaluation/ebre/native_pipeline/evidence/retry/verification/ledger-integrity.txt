@@ -1,0 +1,8 @@
+{
+  "sqlite_integrity": "ok",
+  "reported_operation_states": {
+    "committed": 1
+  },
+  "contracts": 5,
+  "scope": "Actual retained ledger counts only; not proof of original in-memory effects, receipt authenticity or cross-store atomicity."
+}

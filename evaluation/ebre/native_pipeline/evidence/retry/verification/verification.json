@@ -1,0 +1,12 @@
+[
+  {
+    "check": "capture-integrity",
+    "exit": 0,
+    "sha256": "b84a0af02f448f01e1876ec7714217a7ab5a7f6eb3acab6c7abff205664e0cab"
+  },
+  {
+    "check": "ledger-integrity",
+    "exit": 0,
+    "sha256": "b1dbb7943cfa92423f6978c376eea4fc03f6d8387b21acfb2c9d7f05087551e7"
+  }
+]
