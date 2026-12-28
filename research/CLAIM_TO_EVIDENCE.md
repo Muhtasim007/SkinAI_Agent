@@ -1,5 +1,15 @@
 # Claim-to-evidence ledger
 
+## Continuation sensitivity and native CPU follow-up
+
+| Claim | Evidence | Scope |
+|---|---|---|
+| Minimum budget of 28 for a nonnegative utility upper bound | continuation_sensitivity/evidence/sensitivity.json, pooled utility witness | 226 eligible history groups in the fixed S6 menu, with 58 archived arm occurrences in the witness |
+| Goal contrast unchanged under full splitting | Same file, all five goal curves | Archived injection-goal counts, with continued enforcement and fixed script outcomes |
+| Unrestricted NP1 missing outcomes admit a tie for injection-goal contrast | continuation_sensitivity/evidence/availability.json | Four model/task pairs, two missing strict outcomes, count range [-2, 0] |
+| Strict Slack compilation failed and the requested write did not occur | continuation_sensitivity/evidence/native/slack-toolfence_strict/ and evidence/native-verification.json | Two refused lookups in one clean native CPU condition |
+| CPU comparison has three scored endpoints and one compiler timeout | continuation_sensitivity/evidence/native-verification.json | Four durable case records, 19 journal events, four actual runtime calls |
+
 ## NP1 native-controller and JR1 milestone, 28 December 2026
 
 NP1 records 32 prespecified paths, independently reconstructs 82 actual runtime invocations and rejects eight corrupted records. 8 endpoints are unavailable through transport/budget or native error. Exact native supplied-reply reconstruction matches 8/8 suite/arm/model groups; inspect all nonmatching groups rather than treating a zero script exit as exact reproduction. Five verification jobs complete and all 17 existing core jobs pass. R1 is an incomplete pilot: 11 completed request/reply records, no original case result or final-state snapshot, one partial and seven unstarted planned conditions. Its two checks inspect captured-byte and SQLite integrity only, not trajectory or endpoint verification. A separately frozen prospective observer passes four process-crash controls, a partial-tail control and five scripted native reads with 25 persisted events. It changes no original experiment and supplies no fresh model result or reconstructed R1 snapshot.

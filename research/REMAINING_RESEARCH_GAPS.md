@@ -1,5 +1,9 @@
 # Remaining research gaps
 
+## Continuation sensitivity and native CPU follow-up
+
+The continuation sensitivity audit adds a finite robustness threshold and tests it against exhaustive controls. The two new native clean tasks expose a compiler timeout and a plan rejection. These results narrow the conclusions about continuation assumptions and local usability. They leave the priority assessment, complete matched framework comparison, held-out attack coverage, cross-provider generalization and unaffiliated reproduction open. The prior eight Vulkan endpoints remain unavailable. Submission assessment remains Decision C.
+
 ## NP1 native-controller and JR1 milestone, 28 December 2026
 
 JR1 extends the finite shared-handler estimand to a joint utility/goal attainable region using standard convexification, with explicit assumptions and proof in joint_region/METHOD.md. Validation checks 200 small instances and 5,345 exhaustively enumerated policies. The primary 1,887 attacked S6 records form 787 history groups; vertices are (-269,-59), (-29,-59), (-29,-58), (-269,-58). The primary and all four domain regions are rectangular or degenerate: there is no tightening over existing marginal bounds. This negative result does not establish Transactions-level methodological novelty. A closely related Sunusi preprint, DOI 10.21203/rs.3.rs-11885980/v1, already discusses event-aware censoring and partial identification in verified primary DOI metadata. Publisher full-text access returned 403; full-text overlap/priority review remains open. Neither ordinary missing-endpoint bounds nor non-completion/prevention accounting is claimed as new.

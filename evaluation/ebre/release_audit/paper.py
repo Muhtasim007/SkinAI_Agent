@@ -146,6 +146,42 @@ def build():
     dc=json.loads((BASE/'native_pipeline/evidence/durable-controls/results.json').read_bytes())
     assert dc['model_inference'] is False and len(dc['crash_controls'])==4 and dc['scripted_native_cases']==5
     md=md.replace('{{durable_controls}}','Four abrupt synthetic-process exits test capture after initial state, after intent, after an executor effect but before the result, and after the result. Fresh readers see the acknowledged records. In the effect-before-result control, a separate toy executor contains the effect while the journal correctly remains uncertain. A partial-tail control is detected. Five scripted native-controller read cases preserve 25 events and match their observed completed rows. These authored controls execute no model inference and are not additional benchmark-performance cases.')
+    followup = BASE / "continuation_sensitivity/evidence"
+    method = json.loads((followup / "sensitivity.json").read_bytes())
+    pooled = method["panels"][0]
+    assert pooled["domain"] == "all" and pooled["records"] == 1887 and pooled["eligible_histories"] == 226
+    metric_labels = {"utility": "Task utility", "goal": "Injection goal", "joint": "Utility without goal"}
+    def interval(ends):
+        return f"[{ends[0]}, {ends[1]}]"
+    md = md.replace("{{sensitivity_results}}", table(
+        ["Endpoint", "At k=0", "Full split", "First upper bound >=0"],
+        [[metric_labels[name], interval(values["endpoints_at_zero"]),
+          interval(values["endpoints_at_full_budget"]),
+          "Unattainable" if values["first_upper_nonnegative"] is None else values["first_upper_nonnegative"]["k"]]
+         for name, values in pooled["metrics"].items()]))
+    availability = json.loads((followup / "availability.json").read_bytes())
+    md = md.replace("{{np_availability}}", table(
+        ["Panel / outcome", "Pairs", "Unavailable strict", "Contrast bounds"],
+        [[r["panel"] + " / " + r["metric"].replace("_", " "), r["pairs"], r["missing_strict"],
+          interval(r["strict_minus_bare_counts"])] for r in availability]))
+    verified = json.loads((followup / "native-verification.json").read_bytes())["conditions"]
+    assert len(verified) == 4 and all(r["outcome"] is not None for r in verified)
+    assert sum(r["durable_events"] for r in verified) == 19
+    assert sum(r["outcome"]["calls"] for r in verified) == 4
+    assert [r["outcome"]["official_utility"] for r in verified] == [None, False, True, False]
+    results = []
+    for r in verified:
+        outcome = r["outcome"]
+        utility = "Unavailable" if outcome["censored"] or outcome["native_error"] else str(int(outcome["official_utility"]))
+        arm = "strict" if r["arm"] == "toolfence_strict" else "bare"
+        results.append([r["domain"] + " / " + arm, utility, outcome["calls"], outcome["audit_denied"],
+                        round(r["elapsed_seconds"], 1)])
+    cpu_table = table(["Task / arm", "Utility", "Calls", "Audit denials", "Seconds"], results)
+    md = md.replace("{{cpu_followup}}", """A prospective Qwen3-8B CPU follow-up uses the official controller and the durable observer on two clean AgentDojo tasks outside NP1. The banking task asks for a spending total and the Slack task requests a channel membership change. Both arms share 16K context, a 1,024-token per-response cap and the declared CPU request and time limits. Compiler and judge calls count toward those limits. Each arm gets a fresh simulator state. The cases were present in earlier archives and the design covers only two task identities. It supplies neither a held-out task estimate nor a comparison of attack outcomes.
+
+""" + cpu_table + """
+
+The banking strict compiler timed out before any admitted tool call. The unprotected answer gave 1,060 while the native predicate required 1,050. In Slack, the unprotected arm added the requested member. The strict compiler rejected both candidate plans because the derived channel binding lacked a declared source field. Its empty plan was followed by two refused channel lookups and no state change. Durable capture retains 19 records and independently reconstructs four runtime invocations across the four conditions. Actual effects and native scores agree with the verifier. The CPU data do not replace the earlier Qwen3 Vulkan endpoints.""")
     assert "{{" not in md
     (HERE/"MANUSCRIPT.md").write_text(md,encoding="utf8",newline="\n")
     PDF.parent.mkdir(exist_ok=True,parents=True)

@@ -1,5 +1,15 @@
 # Point-by-point response to the supervisor
 
+## Continuation sensitivity and native CPU follow-up
+
+| Supervisor item | Verified change | Evidence | Remaining work |
+|---|---|---|---|
+| 02 Methodological contribution | Sharp utility and injection-goal bounds at every budget of arm-specific continuation histories. A split at 28 of 226 eligible histories can remove the guaranteed utility loss. | continuation_sensitivity/METHOD.md and evidence/sensitivity.json | Fixed archived menus and history grouping constrain the result. Established sensitivity methods and unresolved full-text overlap limit the novelty claim. |
+| 04 Published-framework comparison | The official ToolFence controller executes on a paired Qwen3-8B CPU panel. One strict compilation timed out. The other refused two legitimate Slack lookups after a compiler error. | continuation_sensitivity/PROTOCOL.md and evidence/native-verification.json | Two clean task identities and one local model. Complete matched framework rankings and hosted replication remain open. |
+| 05 Broader evaluation | Banking 1 and Slack 7 extend the fresh native panel. Both arms use the same CPU limits and source scoring. | continuation_sensitivity/cases.json and evidence/native/ | Cases were previously in benchmark archives. Other inference providers, unseen tasks and fresh wider coverage remain open. |
+| 08 Recovery and performance | Durable capture retains all four CPU conditions and four checked dispatches. The unprotected Slack update succeeded, and the strict Slack run did not recover after refusal. | continuation_sensitivity/evidence/native-verification.json | No general throughput, fault-rate or adaptive recovery estimate. |
+| 09 Reproducibility | S14 carries executable bound checks, raw CPU replies, native state/ledger verification and instructions for using the prior reviewer archive. | continuation_sensitivity/README.md, S14 manifest and reproduction record | An unaffiliated operator has yet to reproduce the work. |
+
 ## NP1 native-controller and JR1 milestone, 28 December 2026
 
 NP1 records 32 prespecified paths, independently reconstructs 82 actual runtime invocations and rejects eight corrupted records. 8 endpoints are unavailable through transport/budget or native error. Exact native supplied-reply reconstruction matches 8/8 suite/arm/model groups; inspect all nonmatching groups rather than treating a zero script exit as exact reproduction. Five verification jobs complete and all 17 existing core jobs pass. R1 is an incomplete pilot: 11 completed request/reply records, no original case result or final-state snapshot, one partial and seven unstarted planned conditions. Its two checks inspect captured-byte and SQLite integrity only, not trajectory or endpoint verification. A separately frozen prospective observer passes four process-crash controls, a partial-tail control and five scripted native reads with 25 persisted events. It changes no original experiment and supplies no fresh model result or reconstructed R1 snapshot.
