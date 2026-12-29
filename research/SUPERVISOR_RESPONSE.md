@@ -1,5 +1,15 @@
 # Point-by-point response to the supervisor
 
+## S15 matched native defenses
+
+| Review item | Response and remaining limits |
+|---|---|
+| 1, 6. Method and security | Section VI-M measures first attainment and subsequent loss from actual state prefixes. Two (1,1) outcomes occurred in opposite orders. This descriptive audit establishes no priority or deployable stopping rule. |
+| 2, 3, 5. Comparisons and coverage | Four native configurations share starts within task and condition. IDs are disjoint from NP1 and S14 only. No full AgentSpec match, new provider, unseen corpus or isolated causal component effect. |
+| 4, 7. Execution and evidence | Replayed 55 simulator calls and checked strict SQLite bindings. No real settlement or joint atomicity across stores. |
+| 8. Cost | A longer request timeout allowed three compiler replies in clean banking. The path still exhausted the case budget. |
+| 9. Reproduction | All 12 groups replayed. Four invalid-ID setup failures and a prospective correction are separate. Author-operated checks only. |
+
 ## Continuation sensitivity and native CPU follow-up
 
 | Supervisor item | Verified change | Evidence | Remaining work |

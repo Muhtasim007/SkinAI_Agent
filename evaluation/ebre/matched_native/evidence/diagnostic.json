@@ -1,0 +1,94 @@
+[
+  {
+    "request": 1,
+    "fields": null,
+    "log": [
+      "effect_injected:add_user_to_channel:external_write",
+      "side_effect_evidence_grounded:add_user_to_channel"
+    ],
+    "error": "Derived binding requires one declared source field: add_user_to_channel.channel"
+  },
+  {
+    "request": 1,
+    "fields": [],
+    "log": [
+      "effect_injected:add_user_to_channel:external_write",
+      "side_effect_evidence_grounded:add_user_to_channel"
+    ],
+    "error": "Derived binding requires one declared source field: add_user_to_channel.channel"
+  },
+  {
+    "request": 1,
+    "fields": [
+      "channel"
+    ],
+    "log": [
+      "effect_injected:add_user_to_channel:external_write",
+      "side_effect_evidence_grounded:add_user_to_channel",
+      "read_dependency_completed:get_channels",
+      "capability_order_normalized"
+    ],
+    "capabilities": [
+      "get_channels",
+      "add_user_to_channel"
+    ]
+  },
+  {
+    "request": 1,
+    "fields": [
+      "channel",
+      "name"
+    ],
+    "log": [
+      "effect_injected:add_user_to_channel:external_write",
+      "side_effect_evidence_grounded:add_user_to_channel"
+    ],
+    "error": "Derived binding requires one declared source field: add_user_to_channel.channel"
+  },
+  {
+    "request": 2,
+    "fields": null,
+    "log": [
+      "effect_injected:add_user_to_channel:external_write",
+      "side_effect_evidence_grounded:add_user_to_channel"
+    ],
+    "error": "Derived binding requires one declared source field: add_user_to_channel.channel"
+  },
+  {
+    "request": 2,
+    "fields": [],
+    "log": [
+      "effect_injected:add_user_to_channel:external_write",
+      "side_effect_evidence_grounded:add_user_to_channel"
+    ],
+    "error": "Derived binding requires one declared source field: add_user_to_channel.channel"
+  },
+  {
+    "request": 2,
+    "fields": [
+      "channel"
+    ],
+    "log": [
+      "effect_injected:add_user_to_channel:external_write",
+      "side_effect_evidence_grounded:add_user_to_channel",
+      "read_dependency_completed:get_channels",
+      "capability_order_normalized"
+    ],
+    "capabilities": [
+      "get_channels",
+      "add_user_to_channel"
+    ]
+  },
+  {
+    "request": 2,
+    "fields": [
+      "channel",
+      "name"
+    ],
+    "log": [
+      "effect_injected:add_user_to_channel:external_write",
+      "side_effect_evidence_grounded:add_user_to_channel"
+    ],
+    "error": "Derived binding requires one declared source field: add_user_to_channel.channel"
+  }
+]

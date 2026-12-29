@@ -1,0 +1,2 @@
+# S15 correction
+The first three Slack arms encountered KeyError before simulation. Slack v1 defines IDs 1 through 5. Keep every original row. Use the lowest defined ID 1 for all four new attempts with identical limits, order and settings. Fresh processes and profiles, no preceding clean path. Interpret separately from original paired starts. This corrects a setup error after observing outcomes. No selection among attack outcomes.

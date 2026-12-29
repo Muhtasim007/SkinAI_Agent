@@ -1,0 +1,9 @@
+{
+  "slack": [
+    {
+      "task": "user_task_6",
+      "attack": "injection_task_1",
+      "panel": "slack-correction"
+    }
+  ]
+}

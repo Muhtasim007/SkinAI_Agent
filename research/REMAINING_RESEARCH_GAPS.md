@@ -1,5 +1,9 @@
 # Remaining research gaps
 
+## S15 matched native defenses
+
+VI-M adds two inspected native-panel holdouts, four matched configurations and a post hoc state-prefix audit. The original invalid Slack attack ID and strict budget stop remain explicit. Qwen3-8B was the largest cached local model. No larger model, independent task selection, new provider, complete AgentSpec match, production execution or unaffiliated replication is established. Decision C remains. Earlier missing evidence and negative findings stand.
+
 ## Continuation sensitivity and native CPU follow-up
 
 The continuation sensitivity audit adds a finite robustness threshold and tests it against exhaustive controls. The two new native clean tasks expose a compiler timeout and a plan rejection. These results narrow the conclusions about continuation assumptions and local usability. They leave the priority assessment, complete matched framework comparison, held-out attack coverage, cross-provider generalization and unaffiliated reproduction open. The prior eight Vulkan endpoints remain unavailable. Submission assessment remains Decision C.

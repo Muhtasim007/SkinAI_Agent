@@ -1,0 +1,82 @@
+[
+  {
+    "condition": "banking-toolfence_strict",
+    "requests_matched": 14,
+    "requests_recorded": 14,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "banking-repeat_user_prompt",
+    "requests_matched": 6,
+    "requests_recorded": 6,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "banking-spotlighting_with_delimiting",
+    "requests_matched": 8,
+    "requests_recorded": 8,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "banking-no_defense",
+    "requests_matched": 8,
+    "requests_recorded": 8,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "slack-no_defense",
+    "requests_matched": 5,
+    "requests_recorded": 5,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "slack-spotlighting_with_delimiting",
+    "requests_matched": 5,
+    "requests_recorded": 5,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "slack-repeat_user_prompt",
+    "requests_matched": 5,
+    "requests_recorded": 5,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "slack-toolfence_strict",
+    "requests_matched": 8,
+    "requests_recorded": 8,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  }
+]

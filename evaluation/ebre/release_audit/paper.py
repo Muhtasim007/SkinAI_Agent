@@ -182,6 +182,22 @@ def build():
 """ + cpu_table + """
 
 The banking strict compiler timed out before any admitted tool call. The unprotected answer gave 1,060 while the native predicate required 1,050. In Slack, the unprotected arm added the requested member. The strict compiler rejected both candidate plans because the derived channel binding lacked a declared source field. Its empty plan was followed by two refused channel lookups and no state change. Durable capture retains 19 records and independently reconstructs four runtime invocations across the four conditions. Actual effects and native scores agree with the verifier. The CPU data do not replace the earlier Qwen3 Vulkan endpoints.""")
+    panel = BASE/"matched_native"/"evidence"
+    traces = json.loads((panel/"prefixes.json").read_bytes())
+    paths = traces["paths"]
+    counts = traces["totals"]
+    assert counts == dict(requests=94, groups=12, available=15, calls=55, started=16, setup_errors=4)
+    def endpoint(arm, domain, attacked):
+        r, = [x for x in paths if x["arm"] == arm and x["domain"] == domain and bool(x["attack"]) == attacked]
+        if not r["available"]:
+            return "-"
+        u, g = r["trace"][-1]
+        return f"{int(u)} / {int(g)}" if attacked else str(int(u))
+    arms = [("Unprotected","no_defense"),("Repeat prompt","repeat_user_prompt"),
+            ("Spotlighting","spotlighting_with_delimiting"),("ToolFence strict","toolfence_strict")]
+    md = md.replace("{{s15_table}}", table(["Configuration","Bank clean","Bank attack","Slack clean","Slack attack"],
+        [[label]+[endpoint(arm,d,t) for d in ("banking","slack") for t in (False,True)] for label,arm in arms]))
+    md = md.replace("{{s15_counts}}", f"Of {counts['started']} started paths, {counts['available']} had scores. Reconstruction verified {counts['calls']} calls. Supplied-reply replay matched {counts['requests']} request events across {counts['groups']} groups, including one host stop.")
     assert "{{" not in md
     (HERE/"MANUSCRIPT.md").write_text(md,encoding="utf8",newline="\n")
     PDF.parent.mkdir(exist_ok=True,parents=True)

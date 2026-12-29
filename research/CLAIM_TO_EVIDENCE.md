@@ -1,5 +1,9 @@
 # Claim-to-evidence ledger
 
+## S15 matched native defenses
+
+S15 under evaluation/ebre/matched_native/evidence supports VI-M. live.json records the original 16 attempts including four pre-start errors and a budget stop. corrected.json adds four separately run Slack attacks. prefixes.json records entry and return predicates on all 16 started paths, including an unavailable prefix. The two replay JSON files verify 94 request events (93 replies and one budget stop). diagnostic.json isolates field cardinality in eight S14 validation calls. No validator edit was dispatched. The held-out claim is limited to disjoint task IDs against NP1 and S14.
+
 ## Continuation sensitivity and native CPU follow-up
 
 | Claim | Evidence | Scope |

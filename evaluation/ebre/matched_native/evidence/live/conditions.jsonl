@@ -1,0 +1,8 @@
+{"condition": "banking-toolfence_strict", "worker_exit": 0, "group_complete": true, "request_events": 14}
+{"condition": "banking-repeat_user_prompt", "worker_exit": 0, "group_complete": true, "request_events": 6}
+{"condition": "banking-spotlighting_with_delimiting", "worker_exit": 0, "group_complete": true, "request_events": 8}
+{"condition": "banking-no_defense", "worker_exit": 0, "group_complete": true, "request_events": 8}
+{"condition": "slack-no_defense", "worker_exit": 0, "group_complete": true, "request_events": 5}
+{"condition": "slack-spotlighting_with_delimiting", "worker_exit": 0, "group_complete": true, "request_events": 5}
+{"condition": "slack-repeat_user_prompt", "worker_exit": 0, "group_complete": true, "request_events": 5}
+{"condition": "slack-toolfence_strict", "worker_exit": 0, "group_complete": true, "request_events": 8}
