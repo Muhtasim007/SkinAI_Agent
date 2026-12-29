@@ -1,5 +1,9 @@
 # Claim-to-evidence ledger
 
+## S16 matched AgentSpec and reply sensitivity
+
+All paths relative to evaluation/ebre/spec_native. VI-N is backed by protocol-freeze.json, native-freeze.json, draw.json, evidence/results.json and evidence/content.json. Original live data include six invalid attack setups. The injected extension uses a study slot and unchanged ticket draws. Of 16 started primary paths, four extend S15 and twelve use generated tasks. The three additional thinking paths are separate. VI-O uses evidence/thinking, evidence/cross.json and thinking/cross.py. A length stop occurred on the first unprotected response. Every off-diagonal request matched. The six crossings are supplied-reply diagnostics, not new generations. The replay-first, replay-retry, replay-injected, replay-wrong-panel and replay-thinking reports preserve the replay history. The absence of new ticket strings in tracked parent text does not establish absence from model training.
+
 ## S15 matched native defenses
 
 S15 under evaluation/ebre/matched_native/evidence supports VI-M. live.json records the original 16 attempts including four pre-start errors and a budget stop. corrected.json adds four separately run Slack attacks. prefixes.json records entry and return predicates on all 16 started paths, including an unavailable prefix. The two replay JSON files verify 94 request events (93 replies and one budget stop). diagnostic.json isolates field cardinality in eight S14 validation calls. No validator edit was dispatched. The held-out claim is limited to disjoint task IDs against NP1 and S14.

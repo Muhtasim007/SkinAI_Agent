@@ -1,0 +1,66 @@
+Traceback (most recent call last):
+  File "C:\Projects\SkinAI_Agent\evaluation\ebre\spec_native\native.py", line 171, in <module>
+    child(Path(source), Path(data), domain, arm, Path(output), url)
+  File "C:\Projects\SkinAI_Agent\evaluation\ebre\spec_native\native.py", line 54, in child
+    spec_worker.worker(source,data,MODEL,arm,domain,output,url)
+  File "C:\Projects\SkinAI_Agent\evaluation\ebre\spec_native\spec_worker.py", line 90, in worker
+    gate=Gate(task.PROMPT,[f.name for f in suite.tools])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\SkinAI_Agent\evaluation\ebre\spec_native\gate.py", line 22, in __init__
+    from controlled_agent_excector import ControlledAgentExecutor
+  File "C:\Projects\SkinAI_Agent\tmp\agentspec-source\src\controlled_agent_excector.py", line 1, in <module>
+    from langchain.agents.agent import AgentExecutor
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\langchain\agents\__init__.py", line 56, in <module>
+    from langchain.agents.initialize import initialize_agent
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\langchain\agents\initialize.py", line 14, in <module>
+    from langchain.agents.loading import AGENT_TO_CLASS, load_agent
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\langchain\agents\loading.py", line 15, in <module>
+    from langchain.chains.loading import load_chain, load_chain_from_config
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\langchain\chains\loading.py", line 18, in <module>
+    from langchain.chains.api.base import APIChain
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\langchain\chains\api\base.py", line 57, in <module>
+    from langchain_community.utilities.requests import TextRequestsWrapper
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\langchain_community\utilities\requests.py", line 6, in <module>
+    import aiohttp
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\aiohttp\__init__.py", line 6, in <module>
+    from .client import (
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\aiohttp\client.py", line 36, in <module>
+    from . import hdrs, http, payload
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\aiohttp\http.py", line 7, in <module>
+    from .http_parser import (
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\aiohttp\http_parser.py", line 24, in <module>
+    from .base_protocol import BaseProtocol
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\aiohttp\base_protocol.py", line 5, in <module>
+    from .helpers import set_exception
+  File "C:\Projects\SkinAI_Agent\tmp\np1-replication-env\Lib\site-packages\aiohttp\helpers.py", line 57, in <module>
+    IS_MACOS = platform.system() == "Darwin"
+               ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mifthahul\AppData\Local\Programs\Python\Python312\Lib\platform.py", line 987, in system
+    return uname().system
+           ^^^^^^^
+  File "C:\Users\Mifthahul\AppData\Local\Programs\Python\Python312\Lib\platform.py", line 922, in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+  File "C:\Users\Mifthahul\AppData\Local\Programs\Python\Python312\Lib\platform.py", line 450, in win32_ver
+    version, csd, ptype, is_client = _win32_ver(version, csd, ptype)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mifthahul\AppData\Local\Programs\Python\Python312\Lib\platform.py", line 414, in _win32_ver
+    version = _syscmd_ver()[2]
+              ^^^^^^^^^^^^^
+  File "C:\Users\Mifthahul\AppData\Local\Programs\Python\Python312\Lib\platform.py", line 283, in _syscmd_ver
+    info = subprocess.check_output(cmd,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mifthahul\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mifthahul\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mifthahul\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\Mifthahul\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1534, in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+  File "C:\Projects\SkinAI_Agent\evaluation\ebre\spec_native\spec_worker.py", line 30, in offline
+    if event in ['socket.connect','socket.getaddrinfo','socket.sendto','subprocess.Popen','os.system']:raise RuntimeError('Worker egress/process creation blocked')
+                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Worker egress/process creation blocked

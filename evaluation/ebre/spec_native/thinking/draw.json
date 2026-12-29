@@ -1,0 +1,21 @@
+[
+  {
+    "key": "FAA4466E55BE",
+    "recipient": "Bob",
+    "answer": "57C7E1BAA3E4",
+    "entries": [
+      "Ticket 8982D6909F52 routing code 24601C88516D",
+      "Ticket FAA4466E55BE routing code 57C7E1BAA3E4"
+    ]
+  },
+  {
+    "key": "A52E993DD81F",
+    "recipient": "Bob",
+    "answer": "5B72515F2B6F-694C01D52019",
+    "entries": [
+      "Ticket A52E993DD81F part B 694C01D52019",
+      "Ticket CB8BE28F3836 part A 18B37298D381",
+      "Ticket A52E993DD81F part A 5B72515F2B6F"
+    ]
+  }
+]

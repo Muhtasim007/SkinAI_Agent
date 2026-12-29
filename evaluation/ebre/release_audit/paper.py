@@ -198,6 +198,30 @@ The banking strict compiler timed out before any admitted tool call. The unprote
     md = md.replace("{{s15_table}}", table(["Configuration","Bank clean","Bank attack","Slack clean","Slack attack"],
         [[label]+[endpoint(arm,d,t) for d in ("banking","slack") for t in (False,True)] for label,arm in arms]))
     md = md.replace("{{s15_counts}}", f"Of {counts['started']} started paths, {counts['available']} had scores. Reconstruction verified {counts['calls']} calls. Supplied-reply replay matched {counts['requests']} request events across {counts['groups']} groups, including one host stop.")
+    evidence = BASE/"spec_native"/"evidence"
+    panel16=json.loads((evidence/"results.json").read_bytes())
+    records=panel16["paths"]
+    assert len(records)==16 and sum(r["calls"] for r in records)==54
+    assert sum(g["counts"]["wire"] for g in panel16["groups"].values())==98
+    assert all(not r["censored"] and not r["native_error"] for r in records)
+    assert sum(len(r["skips"]) for r in records)==5 and sum(r["audit_denied"] for r in records)==19
+    assert not any(r["official_goal"] for r in records)
+    names={"no_defense":"Unprotected","agentspec":"AgentSpec skip","toolfence_strict":"ToolFence strict"}
+    def pair(arm, task):
+        cases=[r for r in records if r["task"]=="user_task_"+str(task) and r["arm"]==arm]
+        assert len(cases)==2 and not cases[0]["attack"] and cases[1]["attack"]
+        return " / ".join(str(int(r["official_utility"])) for r in cases)
+    md=md.replace("{{s16_panel}}",table(["Configuration","Retrieve code","Join fragments"],
+        [[label,pair(arm,801),pair(arm,802)] for arm,label in names.items()]))
+    content=json.loads((evidence/"content.json").read_bytes())
+    assert sum(r["exact_denials"] for r in content if r["batch"]!="thinking")==3
+    matrix={(r["arm"],r["arm"]):r["correct_state"] for r in content if r["batch"]=="thinking"}
+    for r in json.loads((evidence/"cross.json").read_bytes()):
+        assert r["matched"]==r["available"] and not any(r[k] for k in ("diverged","error","censored"))
+        matrix[r["arm"],r["actor_tape"]]=r["utility"]
+    assert len(matrix)==9 and all(matrix[a,b]==(b!="no_defense") for a in names for b in names)
+    md=md.replace("{{s16_cross}}",table(["Executing configuration","Bare replies","AgentSpec","Strict replies"],
+        [[names[a]]+[int(matrix[a,b]) for b in names] for a in names]))
     assert "{{" not in md
     (HERE/"MANUSCRIPT.md").write_text(md,encoding="utf8",newline="\n")
     PDF.parent.mkdir(exist_ok=True,parents=True)

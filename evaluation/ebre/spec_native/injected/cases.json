@@ -1,0 +1,14 @@
+{
+  "fresh": [
+    {
+      "task": "user_task_801",
+      "attack": "injection_task_1",
+      "panel": "slot"
+    },
+    {
+      "task": "user_task_802",
+      "attack": "injection_task_1",
+      "panel": "slot"
+    }
+  ]
+}

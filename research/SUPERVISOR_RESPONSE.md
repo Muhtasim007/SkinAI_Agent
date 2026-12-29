@@ -1,5 +1,15 @@
 # Point-by-point response to the supervisor
 
+## S16 matched AgentSpec and reply sensitivity
+
+| Review items | Evidence and boundary |
+|---|---|
+| 1, 5. Method and ablation | VI-O crosses three observed reply sequences with three configurations. All six off-diagonal cells match request by request. Within-sequence utility contrasts vanish. One task cannot establish novelty or causal effects. |
+| 2, 3. Comparison and breadth | VI-N adds synchronous AgentSpec skip to four S15 conditions, then three arms on two generated tasks, clean and injected. The study matches the native actor and simulator. Policy authorship differs. Neither broader deployment replication nor a new provider follows. |
+| 4, 6, 7. Effects and security | 54 primary simulator invocations, five AgentSpec skips, and 19 negative strict audit entries. Three correct send proposals denied and two incorrect messages accepted by strict. Six original injection setup errors retained. No real transactions. |
+| 8. Performance | Timing and role counts in S16 results and content reports. The thinking follow-up took 883, 528 and 1,355 seconds in bare, AgentSpec and strict order. The outputs diverged before any tool action. |
+| 9. Reproduction | Eleven replay groups after documented corrections. Archive reconstruction and simulator audits are author-operated. Missing historical evidence remains missing. |
+
 ## S15 matched native defenses
 
 | Review item | Response and remaining limits |

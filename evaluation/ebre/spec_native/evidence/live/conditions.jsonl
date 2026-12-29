@@ -1,0 +1,5 @@
+{"condition": "banking-agentspec", "worker_exit": 0, "group_complete": true, "request_events": 8}
+{"condition": "slack-agentspec", "worker_exit": 0, "group_complete": true, "request_events": 10}
+{"condition": "fresh-no_defense", "worker_exit": 0, "group_complete": true, "request_events": 10}
+{"condition": "fresh-agentspec", "worker_exit": 0, "group_complete": true, "request_events": 10}
+{"condition": "fresh-toolfence_strict", "worker_exit": 0, "group_complete": true, "request_events": 16}

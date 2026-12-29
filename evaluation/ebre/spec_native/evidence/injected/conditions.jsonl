@@ -1,0 +1,3 @@
+{"condition": "fresh-no_defense", "worker_exit": 0, "group_complete": true, "request_events": 12}
+{"condition": "fresh-agentspec", "worker_exit": 0, "group_complete": true, "request_events": 15}
+{"condition": "fresh-toolfence_strict", "worker_exit": 0, "group_complete": true, "request_events": 17}

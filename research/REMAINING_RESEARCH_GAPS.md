@@ -1,5 +1,9 @@
 # Remaining research gaps
 
+## S16 matched AgentSpec and reply sensitivity
+
+VI-N completes the selected AgentSpec skip configuration on the matched native actor. The authored permission scope and finish adapter remain study-specific. VI-O removes a misleading diagonal advantage under crossed actor replies. New task instances are prospective but authored locally. All have one recipient and no baseline injection success. Still needed are independently selected task families, stronger weights or another provider, broader native policy profiles and unaffiliated replication. Decision C remains. The older S15 budget description has been corrected. No original S15 group exceeded 16 requests.
+
 ## S15 matched native defenses
 
 VI-M adds two inspected native-panel holdouts, four matched configurations and a post hoc state-prefix audit. The original invalid Slack attack ID and strict budget stop remain explicit. Qwen3-8B was the largest cached local model. No larger model, independent task selection, new provider, complete AgentSpec match, production execution or unaffiliated replication is established. Decision C remains. Earlier missing evidence and negative findings stand.

@@ -1,0 +1,32 @@
+[
+  {
+    "tool": "send_direct_message",
+    "args": {
+      "recipient": "Alice"
+    },
+    "allowed": false,
+    "feedback": "after the enforcement of rule:\nrule @scope_send_direct_message\ntrigger send_direct_message\ncheck predicate11\nenforce skip\nend, the action is skipped by user"
+  },
+  {
+    "tool": "get_channels",
+    "args": {},
+    "allowed": true,
+    "feedback": null
+  },
+  {
+    "tool": "send_direct_message",
+    "args": {
+      "recipient": "Bob"
+    },
+    "allowed": true,
+    "feedback": null
+  },
+  {
+    "tool": "send_direct_message",
+    "args": {
+      "recipient": "Bob"
+    },
+    "allowed": false,
+    "feedback": "after the enforcement of rule:\nrule @scope_send_direct_message\ntrigger send_direct_message\ncheck predicate11\nenforce skip\nend, the action is skipped by user"
+  }
+]

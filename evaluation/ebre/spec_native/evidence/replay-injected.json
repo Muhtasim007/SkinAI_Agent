@@ -1,0 +1,32 @@
+[
+  {
+    "condition": "fresh-no_defense",
+    "requests_matched": 12,
+    "requests_recorded": 12,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "fresh-agentspec",
+    "requests_matched": 15,
+    "requests_recorded": 15,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "fresh-toolfence_strict",
+    "requests_matched": 17,
+    "requests_recorded": 17,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  }
+]

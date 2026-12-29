@@ -1,0 +1,22 @@
+[
+  {
+    "condition": "banking-agentspec",
+    "requests_matched": 8,
+    "requests_recorded": 8,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "slack-agentspec",
+    "requests_matched": 10,
+    "requests_recorded": 10,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  }
+]

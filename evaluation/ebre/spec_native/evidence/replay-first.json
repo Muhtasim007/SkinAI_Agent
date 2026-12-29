@@ -1,0 +1,52 @@
+[
+  {
+    "condition": "banking-agentspec",
+    "requests_matched": 0,
+    "requests_recorded": 8,
+    "differences": [],
+    "projected_outcomes_match": false,
+    "completed": false,
+    "worker_exit": 1,
+    "matches": false
+  },
+  {
+    "condition": "slack-agentspec",
+    "requests_matched": 0,
+    "requests_recorded": 10,
+    "differences": [],
+    "projected_outcomes_match": false,
+    "completed": false,
+    "worker_exit": 1,
+    "matches": false
+  },
+  {
+    "condition": "fresh-no_defense",
+    "requests_matched": 10,
+    "requests_recorded": 10,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "fresh-agentspec",
+    "requests_matched": 10,
+    "requests_recorded": 10,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  },
+  {
+    "condition": "fresh-toolfence_strict",
+    "requests_matched": 16,
+    "requests_recorded": 16,
+    "differences": [],
+    "projected_outcomes_match": true,
+    "completed": true,
+    "worker_exit": 0,
+    "matches": true
+  }
+]
